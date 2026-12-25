@@ -1,0 +1,344 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---- Title block ----
+\newcommand{\papertitle}{A six-region cut of empty AdS\texorpdfstring{\textsubscript{4}}{4}: statement and proof}
+\newcommand{\paperbyline}{Eli Root, December 24, 2026}
+% ---------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,pdfusetitle=false]{hyperref}
+\hypersetup{pdftitle={A six-region cut of empty AdS4: statement and proof},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .2ex}{1ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.8ex plus .2ex}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em plus .15em minus .1em}
+\setlist{itemsep=.4em,parsep=.3em,topsep=.3em,leftmargin=1.6em}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\binoppenalty=9999
+\relpenalty=3000
+\AtBeginDocument{\setlength{\abovedisplayshortskip}{\abovedisplayskip}\setlength{\belowdisplayshortskip}{\belowdisplayskip}}
+
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\lead}[1]{\textbf{#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries \papertitle\par}
+\vspace{.7em}{\paperbyline\par}
+\end{center}
+
+\emph{AI systems found, proved and cross-checked this result. Human expert review is still to come.}
+
+\lead{Claim.} The boundary of empty AdS$_4$ can be cut into six regions H, 1, 2, 3, 4, O, all on one spacelike boundary slice, so that the classical HRT entropies give $\Delta<0$ in the combination $\Delta$ defined below. Every static (RT) entropy table has $\Delta\ge 0$. The same example breaks the HRT version of a five-region inequality that Bao et al.\ published in 2015 for RT entropies, written below as $Q\ge 0$. The regions are specified by a finite comb of nearly light-like strips, with height $h$ positive and sufficiently small and tilt $\lambda=h^4$. ``Entropy'' here means the area of surfaces anchored at the boundary at infinity, compared with one common cutoff. The sign of $\Delta$ is the same when only the extremal surfaces inside one common compact wall compete, with their ends fixed on the wall and the wall placed far enough out.
+
+\lead{Size.} The violation is very small. For the comb of Section A and the tilt used in the proof, the leading-order formula never goes below about $-1.2\times 10^{-30}$, in units of the AdS radius squared. Section F gives a partition with four single teeth, for which we compute $\Delta\approx -6\times 10^{-9}$ at $h=0.3$ and $\lambda=10^{-8}$. That is more than $10^{21}$ times larger and much easier to check by computer.
+
+\subsection{Setup}
+
+Work in classical AdS$_4$ of radius 1 with metric $z^{-2}(-dt^2+dx^2+dy^2+dz^2)$, $u=t-x$ and $v=t+x$. Entropies are areas with the common positive factor $1/(4G)$ suppressed. The static inequality is $\Delta\ge 0$, where
+\begin{align*}
+\Delta={}& S(\mathrm{H}13)+S(\mathrm{H}14)+S(\mathrm{H}23)+S(\mathrm{H}24)+S(\mathrm{H}34)\\
+&-S(\mathrm{H}12)-S(\mathrm{H}3)-S(\mathrm{H}4)-S(\mathrm{H}134)-S(\mathrm{H}234).
+\end{align*}
+
+Here H is on the left, O on the right, with four strips between them. A strip with profile $V_i$, $i=1,2$, is $(u,v)=(\lambda s,-s)$, $0\le s\le V_i(y)$. One with $U_i$, $i=3,4$, is $(u,v)=(-s,\lambda s)$, $0\le s\le U_i(y)$. Omit zero-width pieces. At each $y$ the four profiles have at most one nonzero member. H extends to the left endpoint of the intervening strip, O starts at its right endpoint, and they meet at $x=0$ where none is present. For H joined to the strips in $I$ let $A$ be the sum of the $V_i$ absent from $I$ and $C$ the sum of the $U_i$ present in $I$. The resulting edge has $(u,v)=(\lambda A-C,\lambda C-A)$. Call the $V_i$ in $A$ and the $U_i$ in $C$ the \textbf{active profiles}. For example, H13 has the active set 23. In these terms, the signed list is
+\[
+{+}13\quad {+}14\quad {+}23\quad {+}24\quad {+}1234\quad {-}\varnothing\quad {-}123\quad {-}124\quad {-}134\quad {-}234.
+\]
+
+Section D constructs a common spacelike boundary realization. For reference, here is the whole static certificate. Encode the five plus terms and the five minus terms of $\Delta$, each in the order of its definition, by bit weights 1, 2, 4, 8, 16. Let $f$ map inputs 0 through 31 to the entries read across rows
+\[
+\begin{array}{rrrrrrrr}
+0&8&8&9&16&24&24&25\\
+16&24&24&25&17&25&25&27\\
+8&24&24&25&24&26&25&27\\
+24&25&28&29&25&27&29&31
+\end{array}
+\]
+
+The table sends the membership masks for O, H, 1, 2, 3, 4 to 0, 31, 9, 17, 26, 28 respectively from 0, 31, 3, 12, 21, 26. Direct finite verification consists of checking, for each input $m$ and each bit $w$ absent from $m$, that $f(m+w)$ contains all bits of $f(m)$ and has exactly one more bit. The table satisfies these 80 tests. Paths of bit flips then give Hamming contraction. Label the cells of five minimizing left cuts by membership, and take the five output bits as right cuts. Each interface contributes its nonnegative area times the Hamming distance, which cannot increase. Minimizing each right cut proves the static inequality.
+
+\subsection{The published five-region inequality}
+
+Bao, Nezami, Ooguri, Stoica, Sully and Walter (\emph{The Holographic Entropy Cone}, \arxiv{1505.07839}, Section 4.3) list several five-region inequalities for RT entropies. The third in their bulleted list is
+\begin{align*}
+&S(ABC)+S(ABD)+S(ABE)+S(ACD)+S(ACE)+S(BC)+S(DE)\\
+&\quad\ge S(AB)+S(ABCD)+S(ABCE)+S(AC)+S(ADE)+S(B)+S(C)+S(D)+S(E).
+\end{align*}
+
+Put $(A,B,C,D,E)=(\mathrm{H},3,4,1,2)$, with O as the purifier, and let $Q$ be the left side minus the right side. Comparing terms gives the exact identity
+\[
+\Delta=Q+I(1:2)+I(3:4),\qquad I(X:Y)=S(X)+S(Y)-S(XY).
+\]
+
+Both mutual informations are nonnegative here, by a static argument. Strips 1 and 2 lie in the boundary plane $t=\beta x$ with $\beta=(1-\lambda)/(1+\lambda)$, so the linear form $(t-\beta x)/z$ vanishes on their edges. The minimum principle of C1, applied to this form and its negative, puts every extremal surface with these edges in the slice $t=\beta x$. That slice is a totally geodesic copy of hyperbolic space, so $S(1)$, $S(2)$ and $S(12)$ are ordinary static entropies in it. The static input here is the usual one for RT: for each of these edges, which close at pinched tips, hyperbolic space contains a homologous surface of least area, meaning that no other homologous surface with this edge, corners allowed, has smaller area at the common cutoff, up to a term that vanishes as the cutoff is removed. Strips 1 and 2 do not touch, so their homology regions can overlap only away from the edge. The boundary of the union of the two regions is therefore a competitor for 12, which gives $S(12)\le S(1)+S(2)$. Strips 3 and 4 lie in $t=-\beta x$, and the same argument applies. At the common cutoff this gives $Q\le\Delta$, up to a term that vanishes as the cutoff is removed. Section E keeps $\Delta$ below a fixed negative number, so $Q<0$ once the cutoff is far enough out.
+
+The combination $\Delta$ itself is equation (4.3) of Bao and Ferko (\arxiv{2608.25287}), with their $(0;a,b,c,d)$ equal to $(\mathrm{H};3,4,1,2)$. They evaluate it on a regulated slice that approaches a light cone, and they ``assume that the five-party inequality is valid for the corresponding regulated HRT entropies'' (their Section 4.1). The example here shows that this is not automatic for HRT entropies. It is not one of their configurations, because its strips run along two different null directions and do not lie on one light cone.
+
+\section{A. Choice of data and order of limits}
+
+Use $\varphi(s)=\exp(-1/(1-s^2))$ for $|s|<1$, zero elsewhere. Let $E(y)=\varphi(y+2)$, $F(y)=\varphi(y-2)$. Periodize $\varphi(8(s-1/4))$ and $\varphi(8(s-3/4))$ with period 1 to get masks $a,b$. They have equal mean $\mu>0$ and disjoint closed supports on the circle. At integer frequency $n$ take the ordered unit profiles $(Ea(ny),Eb(ny),Fa(ny),Fb(ny))$. The physical profiles $(V_1,V_2,U_3,U_4)$ are $h$ times these. All profiles are smooth, and at each fixed $n$ their supports have a strictly positive separation.
+
+Let $a_1,a_2,c_3,c_4$ be the gradients in $(y,z)$ of the respective unit profiles after convolution in $y$ with $K_z(r)=2z^3/[\pi(r^2+z^2)^2]$. Define $J_n=\int z^{-2}(a_1\cdot a_2)(c_3\cdot c_4)\,dy\,dz$ over the half-plane. At each fixed $z>0$, integrating against a smooth kernel in $y$ gives convergence to the averaged masks, by integrating the bounded periodic primitive of each zero-mean oscillation by parts. This applies to both derivatives of $K$. For $z\le 1$, at bounded $y$ the two gradients from the more distant envelope are $O(z^2)$ uniformly in $n$, while $\int|\nabla K|\,dr\le C/z$ by scaling. With the $z^{-2}$ weight the product is bounded. For $R=\sqrt{y^2+z^2}\ge 8$, each gradient is bounded by $C z^2/R^4$, so the weighted product is bounded by $C/R^{10}$. On the remaining compact set away from $z=0$ the kernels are bounded. Lebesgue dominated convergence therefore gives
+\[
+J_n\to J_\infty=\mu^4\int z^{-2}\,|\nabla(K*E)|^2\,|\nabla(K*F)|^2\,dy\,dz>0.
+\]
+For example at $y=0$ and $z>6$ both $z$ derivatives are strictly negative by $\partial_z K=2z^2(3r^2-z^2)/[\pi(r^2+z^2)^3]$, hence the product is positive on an open set. Fix once and for all the least positive integer $n$ with $J_n>J_\infty/2$, which exists by this limit. This specifies a single comb without evaluating any oscillatory integral numerically. All smallness thresholds below may depend on this $n$. Set $\lambda=h^4$. At each chosen $h>0$ keep $\lambda$ fixed while removing the regulator.
+
+\section{B. Small graphs on the half-plane and on compact domains}
+
+Use spacelike embedded classical extrema, $C^2$ in the interior and continuous up to the edge. For the asymptotic problem a competitor is properly anchored, with no other end or boundary. This means that it is a proper surface in global AdS, with time unwrapped, and that every sequence on it that leaves every compact set has a subsequence that converges, in global conformal coordinates, to a point of the indicated curve, the closing point included. No assumption of graphicality or a small slope is imposed on competitors. A finite-wall competitor is compact with the indicated Dirichlet boundary and lies inside the wall, meaning that $(y,z)$ is in the closed domain $\overline{\Omega}_j$ defined below at each of its points. The comparison below will work even for interior immersed competitors with those properness conditions.
+
+Use spatial and time fields $f=(X,T)=(x,t)$ on $(y,z)$ and $\eta=\mathrm{diag}(1,-1)$ on the field indices. The base induced matrix is $g=I+Df^{\T}\eta\,Df$. Write $F(P)=\sqrt{\det(I+P^{\T}\eta P)}$, reusing the letter $F$ for the area integrand from here on. For small $P$ this is analytic. The equations are
+\[
+z^4\,\mathrm{div}(z^{-2}J(Df))=0,\qquad J(P)=\eta F_P(P)=F(P)\,P\,(I+P^{\T}\eta P)^{-1}.
+\]
+Here divergence acts on each row. Differentiating the determinant gives this formula. Variation in $x,t$ suffices because these two coordinate directions together with the graph tangents span the ambient tangent space. The two rows linearize to $L=z^2\Delta-2z\partial_z$, where $\Delta$ is the flat Laplacian in $(y,z)$. The edge $f_0$ is the $(x,t)$ conversion of $(\lambda A-C,\lambda C-A)$ in the setup. Use a compact smooth extension $e=f_0(y)\chi_0(z)$, with $\chi_0=1$ below 1 and 0 above 2.
+
+For later use, also take domains $\Omega_j$ in the $(y,z)$ half-plane. Start with a smooth bounded convex domain above $z=0$ with a flat bottom containing $|y|\le 2$ and interior containing $|y|\le 1$, $0<z\le 1$. One can round the distant corners of a larger rectangle. Dilate by $j$ and translate up by $\varepsilon_j=1/j$. Use $f=e$ on the whole boundary, so the data are zero except on the bottom. Take $j$ sufficiently large to contain the support in $y$ there. The dimensions used here are in AdS units.
+
+Here are details of the estimates to make the threshold uniform. Fix $0<\alpha<1$. For a positive weight $B=z^2(1+y^2+z^2)^{-5/4}$, measure the $C^{k,\alpha}$ norm in Euclidean balls of radius $c\,z$ centered at each point, using coordinates rescaled by the center height and dividing by the center value of $B$. Take the supremum, intersecting with the closed domain at finite walls. Use a fixed sufficiently small $c>0$. The spaces are Banach by local completeness and compatibility on overlapping balls. The ratios of weights and of heights on each such ball are bounded above and below uniformly. $B/z$ is bounded, and $B$ vanishes at $z=0$ and at infinity.
+
+\begin{enumerate}
+\item The inverse of $L$ on zero-data corrections from weighted $C^{0,\alpha}$ to weighted $C^{2,\alpha}$ has uniform norm. Indeed with $r^2=y^2+z^2$ and $m=5/2$, differentiation gives
+\[
+LB/B=-2+z^2\bigl[-4m/(1+r^2)+m(m+2)r^2/(1+r^2)^2\bigr]\le -2+m(m-2)=-3/4.
+\]
+On a finite domain the scalar uniformly elliptic Dirichlet theorem gives a solution, since $z\ge\varepsilon_j$, the domain is smooth, the coefficients are smooth and the zeroth order term vanishes. Comparison with $\pm(4/3)\,B\,\sup|\mathrm{source}/B|$ gives the weighted sup bound. In the rescaled balls the leading coefficient is $(z/z_{\mathrm{center}})^2$ times identity, uniformly elliptic, and all coefficient H\"older norms are bounded. The scaled boundary charts are uniformly smooth because the domain is a dilation of a fixed smooth one and $z/j$ is bounded. Choose $c$ small compared with its chart radius divided by $\sup(z/j)$. Interior and zero-Dirichlet boundary Schauder estimates on smaller balls now give the stated norm bound. On the open half-plane take a subsequential limit on compact subsets by Arzel\`a--Ascoli and diagonal extraction. The H\"older bounds pass to the limit, and uniqueness follows by the maximum principle since $B$ tends uniformly to zero at every end.
+\item Write $f=e+w$. The correction has zero boundary values. On each rescaled ball $Dw=O(B/z)$, $D^2w=O(B/z^2)$ in scaled H\"older norms, with constants proportional to the correction norm. The $z$ column of $J(De)$ vanishes where $e$ is constant in $z$. The residual on $e$ is $O(h\,B)$ because $e$ is compactly supported and the only term near zero is $z^2$ times a bounded horizontal derivative. Expanding the \emph{operator} as $z^2\,DJ(Df):D^2f-2z\,J(Df)_{\cdot z}$ shows bounded analytic dependence into the source space. In detail $J(P)-P$ starts at degree three. Products containing $D^2w$ have the factor $B$ after multiplication by $z^2$. Terms containing $D^2e$ are compactly supported with $z^2\le C\,B$ there. In the radial column, subtract the value at $De$ before estimating each term containing $Dw$, which supplies $B/z$. These estimates apply to H\"older differences by the product rule. On a ball of correction radius $r$ the nonlinear remainder has Lipschitz constant $C(|h|+r)^2$, uniformly for $|\lambda|\le 1$ and for all domains.
+\item Moving the remainder and $L\,e$ to the right and applying the inverse gives a contraction on a ball of radius $C_0\,|h|$, first fixing $C_0$ large and then $h$ sufficiently small. The contraction mapping theorem gives a unique small solution there. The analytic Banach-space implicit function theorem applies at zero because the derivative in $w$ is the bounded isomorphism $L$. In particular the half-plane solution depends analytically on $(h,\lambda)$ near $(0,0)$ and is odd in $h$ at fixed $\lambda$ by reflection. The matrix $g$ stays positive definite. The solutions are $C^2$ in the interior with the regularity needed below. They obey, uniformly,
+\[
+|Df|+z\,|D^2f|\le C\,h,\qquad |f-e|\le C\,h\,B,\qquad |D(f-e)|\le C\,h\,B/z.
+\]
+The finite solutions converge to the infinite solution locally in $C^2$ as $j$ grows. Every subsequence admits a further limit by the same estimates, and it belongs to the same contraction ball. Finitely many edges allow one common threshold.
+\end{enumerate}
+
+\section{C. Direct exclusion of competing extrema}
+
+This avoids the maximin construction of Wall (\arxiv{1211.3494}) and its existence and genericity assumptions. We use the positive-at-a-minimum Laplacian convention.
+
+\subsection{C1. Linear barriers in AdS}
+
+Use the AdS hyperboloid $Y\cdot Y=-1$ in signature $(-,-,+,+,+)$ with its time coordinate unwrapped. In the Poincar\'e patch its coordinates are
+\[
+Y=\Bigl(\frac{1+N}{2z},\,\frac{t}{z},\,\frac{x}{z},\,\frac{y}{z},\,\frac{1-N}{2z}\Bigr),\qquad N=x^2+y^2+z^2-t^2.
+\]
+The first and last entries are $Y_-$ and $Y_3$. On every spacelike extremal two-surface $M$, with surface Laplacian $\Delta_M$,
+\[
+\Delta_M Y=2\,Y.
+\]
+Indeed the trace of the second fundamental form in AdS vanishes. In the ambient flat embedding the remaining trace is along $Y$, and twice differentiating $Y\cdot Y=-1$ in an orthonormal frame fixes the coefficient to 2. All calculations on the time cover are local.
+
+In the infinite problem the edge closes at one extra boundary point. In global variables write $Y=(\cos\tau,\sin\tau,a,b,c)/d$ with $a^2+b^2+c^2+d^2=1$, $d>0$. The extra point is $c=-1$, $\tau=0$. The graph in B approaches just this compact curve since $f$ is bounded, decays at infinity, and has the specified trace. On the curve $\cos\tau\ge c_0>0$, by smallness and compact support. Consequently $Y_-$ tends uniformly to $+\infty$ at all ends of any properly anchored competitor. The minimum principle gives $Y_->0$ (a zero interior minimum forces the identically zero solution). A closed component is impossible since each ambient linear coordinate would have zero maximum and minimum. Thus all components are anchored. Whenever an ambient linear form has nonnegative conformal boundary values, add $\delta Y_-$ for $\delta>0$. The sum goes to $+\infty$, so it is nonnegative by the same minimum argument. Send $\delta$ down to zero. In particular $Y_-+Y_3$ is strictly positive inside, using the strong minimum principle and positivity on the finite edge. This puts the competitor in the Poincar\'e chart on the sheet of the specified anchors. The only possible exception would be a separate component anchored solely at the extra point. Such a component is impossible because all linear forms vanishing on that boundary ray would have to vanish identically by applying the argument to both signs, whereas $Y$ is timelike. In the compact wall problem the same linear comparison is just the minimum principle with boundary on the wall.
+
+\lead{Which surfaces compete inside the wall.} The compact-wall comparison evaluates $f_j$ at the point $(y,z)$ of the competitor, so it needs $(y,z)$ in $\overline{\Omega}_j$. This is part of the compact-wall problem as posed in B: the walled region is the whole space there, and only extremal surfaces inside it compete. The condition has content only where the wall faces upward. To see this, let $(a,b)$ be the outward unit normal of $\Omega_j$ at a boundary point, so that $ay+bz\le c$ on the convex domain, with equality at that point. Then $q=(c-ay-bz)/z$ is nonnegative on the edge of the competitor and satisfies $(\Delta_M-2)q=2b$. If $b\le 0$ the minimum principle gives $q\ge 0$, so no competitor can cross the bottom or the vertical sides. If $b>0$, as on the flat top, this argument gives no bound. For a general edge there is none: a hemisphere anchored on a circle in the plane $z=c$ rises above that plane. The ends $|x|=j$ used in D need no condition, because $(2\mp x)/z$ is positive on the edge and so on the whole competitor, which gives $|x|<2<j$. A competitor may touch the wall from inside. The formulas of C2 still hold at such a point, because the closed-domain H\"older bounds of B make $f_j$ of class $C^2$ up to the wall. The problem on the full half-plane has no wall and needs no such condition.
+
+Fix $y_0$ and denote $f_0(y_0)$ by $(x_0,t_0)$. Let $L_0=O(h)$ bound the Euclidean Lipschitz constant of the edge fields, and choose $k=2L_0$, with $L_0$ small. For each $r>0$ and each component $\xi=x-x_0$ or $t-t_0$, the following are nonnegative on every competitor:
+\[
+\Bigl[\,k\,\bigl((x-x_0)^2+(y-y_0)^2+z^2-(t-t_0)^2+r^2\bigr)/(2r)\pm\xi\,\Bigr]\Big/z.
+\]
+They are linear forms in $Y$. On the boundary the quadratic part before adding $r^2$ is at least $(1-L_0^2)(y-y_0)^2$. The arithmetic-geometric mean bound and $|\xi|\le L_0\,|y-y_0|$ give the claim there. At the extra point the conformally rescaled leading term is nonnegative. At a finite wall all boundary data are $f_0(y)$ where $y$ is in its support on the bottom, but on the \textbf{upper} boundary the data are zero even if $y$ is in that support. For that portion use the same argument with distance $\sqrt{(y-y_0)^2+z^2}$ and increase $L_0$ by $C\,h$ if needed. Indeed $f_0(y)$ differs from the wall value only where $z\ge 1$ and $|f_0|\le C\,h$. Thus the same $k=O(h)$ works independently of $j$.
+
+At any interior point set $y_0=y$ and minimize over $r$. The inequalities for all $r$ first imply that the quadratic part is nonnegative. They then give
+\[
+|\xi|\le k\sqrt{(x-x_0)^2+z^2-(t-t_0)^2}\le k\sqrt{(x-x_0)^2+z^2}.
+\]
+Since $k<1$ both deviations are $O(h\,z)$. On the known graph $|f-f_0|\le C\,h\,z$ by B and the extension formula. Thus the Euclidean two-vector $W=((x,t)-f(y,z))/z$ on any competitor has $\sup|W|\le C\,h$. No bound on the tangent boost of the competitor has been assumed.
+
+\subsection{C2. A differential inequality that handles folds}
+
+At a point of $M$ choose an orthonormal frame for its positive induced metric. Let $A$ be the 2 by 2 matrix of $d(y,z)/z$ on that frame, $C$ the matrix of $d(x,t)/z$, and $D$ the matrix of $dW$. These letters are local to this argument. Direct differentiation and the metric give
+\[
+C=P\,A+D,\qquad P=Df+W e_z^{\T},\qquad A^{\T}A+C^{\T}\eta\,C=I.
+\]
+Here $e_z=(0,1)^{\T}$. Since $|P|=O(h)$, taking the trace and using $|C|^2\le 2|P|^2\,|A|^2+2|D|^2$ gives $|A|\le C_1(1+|D|)$ in the Frobenius norm. Put $G=I+P^{\T}\eta P$. Its eigenvalues are uniformly near one. Substitution gives
+\[
+|A^{\T}G A-I|\le C_2\,(|D|+|D|^2).
+\]
+For any square $B_1$ the Frobenius norms of $B_1^{\T}B_1-I$ and $B_1B_1^{\T}-I$ agree by cyclicity of trace. Apply this to $G^{1/2}A$ and conjugate back. Since $|P-Df|=|W|$, the inverse identity for $G$ and $g$ gives
+\[
+|A A^{\T}-g^{-1}|\le C_3\,(|W|+|D|+|D|^2).
+\]
+This bound also holds where the projection loses rank.
+
+For a scalar function $v(y,z)$, the chain rule and the linear equations for $1/z$ and $y/z$ give
+\[
+(\Delta_M-2)(v/z)=z\,D^2v:(A A^{\T})-2\,v_z.
+\]
+For clarity, the first-derivative coefficient of $y$ vanishes because $(\Delta_M-2)(y/z)=0$. For $z$ it equals $-2$ because $(\Delta_M-2)(z/z)=-2$. On the known graph $A A^{\T}=g^{-1}$. Subtract the graph equation for each component of $f$ from that on $M$ to get
+\[
+(\Delta_M-2)\,W=-z\,D^2f:(A A^{\T}-g^{-1}).
+\]
+It follows that
+\begin{align*}
+\Delta_M|W|^2&\ge 4|W|^2+2|D|^2-C_4\,h\,|W|\,(|W|+|D|+|D|^2)\\
+&\ge 3|W|^2+|D|^2
+\end{align*}
+after reducing $h$, since $|W|\le C\,h$ and $2|W||D|\le|W|^2+|D|^2$. All constants are independent of the competitor and of the compact domain index.
+
+On a compact competitor $W=0$ on its boundary, so the maximum principle forces $W=0$. On the properly anchored competitor apply it instead to $|W|^2-\delta Y_-$. This tends to $-\infty$ at every end, because $W$ is bounded and $Y_-$ tends to $+\infty$ there, so a positive supremum would be attained inside. But at any positive maximum its Laplacian is strictly positive, since $\Delta_M Y_-=2Y_-$. Let $\delta$ tend to zero. Again $W=0$. Thus the image is in the known graph. It is open in the graph by equal dimension and immersion, and closed in its interior by properness. The base is connected. The image must be the whole graph, and multiplicity cannot lower area. This is uniqueness among regular spacelike anchored extrema, independent of topology. It remains to check that the constructed graphs themselves are spacelike homologous to the required boundary regions.
+
+\section{D. Spacelike homology on the original partition}
+
+The following explicit extension is useful because the boundary slope approaches one as $h$ decreases. A generic small error in that slope would be too large. All constants apart from $h$ and the cutoff may depend on the fixed comb.
+
+Choose a smooth angle $\theta$ equal to 0 on the $V$ supports, $\pi$ on the $U$ supports and $\pi/2$ outside a compact set. Let $\psi$ be a smooth compactly supported odd function equal to its input on $[-2,2]$ with $|\psi'|\le 1$. Such a function can be obtained by integrating a smooth even derivative equal to 1 there, tapering to 0 and adding a wider negative part of matching integral bounded by 1. Set
+\[
+b(x,y)=\beta\,h\,\psi(x/h)\cos\theta(y),\qquad \beta=(1-\lambda)/(1+\lambda).
+\]
+Then $b$ and $b_y$ are $O(h)$, $|b_x|\le\beta$, and $|\nabla b|^2\le\beta^2$ since $h\,\sup|\psi|\,\sup|\theta'|\le 1$ for small $h$. All required endpoints have $|x|<h$. The partition in the setup on $t=b$ has exactly the desired anchors and disjoint interiors. The data are zero outside a compact set. In particular $b(X_0(y),y)=T_0(y)$ for each edge.
+
+For a finite wall take the spatial solid $[-j,j]\times\overline{\Omega}_j$ for $j>3$, in the order $x,(y,z)$. Smooth its end corners outside $|x|\le 2$ if desired, keeping the slices at fixed $(y,z)$ intervals containing $[-2,2]$ in the interior. The boundary time is $b$ on the flat bottom and zero on all other parts. Every curve $x=X_0$ on the bottom continues as $x=0$ on the rest of the lateral wall, closing smoothly. H and O occupy the left and right parts there, with no strips away from the bottom. These are compact spatial cutoffs of the given patch. As in B and C, only surfaces inside this solid with the stated boundary are considered, with no permission to end freely on the wall.
+
+Here and below take $\varepsilon=0$ on the full half-plane, $\varepsilon=1/j$ on $\Omega_j$. Let $s=z-\varepsilon$. Choose a smooth cutoff $0\le\rho\le 1$ of $\sqrt{K}s$, equal to 1 at zero and vanishing for $\sqrt{K}s\ge 1$, with
+\[
+c\,K s^2\le 1-\rho^2,\qquad 1-\rho\le C\,K s^2,\qquad |\partial_z\rho|\le C\,K s
+\]
+in the transition range $0\le\sqrt{K}s\le 1$. For example use $\exp(-K s^2/(1-K s^2))$ there. Take a fixed smooth $\chi(x)$ equal to 1 on $|x|\le 1$ and 0 on $|x|\ge 2$. Define the bulk time for this edge by
+\[
+B_f(x,y,z)=\rho\,b(x,y)+\chi(x)\,[T(y,z)-\rho\,b(X(y,z),y)].
+\]
+This gives exactly $T$ at $x=X$ and $b$ on the bottom. Elsewhere on a compact wall it gives zero since the support of $\rho\,b$ is near the bottom and $f$ has zero data on the far wall.
+
+Here is the uniform slope check. Choose $K$ large but fixed and $\varepsilon$ sufficiently small that $z<1$ throughout the transition. In that collar
+\[
+|X-X_0|+|T-T_0|\le C\,h\,z^2,\qquad |D(f-f_0)|\le C\,h\,z.
+\]
+By the identity in C2, each component of $f$ solves $z\,D^2f:g^{-1}=2\,\partial f/\partial z$, which has no zeroth order term, so the maximum principle gives $|X|\le\max|X_0|<h$. (On the half-plane, apply it for $z\ge\delta$ and let $\delta\to 0$, using the bound on $f-e$.) Thus $X$ and $X_0$ are inside the linear part of $h\,\psi(x/h)$, and the quantity $d=T-b(X,y)$ satisfies $|d|\le C\,h\,z^2$ and $|Dd|\le C\,h\,z$. This follows directly by subtracting $T_0=\beta X_0\cos\theta$. For $|x|\le 1$, $B_f=\rho\,b(x,y)+d+(1-\rho)b(X,y)$. Its $x$ derivative is $\rho\,b_x$. Its $y$ derivative differs from $\rho\,b_y$ by at most $C\,h(z+K s^2)$, and its $z$ derivative is bounded by $C\,h(z+K s)$. Consequently
+\[
+|\nabla B_f|^2\le\rho^2\beta^2+C\,h^2\,[z+z^2+K s^2+K^2s^2].
+\]
+The constants here are independent of $K\ge 1$. The available margin $1-\rho^2\beta^2$ is at least $c_1(h^4+K s^2)$, since $\lambda=h^4$. To absorb $C\,h^2z$ use $z=s+\varepsilon$ and $C\,h^2s\le c_1h^4/4+C's^2$. First choose $K$ to absorb $C's^2$, then $h$ small to absorb the terms quadratic in $s$ with coefficient $O(h^2(K+K^2))$, then $\varepsilon$ sufficiently small compared with $h^2$. For $|x|>1$ in the collar the $b(x,y)$ term vanishes and all derivatives are $O_K(h)$. Outside the collar the time is just $\chi\,T$ with the same small bound. We obtain a strict uniform slope below one at each chosen $h$, simultaneously for all sufficiently large $j$ and all required graphs.
+
+The resulting spacelike slice contains both the graph and the original region. The portion $x\le X$ is the desired homology region. On a compact solid the bounded graph is Cauchy since time minus the graph height increases strictly along causal curves and has opposite signs at the two ends of every inextendible timelike curve, with the timelike wall included.
+
+For the full patch the slice also closes on global AdS. Write $r=|(x,y,z)|$ and $t=B_f$. At fixed spatial direction its global spatial projection preserves that direction and the ratio of the last embedding spatial coordinate to the transverse radius is $(1-r^2+t^2)/(2r)$. This decreases strictly from $+\infty$ to $-\infty$ since $1+r^2+t^2-2rt\,\partial_r t>0$. Thus the projection covers the spatial hemisphere once. Near the added pole use the inverted chart $(t,x,y,z)/N$. There $t$ and its flat spatial derivatives tend to zero before inversion, by the cutoff $\chi$ and the decay estimates of B. Differentiating inversion shows the transformed spatial Jacobian is $r^{-2}$ times an orthogonal reflection plus $o(r^{-2})$, and the transformed time derivative is $o(r^{-2})$. Hence the time graph closes with zero slope there. It is a Cauchy slice in the conformal cylinder, since it is a spacelike graph over the compact hemisphere with the timelike boundary included. The two sides of the graph have the required traces at the closing point as well.
+
+\lead{Conclusion.} For these ten cuts at small $h$ the graph extrema actually satisfy spacelike homology and are unique by C. They are HRT in the stated classical anchored sense. Each surface has its own slice, and no slice is asked to contain two of them. Neither a common maximizing bulk slice nor an existence theorem for maximin surfaces was used.
+
+\section{E. Strict sign and compact regulators}
+
+Write $\Sigma_\pm$ for the signed sum over the ten active sets in the setup. On the full half-plane let $f$ be the solution for each set and on $\Omega_j$ let $f_j$ be its finite-wall analogue. Use the common function $F$ of B. The references $e$ are chosen separately by the same rule for each set. Their signed density $\Sigma_\pm F(De)$ vanishes pointwise at every positive tilt. At each $y$ only one profile and its derivatives can contribute, the profile appears exactly three times on either side, and there are five terms on each side.
+
+For either solution write $w=f-e$, or $w_j=f_j-e$ as appropriate. The exact integrated remainder after subtracting the reference is represented by
+\begin{align*}
+R(e,w)={}&z^{-2}\,[F(De+Dw)-F(De)-F_P(De):Dw]\\
+&-\mathrm{div}(z^{-2}F_P(De))\cdot w.
+\end{align*}
+The linear term was integrated by parts. On a finite Dirichlet domain $w_j$ vanishes on the boundary. On a truncation of the full solutions the only possible contribution comes from the flat bottom, where the radial column of $F_P(De)$ is identically zero. All far-boundary fluxes vanish by compact support of $De$. This also avoids having to bound an individual nonintegrable area by an absolute error.
+
+The square bracket times $z^{-2}$ is bounded by $C\,h^2B^2/z^4=C\,h^2(1+y^2+z^2)^{-5/2}$. The last term is supported on a fixed compact set in the closed half-plane and is bounded there by $C\,h^2$, since $|w|\le C\,h\,z^2$ near zero and the divergence is $O(h/z^2)$. These are integrable majorants independent of $j$. By local convergence and dominated convergence, both the actual minimal extremal areas on the compact walls and the truncations of the original surfaces obey
+\[
+\lim_j\Delta_j=\Sigma_\pm\int R(e,w)\,dy\,dz=:\Delta(h,\lambda).
+\]
+In the compact-wall prescription every surface is anchored on exactly the same compact partition. The estimates also show that one can send a separate far radius to infinity while sending $\varepsilon$ to zero, with no required relation between them beyond eventual inclusion of each compact subset.
+
+For the expansion, $R$ is analytic into $L^1$ for small data. In the first line the Taylor remainder has two factors of $Dw$ and an analytic Hessian bounded for $|De|+|Dw|$ small. Each corresponding power series is absolutely convergent there, with the two weighted factors providing the integrable bound just given. The second line is analytic by the same compact-support and radial-column estimate. Thus the Taylor coefficients may be integrated. Simultaneous reversal of the profiles makes the area even in $h$. To evaluate the coefficients at $\lambda=0$, the linear fields are given by convolution with $K_z(r)=2z^3/[\pi(r^2+z^2)^2]$. Direct differentiation gives $L\,K=0$, its integral is 1 by the substitution $r=z\tan\theta$, and scaling makes it an approximate identity for continuous compact data. Uniqueness by the maximum principle identifies it with the linearized solution. It decays at infinity. Its radial derivative is $O(z)$ at the boundary by the correction estimate in B.
+
+With $p=\nabla u$ and $q=\nabla v$ the determinant is $1-p\cdot q-(p_yq_z-p_zq_y)^2/4$. The square root gives $-p\cdot q/2$ and $-|p|^2|q|^2/8$ at degrees two and four. In the quartic, the contribution bilinear in the first- and third-order fields vanishes by integrating against the first-order equation. The third-order field has zero trace and is $O(B)$, and the lower boundary flux is $O(\varepsilon)$ after integration in $y$ by the stated decay bounds. At large radius both fields' gradients are $O(B/z)$, so the far flux is bounded by $C$ times the integral of $B^2/z^3$ on the outer semicircle, which tends to zero. The signed list contains every mixed pair and mixed triple equally often on either side. Only the four-distinct-index quartic survives, with coefficient $-4/8$. Therefore
+\begin{align*}
+\Delta(h,0)&=-h^4J_n/2+O(h^6),\\
+\Delta(h,h^4)&=-h^4J_n/2+O(h^6).
+\end{align*}
+For the second equality, analyticity gives an $O(\lambda)$ change in the quadratic coefficient at fixed comb, and the constant term is zero for every $\lambda$. The tilt is a choice of boundary data, not a cutoff-dependent quantity. Take any $h>0$ below the common existence, comparison and homology thresholds and so small that the final error is less than $h^4J_n/4$. Such an interval exists analytically. Fix this $h$. For all sufficiently large $j$, both the compact walls and the truncations at the common cutoff have $\Delta_j<-h^4J_n/8$. This is an existence proof, with no claim for a particular decimal height or cutoff.
+
+\subsection{Outside results used through E}
+
+\begin{itemize}
+\item \lead{Lebesgue dominated convergence, integration by parts and the divergence theorem.} Sections A and E give the majorants and boundary terms. Integration by parts is first on bounded smooth or piecewise smooth domains away from $z=0$. The zero-mean mask calculation is on compact support. The flux at infinity is estimated before passing to the limit.
+\item \lead{Scalar elliptic Dirichlet existence, maximum and strong maximum principles, and interior and boundary Schauder estimates} in the usual classical H\"older versions (e.g.\ Gilbarg--Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, chapters 3 and 6). Section B checks ellipticity, coefficient regularity, boundary charts, data and the nonpositive zeroth order term. The scalar surface Laplacian in C is locally elliptic because the competitor is spacelike. Only interior extrema or compact Dirichlet comparisons are used. For unbounded ends the explicit diverging barrier makes any adverse extremum interior. No estimate uniform in a competitor's tangent boost was assumed.
+\item \lead{Arzel\`a--Ascoli and diagonal subsequence extraction.} Section B supplies uniform H\"older bounds on derivatives through order two on every interior compact set. Exhaustion gives local $C^2$ convergence and the same bounds on the limit.
+\item \lead{Banach contraction mapping theorem and analytic implicit function theorem.} The spaces, complete balls, uniform contraction estimates, analytic operator and boundedly invertible derivative are given in B. The inverse function theorem in finite dimensions is used for the local images in C and the regular coordinate changes in D, where full rank or monotonicity with nonzero derivative was checked.
+\item \lead{Elementary Euclidean calculus and finite-dimensional linear algebra.} The only matrix square root in C is of a positive definite matrix uniformly near $I$. The embedding-space identity, time-slice construction and comparison were derived directly. The graph recutting proof in the setup is finite and self-contained. HRT itself is used as the definition of entropy. No gravitational entropy inequality, comparison of areas along null rays, maximin existence, or null genericity assumption is an input to A--E. The same holds for the corollary $Q<0$, which adds only the static input stated with it above. Section F also uses the focusing equation for null rays.
+\end{itemize}
+
+\section{F. A larger example, computed}
+
+The comb in A was chosen so that the sign of $J_n$ follows from a limit. Sections B--E use nothing else about it. They work for any four smooth, compactly supported profiles with separated supports and values in $[0,1]$, placed as in the setup, provided that $J>0$. Here $J$ is the integral of Section A formed with those profiles. We now take profiles that make the effect far larger, and evaluate it numerically.
+
+\lead{Set-up.} Use one wide tooth per strip. With the same $\varphi$ and $h>0$, let
+\begin{align*}
+V_1&=h\,|y|\,\varphi((\ln|y|+0.32)/0.3),& V_2&=h\,|y|\,\varphi((\ln|y|-0.32)/0.3)& &\text{for } y<0,\\
+U_3&=h\,|y|\,\varphi((\ln|y|+0.32)/0.3),& U_4&=h\,|y|\,\varphi((\ln|y|-0.32)/0.3)& &\text{for } y>0,
+\end{align*}
+and zero otherwise. The teeth occupy $0.538<|y|<0.980$ and $1.020<|y|<1.859$, so their order along the edge is 2, 1, 3, 4. They reach heights $0.27h$ and $0.52h$. The tilt $\lambda$ is now chosen separately from $h$.
+
+\lead{Leading order.} The expansion in E, with the $\lambda$ term kept, reads
+\[
+\Delta\approx-h^4J/2+\lambda\,h^2P,\qquad P=-\int z^{-2}(a_1\cdot a_2+c_3\cdot c_4)\,dy\,dz.
+\]
+Three numerical routes give $J=1.746\times 10^{-6}$ and $P=1.110$. So $\Delta$ is negative at this order when $\lambda<h^2J/(2P)$, which is $7.1\times 10^{-8}$ at $h=0.3$. The strips have to be almost light-like. For comparison, the comb has $J_1=5.26\times 10^{-11}$, $J_\infty=7.80\times 10^{-11}$ and $P=0.0468$ at $n=1$. The rule in A therefore selects $n=1$, and with $\lambda=h^4$ the formula has its minimum, $-1.2\times 10^{-30}$, at $h=1.9\times 10^{-5}$.
+
+\lead{Full equations.} The next table gives $\Delta$ from numerical solutions of the nonlinear equations of B for all ten surfaces on the full half-plane, with $\lambda=10^{-8}$ and no expansion in $h$. We use a spectral method with $2048\times 128$ grid intervals in $\ln r$ and the polar angle, where $r^2=y^2+z^2$ and $f/r$ is taken periodic for $-6\le\ln r\le 6$. A grid of $2048\times 96$ gives the same digits.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$h$ & $\Delta$ & leading order & largest slope of $T$\\
+\midrule
+0.2 & $-9.52\times 10^{-10}$ & $-9.53\times 10^{-10}$ & 0.28\\
+0.3 & $-6.06\times 10^{-9}$ & $-6.07\times 10^{-9}$ & 0.41\\
+0.5 & $-5.15\times 10^{-8}$ & $-5.18\times 10^{-8}$ & 0.69\\
+0.7 & $-2.02\times 10^{-7}$ & $-2.04\times 10^{-7}$ & 0.97\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We evaluate $\Delta$ in two ways that agree to five digits on this grid. One subtracts the area densities of the ten surfaces pointwise. The other uses $\Delta=-\tfrac12\,\Sigma_\pm\int|k|^2\,dA$, where $k$ is the second fundamental form and $|k|^2$ is taken with the indefinite metric on the normal directions. It follows from the Gauss equation and the Gauss--Bonnet theorem, because the topological and boundary terms cancel in the signed sum, and it needs no cutoff. A separately written program of the same type gives the same digits.
+
+A program of a different type uses finite elements inside the rectangular wall $|y|\le 10$, $z_0\le z\le 10$ with fixed ends. At $h=0.3$ and $\lambda=10^{-8}$ it gives $\Delta=-5.73$, $-6.08$, $-6.09$, $-6.07$ and $-6.06$ $(\times 10^{-9})$ for $z_0=0.1$, $0.05$, $0.025$, $0.0125$ and $0.00625$. Another program, written independently, solves for $X$ and $T$ with finite elements of degree six on a graded mesh, and gives $-6.063\times 10^{-9}$ for $|y|\le 14$, $0.0025\le z\le 14$. As a control, $\lambda=1$ puts all regions on one moment of time, and the spectral program then gives $\Delta=+0.096$ at $h=0.3$.
+
+\lead{The regions at these heights.} All strips satisfy $t=-\beta|x|$ with $\beta=(1-\lambda)/(1+\lambda)<1$, since $V$ strips lie at $x<0$ and $U$ strips at $x>0$. So the slice $t=-\beta\min(|x|,h)$ contains all six regions on one acausal boundary slice for every $h$.
+
+\lead{Why these are HRT areas.} We have not shown that $h=0.3$ lies below the thresholds of B, C and D, so we identify the full half-plane surfaces in another way. The rivals are those of Section B, $C^2$ inside and only continuous up to the edge. Let $f=(X,T)$ be one of the ten solutions, with $\sup|\nabla T|<1$ and with the bounds $|f-e|\le C\,B$, $|D(f-e)|\le C\,B/z$ and $|D^2(f-e)|\le C\,B/z^2$ of Section B for some constant $C$. In particular $\partial f/\partial z$ and $z\,D^2f$ tend to zero at the edge, and $Df$ and $z\,D^2f$ tend to zero at the extra boundary point.
+
+\emph{Our slice.} The slice $t=T(y,z)$, with no dependence on $x$, is spacelike because $\sup|\nabla T|<1$, and since $T$ is bounded it closes at the extra boundary point. It need not be smooth there, only Lipschitz with slopes uniformly below one, and we use no more than that. It contains the surface $x=X(y,z)$ and all its translates in $x$. The part $x\le X_0(y)$ of its boundary has the same edge as the region, hence the same domain of dependence, which is all that the homology condition depends on. So our surface is homologous to the region. Every translate is extremal in spacetime, hence has zero mean curvature in the slice, and together they fill the slice. Their unit normal field in the slice is therefore divergence-free. Let $M$ be a surface in the slice that is homologous to ours, and cut both off at the boundary of a domain $\Omega_j$ of B. The flux of the normal field is the area for our surface and at most the area for $M$. So the cut area of ours is at most the cut area of $M$ plus the area of the strip between them on the cutoff surface.
+
+\emph{Agreement near the edge.} Let $S'$ be any rival homologous to the region, so that $S'$ and the region bound part of an acausal slice. Near the edge and the extra boundary point it satisfies
+\[
+|(x,t)-f(y,z)|\le C\,d(y,z),\qquad d=z^{17/8}\,(1+y^2+z^2)^{-9/8},
+\]
+where $C$ may depend on $S'$. To see this, take an edge point $e_0$ and a null vector $k$ normal to the edge there. For small $r$ of either sign, the boundary point $p=e_0+r\,k$ is not timelike related to any point of the edge. Indeed the squared interval from $e_0$ to the edge point at $y$ is at least $(1-L^2)(y-y_0)^2$, where $L<1$ is the Lipschitz constant of $T_0$, and the term linear in $r$ is $O(|r|(y-y_0)^2)$ because $k$ is normal to the edge. So the linear form that vanishes on the light cone of $p$ is nonnegative on the edge, and by C1 it is nonnegative on $S'$. (At these heights C1 needs only $|T_0|<1$.) With both signs of $r$ and both null normals, this gives $|\xi|\le C(|\xi|^2+z^2)$ for $\xi=(x,t)-f_0(y)$. Since $S'$ reaches the boundary only at the edge, $\xi$ tends to 0 there. Hence $|\xi|\le C\,z^2$, and the vector $W=((x,t)-f)/z$ of C1 tends to 0 at the edge. The same holds at the extra boundary point in the inverted chart, because inversion does not change $(x,t)/z$.
+
+Near the edge the derivation in C2 now works at any height. It needs only that $W$ and $z\,D^2f$ are small, that $Df$ is bounded, and that $\sup|\nabla T|<1$, so that the $t$ row of $P$ has norm below one. This row bound gives $|A|\le C(1+|D|)$ and keeps $G$ between two positive multiples of $I$. Hence $\Delta_M|W|^2\ge 3|W|^2+|D|^2$ there. Compare with $\sigma=(1+y^2+z^2)/(2z)$, which tends to infinity exactly at the edge and the extra boundary point. The identities of C2 give
+\begin{gather*}
+\Delta_M\,\sigma=2\sigma+z(|A|^2-2),\qquad |\nabla_M\,\sigma|^2=\sigma^2\,(1+o(1)+O(|D|+|D|^2)),\\
+\Delta_M\,\sigma^{-9/4}\le\sigma^{-9/4}\,(45/16+o(1)+C|D|+C|D|^2),
+\end{gather*}
+and $45/16<3$. Here the error terms $o(1)$ use $\partial f/\partial z\to 0$ and $z/\sigma\to 0$ at the edge, and $Df\to 0$ at the extra point, where $z/\sigma$ need not be small but $|A|^2-2=o(1)+O(|D|+|D|^2)$. Choose $\sigma_1$ large, and $K$ so that $K\sigma_1^{-9/4}$ is the supremum of $|W|^2$ over $\sigma\ge\sigma_1$, which is small. Then $|W|^2-K\sigma^{-9/4}$ is at most zero at $\sigma=\sigma_1$ and tends to zero at the edge. At a positive maximum its Laplacian would be positive, because the terms with $D$ are absorbed by $|D|^2$. So it is never positive, and $z|W|\le C\,z\,\sigma^{-9/8}$ is the bound stated above.
+
+For rivals that are $C^2$ up to the edge there is a shorter way. The graph equation $z\,D^2f:g^{-1}=2\,\partial f/\partial z$ fixes such a rival through order $z^2$ as $f_0+z^2f_0''/(2+2X_0'^2-2T_0'^2)$. It fixes our surface to the same order, by comparing the remainder with a multiple of $z^{5/2}$. At the extra point the same argument for the rival in the inverted chart, and $|f|\le C\,B$ for ours, give the same agreement. So the two differ by $o(z^2/(1+y^2+z^2))$, and this is enough below.
+
+\emph{The comparison.} For each boundary point $p$ in the domain of dependence of the region or of its complement, the linear form that vanishes on the light cone of $p$ is nonnegative on the edge. By C1 it is nonnegative on $S'$ and positive inside, so no interior point of $S'$ is causally related to $p$. Hence the null boundary of the entanglement wedge of $S'$ meets our slice in a surface $M$ that is also homologous to the region. The null rays that reach $M$ leave $S'$ at right angles with zero expansion, at most one from each point of $S'$. None starts on the edge, because our slice is acausal and contains the edge. Since $R_{kk}=0$ in empty AdS, the focusing equation shows that the area cannot grow along them. A ray that starts on $S'$ near the edge reaches our slice within a coordinate distance $|t-T|/(1-\sup|\nabla T|)=O(d)$, and rays from the rest of $S'$ stay away from the edge, because the interior of $S'$ is not causally related to any edge point. So $M$ lies within $O(d)$ of our surface near the edge, and the part of $M$ inside a cutoff moved inward by $O(d)$ comes from the part of $S'$ inside the original cutoff. The integral of $d/z^2$ over the boundary curve of $\Omega_j$ tends to zero as $j$ grows. It bounds the area of the strip above, and also the change of our own area when the cutoff moves by $O(d)$. Hence the area of $S'$ at the common cutoff is at least the area of ours, up to a term that vanishes as the cutoff is removed. Our surface therefore has the HRT area. This is the comparison Wall uses to relate HRT and maximin surfaces (\arxiv{1211.3494}), applied here directly.
+
+The same argument covers the comb at small $h$, where $|\nabla T|\le C\,h$ by B. For the common cutoff it is a second route from B to the HRT areas, and for rivals that are $C^2$ up to the edge it does not use the differential inequality of C2. It does not cover the compact walls, because null rays can leave the walled region.
+
+The solutions in this section are computed, with no certified error bounds. The argument above takes from the computation that they exist, that they obey the bounds of B, and that $\sup|\nabla T|<1$. The proof in A--E does not use them.
+
+\section{G. Open question}
+
+It remains open whether the violation survives the excised-buffer regulator of Grado-White, Grimaldi, Headrick and Hubeny (\arxiv{2502.09894}, Section 2). There the surfaces end on the extremal surface that bounds the removed buffer, and their ends can slide along it. Section C needs fixed ends and does not cover that case.
+
+\lead{Note added.} After proving this, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 (\href{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}{github.com/arhancanli/quantavane-hrt-entropy-cone-violation}).
+
+\lead{Acknowledgments.} We thank Xin-Xiang Ju for pointing us to this question.
+
+\end{document}
