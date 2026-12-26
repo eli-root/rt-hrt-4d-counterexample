@@ -9,7 +9,7 @@ We prove that in pure AdS₄, for nearly light-like regions, classical HRT entro
 
 **The inequality.** Cut the boundary into H, 1, 2, 3, 4 and the rest, O. Static areas S obey\
 Δ = S(H13)+S(H14)+S(H23)+S(H24)+S(H34) − S(H12)−S(H3)−S(H4)−S(H134)−S(H234) ≥ 0.\
-Δ is the third five-region inequality of Bao et al. (2015, Section 4.3) plus I(1:2) + I(3:4), so Δ < 0 breaks that too. As 1 never touches 2, nor 3 touches 4, the divergences cancel in Δ.
+Δ is the third five-region inequality of Bao et al. (2015, Section 4.3) plus I(1:2) + I(3:4). So Δ < 0 breaks that too, assuming ordinary subadditivity for the static areas of 1, 2, 3 and 4. As 1 never touches 2, nor 3 touches 4, the divergences cancel in Δ.
 
 ![Two drawings of one folded boundary slice. Panel a shows H on the left and O on the right, with teeth 1 and 2 cut into H and teeth 3 and 4 cut into O, all running back in time close to light rays. Panel b shows the region H13, whose edge goes around 2 and 3.](RT-HRT-4D_One-Pager-Picture_2026-12-24_v1.png)
 
@@ -27,7 +27,7 @@ Here h scales the tooth depth in t ± x, λ is the tilt off light-like, and Φ�
 
 **Files**
 
-- [The proof](RT-HRT-4D_Proof_2026-12-25_v5.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v5.tex))
+- [The proof](RT-HRT-4D_Proof_2026-12-25_v8.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v8.tex))
 - [The checker](RT-HRT-4D_Checker_2026-12-25_v3.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-25_v3.py`
 
 **Note added.** After proving this, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)).
