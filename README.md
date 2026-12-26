@@ -3,8 +3,6 @@
 Eli Root, December 24, 2026\
 We prove that in pure AdS₄, for nearly light-like regions, classical HRT entropies can violate a five-region inequality that every static (RT) entropy obeys. So, at any fine enough common cutoff, HRT entropies in 3+1 can lie outside the RT entropy cone.
 
-*AI systems found, proved and cross-checked this result. Human expert review is still to come.*
-
 **Why it matters.** HRT obeys the RT inequalities in 2+1 if the bulk is simply connected (Czech and Dong 2019). Grado-White et al. (2024) thought this “very likely” in all dimensions.
 
 **The inequality.** Cut the boundary into H, 1, 2, 3, 4 and the rest, O. Static areas S obey\
@@ -27,9 +25,11 @@ Here h scales the tooth depth in t ± x, λ is the tilt off light-like, and Φ�
 
 **Files**
 
-- [The proof](RT-HRT-4D_Proof_2026-12-25_v8.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v8.tex))
+- [The proof](RT-HRT-4D_Proof_2026-12-25_v9.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v9.tex))
 - [The checker](RT-HRT-4D_Checker_2026-12-25_v3.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-25_v3.py`
 
 **Note added.** After proving this, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)).
+
+**AI use.** AI systems (Claude and ChatGPT) found, proved and cross-checked this result under the author's direction. Outside expert review has not happened yet.
 
 **Acknowledgments.** We thank Xin-Xiang Ju for pointing us to this question.

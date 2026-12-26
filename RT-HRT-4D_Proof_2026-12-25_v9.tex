@@ -8,7 +8,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,bottom=.85in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{microtype}
 \usepackage{booktabs}
@@ -44,8 +44,6 @@
 {\Large\bfseries \papertitle\par}
 \vspace{.7em}{\paperbyline\par}
 \end{center}
-
-\emph{AI systems found, proved and cross-checked this result. Human expert review is still to come.}
 
 \lead{Claim.} The boundary of empty AdS$_4$ can be cut into six regions H, 1, 2, 3, 4, O, all on one spacelike boundary slice, so that the classical HRT entropies give $\Delta<0$ in the combination $\Delta$ defined below. Every static (RT) entropy table has $\Delta\ge 0$. The same example breaks the HRT version of a five-region inequality that Bao et al.\ published in 2015 for RT entropies, written below as $Q\ge 0$. This second statement assumes ordinary subadditivity for the static entropies of the strips. The regions are specified by a finite comb of nearly light-like strips, with height $h$ positive and sufficiently small and tilt $\lambda=h^4$. ``Entropy'' here means the area of surfaces anchored at the boundary at infinity, compared with one common cutoff. The sign of $\Delta$ is the same when only the extremal surfaces inside one common compact wall compete, with their ends fixed on the wall and the wall placed far enough out.
 
@@ -345,12 +343,13 @@ The same argument covers the comb at small $h$, where $|\nabla T|\le C\,h$ by B.
 
 The solutions in this section are computed, with no certified error bounds. The argument above takes from the computation that they exist on the full half-plane, that they obey the bounds of B, and that $\sup|\nabla T|<1$. The periodic grid does not prove the decay at large $r$. The proof in A--E does not use them.
 
-\enlargethispage{2\baselineskip}
 \section{G. Open question}
 
 It remains open whether the violation survives the excised-buffer regulator of Grado-White, Grimaldi, Headrick and Hubeny (\arxiv{2502.09894}, Section 2). There the surfaces end on the extremal surface that bounds the removed buffer, and their ends can slide along it. Section C needs fixed ends and does not cover that case.
 
 \lead{Note added.} After proving this, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 (\href{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}{github.com/arhancanli/quantavane-hrt-entropy-cone-violation}).
+
+\lead{AI use.} AI systems (Claude and ChatGPT) found, proved and cross-checked this result under the author's direction. Outside expert review has not happened yet.
 
 \lead{Acknowledgments.} We thank Xin-Xiang Ju for pointing us to this question.
 
