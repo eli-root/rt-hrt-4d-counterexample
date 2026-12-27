@@ -1,0 +1,1112 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,mathtools}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\usepackage{microtype,booktabs,enumitem,titlesec,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\titleformat{\section}{\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex minus .2ex}{.8ex plus .2ex}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em plus .15em minus .1em}
+\setlist{itemsep=.3em,parsep=.2em,topsep=.3em,leftmargin=1.6em}
+\allowdisplaybreaks[1]\emergencystretch=3em
+\newcommand{\eps}{\varepsilon}      % the kick length (source: eps, ε in the main text)
+\newcommand{\zt}{\tilde z}          % source: zt, z̃
+\newcommand{\tb}{\textup{[T]}}      % textbook mark
+\DeclareMathOperator{\curl}{curl}\DeclareMathOperator{\dv}{div}\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ric}{Ric}\DeclareMathOperator{\Hess}{Hess}\DeclareMathOperator{\sgn}{sign}
+\DeclareMathOperator{\Gram}{Gram}\DeclareMathOperator{\Cot}{Cot}\DeclareMathOperator{\area}{area}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\nnorm}[1]{{|\mkern-1.5mu|\mkern-1.5mu|#1|\mkern-1.5mu|\mkern-1.5mu|}}  % |||.|||
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\definecolor{one}{HTML}{0B5FA5}\definecolor{two}{HTML}{C4511A}\definecolor{scd}{HTML}{1B7F6B}\definecolor{soft}{HTML}{6F7780}
+\definecolor{ha}{HTML}{DCE4EC}\definecolor{oa}{HTML}{F0EADF}
+\hypersetup{pdftitle={Six regions on a flat, static cut whose HRT areas break the static rule},pdfauthor={Eli Root}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Six regions on a flat, static cut whose\\[2pt] HRT areas break the static rule\par}
+\vspace{.7em}{Eli Root, December 26, 2026. Version 5.\par}
+\end{center}
+
+\textbf{Summary.} We prove that a six-region area inequality, which holds in every static spacetime, fails for regions on one moment $t=0$ of a flat, static boundary when the bulk is a suitable moving vacuum solution. Rivals are extremal surfaces that are continuously differentiable up to their edge. The violation starts from one on a tilted cut of empty AdS$_4$, found by Arhan Canli and proved separately in the base proof. We stop the boundary's motion on that cut by a kick of duration $\eps$. The kick changes each area by a finite amount near the edge, but the changes cancel in the inequality up to $O(\eps)$. The same regions and areas occur in a solution whose boundary is static both before and after the cut. The violation is tiny, the kick is violent, and the static interval we control is of order $\eps$.
+
+\emph{AI (Claude and ChatGPT) found, wrote and checked this proof under my direction. No human expert has checked it yet.}
+
+\begin{center}\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\begin{scope}[x=1cm,y=1cm]
+  \node[anchor=west] at (-0.1,3.75) {\textbf{a}\ \ The flat cut $t=0$ (schematic)};
+  \fill[ha] (0,0) rectangle (2.6,3.3); \fill[oa] (2.6,0) rectangle (5.2,3.3);
+  \foreach \y/\n in {.45/2,1.15/1} {\fill[one] (2.6,\y-.22) .. controls (2.5,\y-.1) and (2.05,\y-.12) .. (1.95,\y) .. controls (2.05,\y+.12) and (2.5,\y+.1) .. (2.6,\y+.22) -- cycle; \node[anchor=east] at (1.92,\y) {\n};}
+  \foreach \y/\n in {2.1/3,2.8/4} {\fill[two] (2.6,\y-.22) .. controls (2.7,\y-.1) and (3.15,\y-.12) .. (3.25,\y) .. controls (3.15,\y+.12) and (2.7,\y+.1) .. (2.6,\y+.22) -- cycle; \node[anchor=west] at (3.28,\y) {\n};}
+  \draw[line width=.7pt] (2.6,0)--(2.6,3.3);
+  \node at (.9,1.65) {\large H}; \node at (4.4,1.65) {\large O};
+  \draw[soft,line width=.5pt] (0,0) rectangle (5.2,3.3);
+  \node[anchor=north,align=center] at (2.6,-.1) {Strips 1, 2 are cut out of H, strips 3, 4 out of O.\\ In the proof each is a finite comb of thin teeth.};
+\end{scope}
+\begin{scope}[shift={(7.6,1.35)},x=1cm,y=1cm]
+  \node[anchor=west] at (-1.3,2.4) {\textbf{b}\ \ The kick, seen from the side};
+  % boundary at left, z to the right, time up
+  \fill[soft!10] (0,-1.35) rectangle (6.1,2.05);
+  \fill[two!18] (0,-.6)--(0,2.05)--(2.65,2.05)--cycle;
+  \draw[two,line width=.6pt,densely dashed] (0,-.6)--(2.65,2.05);
+  \draw[line width=1pt] (0,-1.35)--(0,2.05);
+  \draw[two,line width=4pt] (0,-.6)--(0,0);
+  \node[anchor=east,align=right,text=two!80!black] at (-.12,-.32) {kick};
+  \node[anchor=east,align=right] at (-.12,1.05) {static\\ boundary};
+  \node[anchor=east] at (-.12,-1.0) {moving};
+  \draw[scd,line width=1.1pt] (0,0) .. controls (.9,.02) and (2.6,-.42) .. (6.1,-.5);
+  \node[text=scd!80!black,anchor=north east] at (6.1,-.5) {old surfaces and their slice};
+  \fill (0,0) circle (1.6pt); \node[anchor=west,inner sep=1pt] at (.1,-.98) {\scriptsize black dot: the cut};
+  \draw[one,line width=1.1pt] (0,0) .. controls (.35,.08) and (.9,.85) .. (1.35,.95) .. controls (2.0,1.09) and (2.6,.65) .. (3.0,.5);
+  \node[text=one,anchor=west] at (2.95,.63) {any rival surface};
+  \draw[one,line width=.8pt,->] (1.35,.95)--(2.57,-.27);
+  \node[text=one,anchor=west,fill=soft!10,inner sep=1pt] at (2.55,.17) {\scriptsize light ray: area can't grow};
+  \node at (4.6,1.55) {empty AdS$_4$, unchanged};
+  \node[text=two!80!black,align=left,anchor=west] at (.12,1.72) {\scriptsize changed};
+  \draw[->,soft,line width=.5pt] (.3,-1.6)--(2.0,-1.6) node[anchor=west,text=black] {into the bulk};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-.6em}
+{\small \textbf{Figure.} \textbf{a}: the six regions on the flat cut. \textbf{b}: the idea of the proof. The kick can change only what lies in its future. The old extremal surfaces leave that region at a height of order $\eps$. Light rays carry any other extremal surface with the same edge back to the old slice without gain of area.\par}
+
+\subsection{1. Statement}
+
+AdS radius 1, bulk dimension 4, vacuum means $\Ric=-3g$, entropies are areas ($1/4G$ dropped). For regions H, 1, 2, 3, 4, O that tile the boundary cut, let
+\begin{align*}
+\Delta={}&S(\mathrm H13)+S(\mathrm H14)+S(\mathrm H23)+S(\mathrm H24)+S(\mathrm H34)\\
+&-S(\mathrm H12)-S(\mathrm H3)-S(\mathrm H4)-S(\mathrm H134)-S(\mathrm H234).
+\end{align*}
+Every static (RT) spacetime has $\Delta\ge0$.
+
+\textbf{The starting point (base proof).} In empty AdS$_4$ there is a smooth spacelike boundary cut $S'=\{t=b(x,y)\}$, with $b$ of compact support and $|\nabla b|\le\beta<1$, tiled by six such regions, with $\Delta=\Delta_0<0$. $S'$ includes the point at infinity (the \emph{pole}), so it is a smooth sphere in the boundary cylinder. The base proof is RT-HRT-4D\_Proof\_2026-12-25\_v9, Sections A to E (\href{https://github.com/eli-root/rt-hrt-4d-counterexample}{github.com/eli-root/rt-hrt-4d-counterexample}). The regions and $b$ are fixed from now on.
+
+\textbf{Conformal frames and times.} By uniformization some conformal representative of the cylinder's boundary metric induces the round metric $h_0$ on $S'$. $T$ is proper time from $S'$ along its normals in that frame (\emph{cylinder time}). A boundary metric $-dT^2+h_0$ is static. By
+\[
+t=\frac{\sin T}{\cos T+\cos\chi},\qquad r=\frac{\sin\chi}{\cos T+\cos\chi}\qquad(\chi=\text{polar angle})
+\]
+it is conformal to $-dt^2+dr^2+r^2d\phi^2$. The cut $T=0$ without the pole is the whole plane $t=0$, and $|t|<\tan(c/2)$ implies $|T|<c$ at every $r$ (Appendix B, 5.6). So ``flat and static'' below is a statement about this conformal frame, and $t$ is \emph{flat time}.
+
+\textbf{The kick.} Let $F$ be smooth with $F(s)=s$ for $s\le-1$ and $F(s)=0$ for $s\ge0$. In the frame above the boundary metric of AdS is $g_{\rm old}=-dT^2+h_T$. Put
+\[
+g_\eps=-dT^2+h_{\eps F(T/\eps)}.
+\]
+It equals $g_{\rm old}$ for $T\le-\eps$ and is static for $T\ge0$.
+
+\textbf{What the areas mean.} Let $A$ be a region of the cut with edge $\gamma$. A \emph{rival} for $A$ is a spacelike extremal surface $m'$, $C^2$ inside, whose closure adds exactly $\gamma$ and is $C^1$ and spacelike up to $\gamma$. It has to bound, together with $A$, a part of an acausal Cauchy slice of the bulk that ends on the cut $T=0$. $S(A)$ is the infimum of the areas of the rivals. Areas are infinite, so they are compared at a common cutoff $\{\Omega>\delta\}$: $S(A)-\area(m_A)$ is the infimum over rivals $m'$ of $\liminf_{\delta\to0}[\area(m';\delta)-\area(m_A;\delta)]$, with a fixed reference surface $m_A$ that has the same edge. We take the old extremal surface $m_I$ of empty AdS$_4$. In $\Delta$ the ten reference areas combine to a finite limit that doesn't depend on the cutoff function (Lemma E). Precise definitions: Appendix B, Section 0, and Appendix C, Section 5. Appendix B, 2.3, compares this with the usual spacelike homology condition.
+
+\textbf{Theorem 1.} \emph{There are $\eps_0,c,C>0$ such that for $0<\eps<\eps_0$ there is a vacuum spacetime $M_\eps$, smooth up to its conformal boundary and globally hyperbolic with that boundary, with these properties. Outside the causal future of the boundary cut $T=-\eps$, where the kick starts, it is isometric to a part of empty AdS$_4$. Its conformal boundary metric is $[g_\eps]$, so it is static for $0\le T<c\eps$. For the six regions on $T=0$,}
+\[
+|\Delta_\eps-\Delta_0|\le C\eps,\qquad\text{so }\Delta_\eps<0\text{ for small }\eps.
+\]
+
+\textbf{Theorem 2.} \emph{For $0<\eps<\eps_0$ there is a vacuum spacetime $M'_\eps$, smooth up to its conformal boundary and globally hyperbolic with it, whose boundary is static for $|T|<c\eps$, before and after the cut. In it the same six regions have the same rivals and the same areas as in $M_\eps$. In the flat frame no source acts for $|t|<\tan(c\eps/2)$, over the whole plane.}
+
+$\eps_0$ and $C$ depend on the fixed regions. They are not computed.
+
+\subsection{2. What we use}
+
+\begin{enumerate}
+\item \textbf{The base proof}, Sections A to E, for $\Delta_0<0$ and for estimates on small extremal graphs. It is AI-written too.
+\item \textbf{Textbook theorems}: symmetric hyperbolic systems on a manifold without boundary, Schauder estimates and maximum principles, the area formula, the divergence theorem for sets of finite perimeter, and causality in globally hyperbolic spacetimes without boundary.
+\item \textbf{The maximal globally hyperbolic development} of vacuum data (Choquet-Bruhat and Geroch), with a cosmological constant.
+\end{enumerate}
+
+The existence theorems of Friedrich (J.\ Geom.\ Phys.\ 17 (1995) 125) and of Enciso and Kamran (\arxiv{1412.4376}) are not used. As far as we could read them, neither gives a bound proportional to $\eps$. Friedrich's theorem gives a second route to Theorem 2 (Appendix B, 5.5). Wall (\arxiv{1211.3494}) had the idea of comparing areas along null rays, and Headrick, Hubeny, Lawrence and Rangamani (\arxiv{1408.6300}) the causal facts behind the homology condition. We prove what we need of both directly.
+
+\subsection{3. The idea}
+
+\textbf{The kick can't reach most of the bulk.} The extremal surfaces of regions on $S'$ are spacelike to $S'$. The kick acts at $T>-\eps$, so its influence stays within height about $2(T+\eps)$ above the boundary. The surfaces notice it only in a collar of height about $3\eps$.
+
+\textbf{In the collar it does something finite but local.} There the metric changes by a relative amount $O(\eps)$. The area of a surface in the collar is of order $1/\eps$. So each entropy moves by a finite amount, which doesn't vanish as $\eps\to0$. But at each point of the edge five plus terms can be paired with five minus terms that have the same edge to first order there. The change is the same within each pair up to $O(\eps)$, so it cancels.
+
+\textbf{Rivals can't gain more than $O(\eps)$.} In empty AdS each of the ten surfaces $m_I$ sits in a slice $\Sigma_I$, ending on $S'$, that is filled by extremal surfaces. Their unit normal field is divergence-free, so $m_I$ has least area in $\Sigma_I$. We bend this field a little so that its divergence is strictly positive on one side of $m_I$ and strictly negative on the other. That margin absorbs the change of the metric. Any rival in the kicked spacetime, also one that runs through the strongly kicked region, is carried along null rays to $\Sigma_I$ without gaining area.
+
+\textbf{Both theorems are about one domain of dependence.} Every rival lies in the region that isn't causally related to the cut. Its geometry depends only on the data on one bulk slice ending on the cut. A static boundary before $T=0$ with the same data gives the same rivals.
+
+\subsection{4. The lemmas}
+
+Coordinates near the boundary: AdS$_4$ is $g_0=\zt^{-2}(d\zt^2+G_0)$ in the Fefferman--Graham coordinates $(\zt,T,\theta)$ of $g_{\rm old}$. ``Orthonormal size'' refers to the frame $(\zt\partial_{\zt},\zt\partial_T,\zt\partial_\theta)$.
+
+\textbf{Lemma C (collar; Appendix A).} For small $\eps$ there is a smooth tensor $H$ on $\{0<\zt<8\eps,\,-2\eps<T<4\eps\}\times S^2$ such that $g_0+H$ is vacuum, smooth up to the conformal boundary, with boundary metric $g_\eps$. $H=0$ where $T\le-\eps$ or $\zt\ge2(T+\eps)$. In orthonormal size $H$ and all its derivatives by $\eps\partial_{\zt},\eps\partial_T,\partial_\theta$ are $O(\eps)$. $H=0$ on $S'$. There is also a vacuum metric $g_{\rm st}=g_0+H_{\rm st}$ on $\{0<\zt<11\eps,\,-4\eps<T<4\eps\}$ with the static boundary metric $-dT^2+h_0$ for all these $T$, which equals $g_0+H$ on the future side of a spacelike hypersurface ending on $S'$, and $H_{\rm st}=0$ where $\zt\ge2(|T|+\eps)$.
+
+\textbf{Lemma M (what the areas depend on; Appendix B, Sections 1 and 2).} $g_0+H$, continued by $g_0$, lives on a region of the AdS cylinder that contains all slices we use, is globally hyperbolic with its boundary, and can be filled in with the maximal development of the data on a slice ending on $S'$. The result is $M_\eps$. All rivals lie in that maximal development. Two filled spacetimes that share one smooth slice, with its data, have the same rivals and the same regulated areas. Outside the causal future of the cut $T=-\eps$, $M_\eps$ is isometric to a part of empty AdS$_4$.
+
+\textbf{Lemma R (rays; Appendix B, Section 4).} Let $m'$ be a rival for $A$ in $M_\eps$ and $\Sigma$ a spacelike Cauchy slice ending on $S'$ with $|T|\le Cz^2$ near $S'$. Then $\Sigma$ has a part $P$ with boundary $A\cup n$, such that $\area(n;\delta)\le\area(m';\delta)+o(1)$ as $\delta\to0$, and near the edge $n$ is within coordinate distance $O(z^2)$ of it.
+
+\textbf{Lemma F (the slices in empty AdS; Appendix C, Section 1).} For each of the ten regions there is a slice $\Sigma_I$ of empty AdS$_4$, ending on $S'$, uniformly spacelike, with $|T|\le C\zt^2$, filled by extremal surfaces $m_a$, $a\in\mathbb R$, with $m_0=m_I$. There is a unit field $V'$ on $\Sigma_I$ that is normal to $m_I$ on $m_I$, with $\sgn(a)\dv V'\ge c_1\min(|a|/z,1)$ everywhere.
+
+\textbf{Lemma U (upper bound; Appendix C, Section 2).} $M_\eps$ contains a rival $m_I^\eps$ for the $I$-th region with $\lim_{\delta\to0}[\area_\eps(m_I^\eps;\delta)-\area_\eps(m_I;\delta)]\le C\eps$. Here $m_I$ is the old surface, measured in the new metric.
+
+\textbf{Lemma L (lower bound; Appendix C, Section 3).} For every $n$ as in Lemma R with $\Sigma=\Sigma_I$, $\area_\eps(n;\delta)\ge\area_\eps(m_I;\delta)-C\eps-o(1)$ as $\delta\to0$. $C$ doesn't depend on $n$.
+
+\textbf{Lemma E (edge terms; Appendix C, Section 4).} The signed sum over the ten regions of $\area_\eps(m_I;\delta)$ has a limit as $\delta\to0$. The limit doesn't depend on the cutoff function and equals $\Delta_0+O(\eps)$.
+
+\subsection{5. Proof of the theorems}
+
+\textbf{Theorem 1.} Take $m_I$ as the reference surface for the $I$-th region. By Lemma U the infimum over rivals is at most $C\eps$. Let $m'$ be any rival for the $I$-th region. By Lemma M, $\Sigma_I$ is a Cauchy slice of $M_\eps$. Lemma R with $\Sigma=\Sigma_I$ and then Lemma L give $\area_\eps(m';\delta)\ge\area_\eps(m_I;\delta)-C\eps-o(1)$, so the infimum is at least $-C\eps$. Now add the ten terms with their signs and use Lemma E. \hfill$\square$
+
+\textbf{Theorem 2.} The second metric of Lemma C, continued by $g_0$ and filled in, is a spacetime with static boundary that shares a slice and its data with $M_\eps$ (Appendix B, Section 5). By Lemma M it has the same rivals and the same areas. \hfill$\square$
+
+\textbf{Why this doesn't prove too much.} The argument carries the value of a combination from $S'$ to the flat cut whenever its edge terms pair off. It creates no sign. Strong subadditivity and monogamy hold for HRT areas in empty AdS$_4$ on every cut (Wall, \arxiv{1211.3494}), so there is no violation of them to carry over.
+
+\subsection{6. Each entropy does move}
+
+The size of the local change is not needed above, but it can be computed. Choose the frame so that $K$, the second fundamental form of $S'$, is trace-free. Then to first order in $\eps$ the change of the conformal metric $\zt^2g_0$ is
+\[
+2K_{ij}\bigl[\eps F((T-\zt)/\eps)+\zt F'((T-\zt)/\eps)-T\bigr]d\theta^i d\theta^j
+\]
+(Appendix A, (C4); very near the edge use (C3$'$)). At $T=0$ the bracket divided by $z^2$ is the $z$-derivative of $-\eps F(-z/\eps)/z$, which is 0 at $z=0$ and 1 for $z\ge\eps$. So its integral over $z$ is 1, whatever $F$ is. So the area with edge $\gamma$ changes by $\oint_\gamma K(\ell,\ell)\,dl$ as $\eps\to0$, with $\ell$ the unit tangent of $\gamma$. The first law of entanglement gives the same for a disk at first order in $K$.
+
+\subsection{7. One explicit example (computed)}
+
+This example isn't covered by the theorems: its slice is bent along a whole line, and we haven't verified the smallness conditions for it. Take $t=-\beta|x|$, $\beta=(1-\lambda)/(1+\lambda)$, $\lambda=2\cdot10^{-5}$ (rapidity $\pm5.41$), with the kink rounded for $|x|\le0.002$. The lenses have Canli's `square' layout with half-angle $35^\circ$ and height $h=0.45$. The induced metric is already flat. On that plane $(\tilde x,y)$, H is $\tilde x<0$ and O is $\tilde x>0$, apart from the lenses on the line between them:
+
+\begin{center}\begin{tabular}{cccc}\toprule
+lens & carved out of & range of $y$ & greatest width\\\midrule
+2 & H & $-11.4$ to $-1.20$ & 0.0081\\
+4 & O & $-0.84$ to $-0.09$ & 0.0012\\
+1 & H & $0.09$ to $0.84$ & 0.0012\\
+3 & O & $1.20$ to $11.4$ & 0.0081\\\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Result:} $\Delta_0=-5.14\cdot10^{-7}$, from the nonlinear equations with no expansion. Two area formulas, two grids and a second program agree to 3 digits or better. A sharp kink gives $-6.35\cdot10^{-7}$, and rounding over $0.005$ leaves only $-2.9\cdot10^{-8}$. With the lenses on one ordinary moment of empty space the code gives $+1.04\cdot10^{-2}$. With half-angle $40^\circ$ and a sharp kink it gives $-1.29409\cdot10^{-6}$ and $-3.86245\cdot10^{-7}$, which are Canli's Table 1 values.
+
+\textbf{The source.} Before $T=-\eps$ the two halves of the plane rush at each other with rapidity $\pm5.41$ and squeeze a thin strip between them. In $-\eps<T<0$ the motion is stopped. $|K|$ reaches $3.1\cdot10^5$, so $\eps$ has to be small against $3\cdot10^{-6}$. The work done per area is about $cK^2/(16\pi G\eps)$ with $c=\int F''^2ds\ge1$. It grows like $1/\eps$. We computed $\Delta_0$ here, not $\Delta_\eps$. If the $\eps^2$ law seen in Section 8 holds here too, we expect the change at $\eps=10^{-7}$ to be small against $\Delta_0$, but we have no bound.
+
+\subsection{8. Numerical tests}
+
+\textbf{Convergence of $\Delta_\eps$.} For constant $K=1$ the full nonlinear vacuum equations were solved through the kick, and then the ten surfaces in that solution. The tilt is mild and $\Delta_0=+7.03\cdot10^{-3}$ is positive there, so this tests the convergence and not the sign.
+
+\begin{center}\begin{tabular}{ccl}\toprule
+$\eps$ & $\Delta_\eps-\Delta_0$ & divided by $\eps^2$\\\midrule
+0.1 & $-1.460\cdot10^{-5}$ & $-1.460\cdot10^{-3}$\\
+0.05 & $-3.498\cdot10^{-6}$ & $-1.399\cdot10^{-3}$\\
+0.025 & $-8.61\cdot10^{-7}$ & $-1.378\cdot10^{-3}$\\
+0.0125 & $-2.28\cdot10^{-7}$ & $-1.46\cdot10^{-3}$ (last step read as mesh noise)\\\bottomrule
+\end{tabular}\end{center}
+
+One area moves by about $-3.4$ to $-3.7$ in the same runs, against $-3.714$ from the formula of Section 6. So the areas move by order one while $\Delta$ moves by order $\eps^2$. Our proof gives only $O(\eps)$.
+
+\textbf{The collar with $K$ varying along the boundary.} The equations of Appendix A were solved numerically for $h_T=(1+K(x)T)^2dx^2+dy^2$, $K=1+\frac12\cos x$. The constraints that the scheme doesn't impose, and the Einstein equation computed from the metric alone, fall towards zero with resolution (Appendix A, Section 9).
+
+\textbf{The slices.} On computed leaves with slopes up to 0.999 the smallest spacelike margin inside is the one at the edge, to 0.2\%, as the proof of Lemma F says.
+
+\subsection{9. Search for earlier work}
+
+\begin{itemize}
+\item \textbf{Looked at, no statement of this point found:} Arhan Canli's public repositories on entropy inequalities, none of them changed since December 25, 2026 (Eastern time); the public repository of Mishra and Senthilkumar (their AdS$_4$--Vaidya tests use regions with a symmetry and found no violation, and they say that a violation there would need regions without one); Grimaldi, Headrick and Hubeny \arxiv{2508.21823}; Grado-White, Grimaldi, Headrick and Hubeny \arxiv{2407.07165}; Grimaldi and Headrick \arxiv{2610.33905}, which lists ``Are they valid for non-static states?'' as an open question.
+\item \textbf{Closest ingredient, known:} HRT areas do not react to changes in the domains of dependence of the region and its complement (\arxiv{1408.6300}).
+\item \textbf{Seen only as a title or abstract, or in Canli's summary:} Caginalp \arxiv{1905.00544}, Bao and Mezei \arxiv{1811.00019}, Rota and Weinberg \arxiv{1712.10004}, Czech and Dong \arxiv{1905.03787}, Bao and Ferko \arxiv{2608.25287}, Zhao \arxiv{2602.04888}, Grimaldi, Headrick, Hubeny and Shteyner \arxiv{2612.19239}.
+\item arXiv papers were read through a page reader that answers questions about them, not cover to cover.
+\end{itemize}
+
+\subsection{10. What it rests on, and open questions}
+
+Our argument rests on the base proof, on the textbook facts of Section 2, and on the collar construction of Appendix A, which is made by hand and is the part we would check first. In Lemma C the full rate $O(\eps)$ isn't essential: a rate $\eps^\gamma$ with $\gamma>1/2$ is enough for the sign. The violation is inherited from the tilted cut. So it is as small as that one, and the strips are still nearly light-like in the old frame. The areas compete among surfaces that are $C^1$ up to the edge. We expect the same for surfaces that are only continuous there.
+
+\begin{enumerate}
+\item Can a gentle motion, with energy comparable to the size of the regions, break the rule on a flat cut?
+\item How long can the boundary stay static in Theorem 2? We control a time of order $\eps$.
+\item Does the same hold in higher dimensions?
+\end{enumerate}
+
+\textbf{Credit.} Arhan Canli found and posted the tilted-cut violation first (\href{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}{github.com/arhancanli/quantavane-hrt-entropy-cone-violation}, December 23, 2026).
+
+The appendices give the complete proofs. Letters are local to each appendix, and constants $C$ change from line to line. \tb{} marks a textbook fact.
+
+\clearpage
+\section{Appendix A. Lemma C (the collar)}
+
+\textbf{Method.} We use Fefferman--Graham (FG) gauge for $g_\eps$, with a frame that is parallel along $\partial_{\zt}$. Metric, connection and Schouten tensor then solve ODEs in $\zt$ that are regular at $\zt=0$, and their only source is the rescaled Weyl tensor. That tensor solves a regular symmetric hyperbolic system. Its boundary data are the Cotton tensor of $g_\eps$, which is $O(\eps)$ in rescaled variables. There are no singular coefficients and no indicial roots, and a reflection removes the boundary. Outside the light cone of the kick the solution is AdS, and an explicit ODE gives the map back to the old coordinates. The construction is global on $S^2$, so no charts have to be patched, and all bounds are uniform in the boundary point.
+
+\textbf{What is quoted \tb.} Linear symmetric hyperbolic systems with smooth coefficients on a manifold without boundary, Sobolev embedding on $S^2$, linear ODEs, the curvature decomposition in dimension 3, the conformal change of the Schouten tensor, and (only for (C5)) Seeley's extension of smooth functions.
+
+\subsection{1. Statement}
+
+\textbf{Setting.} $h_0$ is the round unit metric of $S^2$. $g_{\mathrm{old}}=-dT^2+h_T$ is smooth and conformally flat on $|T|<\bar T$, and $K=\tfrac12\partial_Th_T$ at $T=0$. $F$ is smooth, $F(s)=s$ for $s\le-1$, $F(s)=0$ for $s\ge0$. $g_\eps=-dT^2+h_{\eps F(T/\eps)}$. $P[g]=\Ric-\tfrac14R\,g$ is the Schouten tensor of a 3-metric $g$. $g_0=\zt^{-2}(d\zt^2+G_0)$ is AdS$_4$ in the FG coordinates of $g_{\mathrm{old}}$, for $0<\zt<\bar z$ and $|T|<\bar T/2$. Constants $C$ depend on $g_{\mathrm{old}}$, $F$ and the stated parameters, never on $\eps$ or on the point of $S^2$.
+
+\textbf{Sizes.} For a symmetric tensor $H$ let $\bar H=\zt^2H$. The components of $\bar H$ in the coordinate frame $(\partial_{\zt},\partial_T,\partial_\theta)$, in a fixed finite atlas of $S^2$, are the components of $H$ in the frame $(\zt\partial_{\zt},\zt\partial_T,\zt\partial_\theta)$. $|H|$ is the largest of them, and $D$, $D'$ act on them.
+
+\textbf{Lemma C.} There is $\eps_0>0$ such that for $0<\eps<\eps_0$ there is a smooth symmetric tensor $H$ on $N_\eps=\{0<\zt<8\eps,\ -2\eps<T<4\eps,\ \theta\in S^2\}$ with the following properties.
+
+\begin{itemize}
+\item \textbf{(C1)} $g_0+H$ is a Lorentzian metric with $\Ric=-3g$. $\zt^2(g_0+H)$ extends smoothly ($C^\infty$) to $\zt=0$ and induces $g_\eps$ there.
+\item \textbf{(C2)} $H=0$ where $T\le-\eps$ or $\zt\ge2(T+\eps)$. So for $T<3\eps$, $H$ extends by zero to all larger $\zt$.
+\item \textbf{(C3)} For every $m$, $|DH|\le C_m\eps$ on $N_\eps$ for every product $D$ of at most $m$ of the operators $\eps\partial_{\zt}$, $\eps\partial_T$, $\partial_\theta$.
+\item \textbf{(C3$'$)} For every $A$, where $|T|\le A\zt^2$, and for $D'$ a product of at most two of $\zt\partial_{\zt}$, $\zt\partial_T$, $\partial_\theta$: $|D'H|\le C_A\zt^2/\eps$ if $\zt\partial_T$ occurs in $D'$ zero times or twice, and $|D'H|\le C_A\zt$ if it occurs exactly once.
+\item \textbf{(C4)} For $\zt<1.2(T+\eps)$, $\bar H$ has no $d\zt$-components, and $\bar H=(g_\eps-g_{\mathrm{old}})-\zt^2(P[g_\eps]-P[g_{\mathrm{old}}])+(\zt/\eps)^3R_1$ with $|DR_1|\le C_m\eps$. If $K$ is trace-free, then on all of $N_\eps$
+\[
+\bar H=2K_{ij}\,d\theta^i\,d\theta^j\,\bigl[\,\eps F((T-\zt)/\eps)+\zt F'((T-\zt)/\eps)-T\,\bigr]+R_2,\qquad |DR_2|\le C_m\eps^2 .
+\]
+\item \textbf{(C5)} (Static on both sides.) Let $0<s_1\le4$. For $\eps<\eps_0(s_1)$ there is a smooth metric $g_{\mathrm{st}}=g_0+H_{\mathrm{st}}$ on $\{0<\zt<11\eps,\ -s_1\eps<T<4\eps\}$ with $\Ric=-3g$, smooth up to $\zt=0$, whose induced boundary metric is $-dT^2+h_0$ for all these $T$. $H_{\mathrm{st}}=0$ where $\zt\ge2(|T|+\eps)$, and $|DH_{\mathrm{st}}|\le C_m\eps$. $g_{\mathrm{st}}$ equals $g_0+H$ on the future side of a smooth spacelike hypersurface $S_*$ that is $\{T=0\}$ for $\zt<1.3\eps$ and lies in $|T|\le C\eps^2$ elsewhere.
+\end{itemize}
+
+\subsection{2. Rescaling and boundary data}
+
+\textbf{Coordinates.} Put $s=T/\eps$, $Z=\zt/\eps$, $y^0=s$, and $y^\alpha=\theta^\alpha/\eps$ ($\alpha=1,2$) in each chart of $S^2$. Let $\partial_0=\partial_s$ and $\partial_\alpha=\eps\,\partial/\partial\theta^\alpha$ be the derivations dual to $dy^i$, $i=0,1,2$. A metric $\zt^{-2}(d\zt^2+G)$ equals $Z^{-2}(dZ^2+G_{ij}\,dy^i\,dy^j)$, where $G_{ij}$ are the components of $G$ in the basis $(dT,d\theta^\alpha)$. So components do not change. The boundary metrics become
+\[
+\gamma=-ds^2+h_{\eps F(s)}(\partial_{\theta^\alpha},\partial_{\theta^\beta})\,dy^\alpha dy^\beta,\qquad \gamma_{\mathrm{old}}=\text{the same with $s$ in place of $F(s)$.}
+\]
+
+We work on $Q=\{-2\le s\le5\}\times S^2\times\{0\le Z\le12\}$. For small $\eps$, $g_0$ is defined on the larger set $-6\le s\le6$, $0\le Z\le13$.
+
+\textbf{Frame at $Z=0$.} In each chart fix an $h_0$-orthonormal coframe $\hat e^\alpha$. Let $q(\tau,\theta)$ be the matrix of $h_\tau$ in it, and $\sum_\beta(q^{1/2})_{\alpha\beta}\,\hat e^\beta=\rho^\alpha_\beta(\tau,\theta)\,d\theta^\beta$. The coframe of $\gamma$ is $\theta^0=ds$, $\theta^\alpha=\rho^\alpha_\beta(\eps F(s),\theta)\,dy^\beta$. Frame indices $a,b,c\in\{0,1,2\}$ are moved with $\operatorname{diag}(-1,1,1)$.
+
+\textbf{Sizes of the data.} An $s$-derivative of a function of $(\eps F(s),\theta)$ brings a factor $\eps$, and so does $\partial_\alpha$. So the Levi-Civita connection $\omega^{ab}=\omega_i^{ab}dy^i$ of $\gamma$, its Schouten one-forms $P^a=P_i^a\,dy^i$, and its Cotton two-forms $dP_a+\omega_a^b\wedge P_b=\tfrac12\Cot_{abc}\,\theta^b\wedge\theta^c$ satisfy
+\[
+\omega_i^{ab},\ P_i^a,\ \Cot_{abc}\ =\ \eps\cdot(\text{smooth functions of }(s,\theta,\eps)\in[-2,5]\times S^2\times[0,\eps_1]),\qquad 2\eps_1<\bar T. \tag{2.1}
+\]
+
+For $s\le-1$ the data agree with those of $\gamma_{\mathrm{old}}$, whose Cotton tensor is $0$. A smooth function that vanishes for $s\le-1$ is $O((s+1)_+^N)$ for every $N$. So
+\begin{equation*}
+\begin{aligned}
+&\Cot_{abc}\text{ and the differences }(\text{coframe},\omega,P)[\gamma]-(\text{coframe},\omega,P)[\gamma_{\mathrm{old}}]\text{ are }O(\eps(s+1)_+^N),\\
+&\text{with all derivatives in $s$ and $\theta$, for every $N$.}
+\end{aligned}\tag{2.2}
+\end{equation*}
+
+\textbf{Dimension 3 \tb.} The curvature of $\gamma$ is $R_{ab}=\theta_a\wedge P_b-\theta_b\wedge P_a$, and $P$ is symmetric, that is $P_b\wedge\theta^b=0$. $\Cot_{abc}$ is antisymmetric in $bc$, cyclic and trace-free. Its covariant exterior derivative vanishes: $R_a^b\wedge P_b=\theta_a\wedge P^b\wedge P_b-\theta^b\wedge P_a\wedge P_b=0$.
+
+\textbf{Change of chart.} Another chart or coframe $\hat e^\alpha$ gives a rotation of the frame indices $1,2$ that depends on $\theta$ only, not on $s$ or $Z$. Everything below is covariant under it.
+
+\subsection{3. Structure equations}
+
+\textbf{Weyl-type fields.} Capital indices run over $0,1,2,3$, where $3$ is the $Z$-direction, with $\eta=\operatorname{diag}(-1,1,1,1)$. Indices $p,q,r,m,n$ run over $1,2,3$, and $\epsilon_{123}=\epsilon_{0123}=1$. A field $d_{ABCD}$ with the algebraic symmetries of a Weyl tensor is given by two symmetric trace-free $3\times3$ matrices:
+\[
+d_{0p0q}=E_{pq},\quad d_{0pqr}=\epsilon_{qrm}B_{pm},\quad d_{pqrs}=-\epsilon_{pqm}\,\epsilon_{rsn}E_{mn};\qquad v=(E,B)\in V=\mathbb R^{10},\quad |v|^2=|E|^2+|B|^2 .
+\]
+
+\emph{Odd} components have an odd number of indices $3$. They are the $d_{3abc}$, that is $E_{31}$, $E_{32}$, $B_{12}$, $B_{11}-B_{22}$, $B_{33}$ ($d_{300\alpha}=-E_{3\alpha}$, $d_{3012}=-B_{33}$, $d_{3\alpha0\beta}=\epsilon_{3\alpha m}B_{\beta m}$, $d_{3\alpha12}=-\epsilon_{3\alpha\beta}E_{\beta3}$). \emph{Even} components are the $d_{3a3b}$, that is $E_{33}$, $E_{12}$, $E_{11}-E_{22}$, $B_{31}$, $B_{32}$ ($d_{3\alpha3\beta}=E_{\alpha\beta}+\delta_{\alpha\beta}E_{33}$). Let $\Pi$ be $+1$ on even and $-1$ on odd components.
+
+\textbf{Unknowns.} Functions $e_i^a$ (invertible matrix), $L_i^a$, $\omega_i^{ab}=-\omega_i^{ba}$, and $v$, on $Q$. Define the forms
+\begin{align*}
+&\theta^a=e_i^a\,dy^i,\quad \theta^3=dZ;\qquad L^a=L_i^a\,dy^i;\qquad \omega^{ab}=\omega_i^{ab}dy^i,\quad \omega^{a3}=-\omega^{3a}=Z\,L^a;\\
+&P^a=-L^a,\quad P^3=0;\qquad d_{AB}=\tfrac12d_{ABCD}\,\theta^C\wedge\theta^D,
+\end{align*}
+and the \emph{zero quantities}
+\begin{align*}
+&\Theta^A=d\theta^A+\omega^A_B\wedge\theta^B,\qquad \Omega_{AB}=d\omega_{AB}+\omega_A^C\wedge\omega_{CB}-Z\,d_{AB}-\theta_A\wedge P_B+\theta_B\wedge P_A,\\
+&\Delta_A=dP_A+\omega_A^B\wedge P_B-d_{3A},\qquad \Lambda_{AB}=d\,d_{AB}+\omega_A^C\wedge d_{CB}+\omega_B^C\wedge d_{AC},\qquad \sigma=P_B\wedge\theta^B .
+\end{align*}
+
+\textbf{Lemma 1.} If $\Theta=0$, $\Omega=0$, $\sigma=0$, then $g=Z^{-2}(dZ^2+G)$ with $G=\eta_{ab}\,\theta^a\theta^b$ satisfies $\Ric=-3g$, and its Weyl tensor vanishes where $d$ does.
+
+\emph{Proof.} $\omega$ is antisymmetric and torsion-free, so it is the Levi-Civita connection of $\bar g=dZ^2+G$. $\Omega=0$ says $R_{ABCD}=Z\,d_{ABCD}+\eta_{AC}P_{BD}-\eta_{AD}P_{BC}-\eta_{BC}P_{AD}+\eta_{BD}P_{AC}$, with $P_{AB}$ symmetric by $\sigma=0$. Since $d$ is trace-free, $P$ is the Schouten tensor of $\bar g$, and $Z\,d$ is its Weyl tensor. From $\omega^{a3}=Z\,L^a$ we get $\bar\nabla^2Z=Z\,L=-Z\,P$. For $g=Z^{-2}\bar g$ the Schouten tensor is $P+Z^{-1}\bar\nabla^2Z-\tfrac12Z^{-2}|dZ|^2\bar g=-\tfrac12g$ \tb. So $\Ric=2(-\tfrac12g)+(-2)g=-3g$. \hfill$\square$
+
+\textbf{Lemma 2 (identities).} Let $d_\omega$ denote the exterior covariant derivative, $d_\omega X_A=dX_A+\omega_A^B\wedge X_B$. For arbitrary smooth unknowns $\Theta^3=Z\sigma$, $\Omega_{a3}=-Z\Delta_a$, $\Delta_3=0$, and
+\begin{align*}
+d_\omega\Theta^A&=\Omega^A_B\wedge\theta^B+\theta^A\wedge\sigma \tag{I1}\\
+d_\omega\Omega_{AB}&=-Z\Lambda_{AB}-\Theta_A\wedge P_B+\Theta_B\wedge P_A+\theta_A\wedge\Delta_B-\theta_B\wedge\Delta_A \tag{I2}\\
+d_\omega\Delta_A&=\Omega_{AB}\wedge P^B-\Lambda_{3A}-P_A\wedge\sigma \tag{I3}\\
+d_\omega\Lambda_{AB}&=\Omega_A^C\wedge d_{CB}+\Omega_B^C\wedge d_{AC}-\sigma\wedge d_{AB}. \tag{I4}
+\end{align*}
+
+The contractions $i_Z$ of $\Theta^A$, $\Delta_A$, $\Omega_{AB}$ with $\partial_Z$ all vanish if and only if
+\begin{align*}
+\partial_Ze_i^a&=Z\,L_i^a, \tag{T1}\\
+\partial_ZL_i^a&=-e_i^b\,d_{3b3}{}^a, \tag{T2}\\
+\partial_Z\omega_i^{ab}&=Z\,e_i^c\,d^{ab}{}_{3c}. \tag{T3}
+\end{align*}
+
+\emph{Proof.} The first line and the last claim are read off from the definitions, with $P^3=0$, $d_{33}=0$, $L_a\wedge L^a=0$. For the rest use $d_\omega^2X_A=R_A^B\wedge X_B$, $R_{AB}=\Omega_{AB}+Z\,d_{AB}+\theta_A\wedge P_B-\theta_B\wedge P_A$, and two algebraic facts:
+\begin{align*}
+&d_{AB}\wedge\theta^B=0, \tag{3.1}\\
+&\theta_A\wedge d_{BC}+\theta_B\wedge d_{CA}+\theta_C\wedge d_{AB}=0. \tag{3.2}
+\end{align*}
+
+(3.1) is the cyclic symmetry. The left side of (3.2) is the product $\eta\cdot d$, a double form of type $(3,3)$. Its contraction is $(4-2-2)d+\eta\cdot(\text{contraction of }d)=0$, and in dimension 4 a double form of type $(3,3)$ with zero contraction is zero. (I1): the terms $Z\,d_{AB}\wedge\theta^B$ and $\theta_B\wedge P^A\wedge\theta^B$ vanish. (I2): differentiate $\Omega_{AB}$ and use $d_\omega R_{AB}=0$, $d_\omega P_B=\Delta_B+d_{3B}$. The remaining terms $-\theta_3\wedge d_{AB}+\theta_A\wedge d_{3B}-\theta_B\wedge d_{3A}$ vanish by (3.2). (I3): $d\,d_{3A}+\omega_A^B\wedge d_{3B}=\Lambda_{3A}-\omega_3^B\wedge d_{BA}=\Lambda_{3A}+Z\,L^b\wedge d_{bA}$, and $Z\,L^b\wedge d_{bA}$ cancels $Z\,d_{AB}\wedge P^B$. The terms with $\theta$ and $P$ give $-P_A\wedge\sigma$. (I4): the terms $Z(d_A^C\wedge d_{CB}+d_B^C\wedge d_{AC})$ cancel, and by (3.1), (3.2) the $P$-terms give $-P^C\wedge\theta_C\wedge d_{AB}=-\sigma\wedge d_{AB}$. \hfill$\square$
+
+\textbf{The Bianchi system.} Let $e_a=e_a^i\partial_i$ be the dual frame (inverse matrix of $e_i^a$), $e_3=\partial_Z$, $\omega_F=\omega(e_F)$, and $\nabla_Fd_{ABCD}=e_F(d_{ABCD})-\omega_F{}^G{}_A\,d_{GBCD}-(\text{three similar terms})$. Put $J_{BCD}=\nabla^Ad_{ABCD}$, $J^*_{BCD}=\tfrac12\epsilon_{CD}{}^{FG}J_{BFG}$, $(\curl X)_{pq}=\tfrac12(\epsilon_{prm}\nabla_rX_{mq}+\epsilon_{qrm}\nabla_rX_{mp})$ for symmetric matrices, where $\nabla_rX$ for $X=E,B$ means the components of $\nabla_rd$ (for example $\nabla_rE_{mq}=(\nabla_rd)_{0m0q}$).
+
+\textbf{Lemma 3 (algebra).}
+
+\begin{enumerate}[label=\arabic*.]
+\item $J$ has 16 independent components: $S_{pq}=J_{p0q}+J_{q0p}=-2(\nabla_0E+\curl B)_{pq}$, $S^*_{pq}=J^*_{p0q}+J^*_{q0p}=-2(\nabla_0B-\curl E)_{pq}$, $j_p=J_{00p}=-\nabla_rE_{rp}$ and $j^*_p=J^*_{00p}=-\nabla_rB_{rp}$.
+\item If $S=S^*=0$, then $J_{0pq}=\epsilon_{pqr}\,j^*_r$, $J_{p0q}=\tfrac12\epsilon_{pqr}\,j^*_r$, $J_{pqr}=\tfrac12(\delta_{pq}\,j_r-\delta_{pr}\,j_q)$, and $J^*$ is the same expression with $(j,j^*)$ replaced by $(j^*,-j)$. In particular $J^*_{33\alpha}=\tfrac12j^*_\alpha$ for $\alpha=1,2$. Always $J^*_{330}=-\tfrac12S^*_{33}$.
+\item $S=S^*=0$ is the system $\mathcal Lv=0$ with $\mathcal L=e_0+M^1e_1+M^2e_2+M^3\partial_Z+\Gamma$. The $M^p$ are constant symmetric matrices, and $\langle n_rM^rv,v\rangle=2\epsilon_{prm}\,n_r\,E_{pq}B_{mq}$, so $|\langle n_rM^rv,v\rangle|\le|n||v|^2$. $\Gamma$ is a matrix, linear in $\omega_c^{ab}=e_c^i\omega_i^{ab}$ and $\omega_c^{a3}=Z\,e_c^iL_i^a$.
+\item $\Pi M^\alpha=M^\alpha\Pi$ for $\alpha=1,2$, and $\Pi M^3=-M^3\Pi$. The kernel of $M^3$ is spanned by $E_{33}$ and $B_{33}$. $\langle M^3v,v\rangle=2[E_{12}(B_{11}-B_{22})-(E_{11}-E_{22})B_{12}+E_{23}B_{13}-E_{13}B_{23}]$. This vanishes when \textbf{the four odd components $E_{31}$, $E_{32}$, $B_{12}$, $B_{11}-B_{22}$} vanish. The equations for $E_{33}$ and $B_{33}$ contain no $\partial_Z$. Besides $e_0$ they contain only tangential derivatives of $B_{3\beta}$ and $E_{3\beta}$.
+\item $\Lambda_{AB}(e_C,e_D,e_E)=-\epsilon_{CDEF}\,J^{*F}{}_{AB}+(d_{ABGH}\,\Theta^G\wedge\theta^H)(e_C,e_D,e_E)$.
+\item Let $S=S^*=0$ on an open set. Put $\omega_F^{AB}=\omega^{AB}(e_F)$, $D_Fx_p=e_F(x_p)-\omega_F{}^q{}_p\,x_q$ (the sum over $q=1,2,3$ only) and $(\curl_Dx)_p=\epsilon_{prm}D_rx_m$. Then
+\begin{align*}
+-\nabla^BJ_{B0p}&=D_0j_p+\tfrac12(\curl_Dj^*)_p-\tfrac32\,\omega_q^{q0}j_p+\tfrac12\,\omega_p^{q0}j_q-\tfrac32\,\epsilon_{pqr}\,\omega_0^{q0}j^*_r,\\
+-\nabla^BJ^*_{B0p}&=D_0j^*_p-\tfrac12(\curl_Dj)_p-\tfrac32\,\omega_q^{q0}j^*_p+\tfrac12\,\omega_p^{q0}j^*_q+\tfrac32\,\epsilon_{pqr}\,\omega_0^{q0}j_r.
+\end{align*}
+So up to terms linear in $(j,j^*)$, with coefficients linear in the $\omega_F^{AB}$, the right sides are $e_0j+\tfrac12\curl_ej^*$ and $e_0j^*-\tfrac12\curl_ej$, where $(\curl_ex)_p=\epsilon_{prm}e_r(x_m)$. This principal part is symmetric hyperbolic, and its boundary form at $Z=0$ is $j_2j^*_1-j_1j^*_2$.
+\end{enumerate}
+
+\emph{Proof.} Insert the formulas for $d_{ABCD}$. In 3 the quadratic form is $E\mathbin{:}\curl_nB-B\mathbin{:}\curl_nE$, where $\curl_n$ has $n_r$ in place of $\nabla_r$, and the two terms are equal. In 5, $d_\omega(\tfrac12d_{ABDE}\,\theta^D\wedge\theta^E)=\tfrac12\nabla_Cd_{ABDE}\,\theta^C\wedge\theta^D\wedge\theta^E+d_{ABDE}\,\Theta^D\wedge\theta^E$, and the cyclic sum of $\nabla_Cd_{ABDE}$ over $CDE$ is $-\epsilon_{CDEF}\,J^{*F}{}_{AB}$, because the left and the right dual of a Weyl-type field agree. In 1, 3 and 4, $\nabla_FE$ and $\nabla_FB$ are the components of $\nabla_Fd$, which is again a field of Weyl type, so these items are algebra in $\nabla d$, and $e_F(v)$ differs from the components of $\nabla_Fd$ only by terms $\Gamma v$. The splitting of $J$ into $S$, $S^*$, $j$, $j^*$ uses $e_0$, which isn't parallel. So in 6 insert 2 in $\nabla_FJ_{BCD}=e_F(J_{BCD})-\omega_F{}^G{}_BJ_{GCD}-\omega_F{}^G{}_CJ_{BGD}-\omega_F{}^G{}_DJ_{BCG}$. The derivatives give the principal part, and the other terms, collected, give the rest. The remaining steps are finite linear algebra. Items 1 to 5 and the principal part of 6 were also checked by machine, and 6 with all its connection terms by exact symbolic algebra for arbitrary $\omega_F^{AB}$ (Section 9). \hfill$\square$
+
+\textbf{The reference solution.} For $\gamma_{\mathrm{old}}$ put $v=0$, $L_0=-P[\gamma_{\mathrm{old}}]$, $\omega_0=\omega[\gamma_{\mathrm{old}}]$ (both independent of $Z$) and $e_0=e_0(Z=0)+\tfrac12Z^2L_0$. Then (T1)--(T3) hold. By the facts of Section 2 all zero quantities vanish at $Z=0$. By (I1)--(I3) contracted with $\partial_Z$, with $\Lambda=0$, they vanish for all $Z$ (see Section 5(c)). By Lemma 1 this is an Einstein metric with zero Weyl tensor, in FG form, with boundary metric $\gamma_{\mathrm{old}}$. It is $g_0$: the FG form of $g_0$ satisfies the same ODEs with the same data at $Z=0$, since $P=-Z^{-1}\bar\nabla^2Z$ for every Einstein metric $Z^{-2}\bar g$ with $|dZ|=1$.
+
+\subsection{4. The reduced problem: existence and bounds}
+
+\textbf{Reduced problem (RP).} Find $e$, $L$, $\omega$, $v$ on $Q$ with (T1), (T2), (T3), $\mathcal Lv=0$, and
+
+\begin{itemize}
+\item at $Z=0$, $e$ and $\omega$ are the coframe and the connection of $\gamma$, and $L=-P[\gamma]$;
+\item at $Z=0$, the four odd components $E_{31}$, $E_{32}$, $B_{12}$, $B_{11}-B_{22}$ of $v$ are those of the Cotton tensor ($d_{3abc}=\Cot_{abc}$);
+\item $v=0$ for $s\le-1$.
+\end{itemize}
+
+\textbf{Proposition 1.} There are $\eps_0>0$ and constants $C_{m,N}$ such that for $0<\eps<\eps_0$ (RP) has a solution that is $C^\infty$ on $Q$, up to $Z=0$, with
+\begin{align*}
+&v=0\quad\text{for }Z\ge1.1(s+1)_+, \tag{4.1}\\
+&|\partial^\beta v|\le C_{m,N}\,\eps(s+1)_+^N\quad\text{for every $N$ and every product $\partial^\beta$ of at most $m$ of $\partial_s$, $\partial_\theta$, $\partial_Z$}, \tag{4.2}\\
+&\text{the same bound for }e-e_0,\ L-L_0,\ \omega-\omega_0. \tag{4.3}
+\end{align*}
+
+\emph{Proof.} \textbf{Step 0: norms.} \emph{Tangential} derivatives are $\partial_s$, $\partial_{\theta^1}$, $\partial_{\theta^2}$, and $\partial^\alpha$ is a product of $|\alpha|$ of them. (An upper Greek index on $\partial$ is always a multi-index.) Here $\partial_\theta$ is not rescaled. In $\mathcal L$ the $\theta$-derivatives appear only as $\partial_\alpha=\eps\partial_{\theta^\alpha}$. Let $\sum_k\zeta_k^2=1$ be subordinate to the atlas. At fixed $s$ put
+\[
+\nnorm{w}_m^2=\sum_k\sum_{|\alpha|\le m}\iint\zeta_k^2|\partial^\alpha w|^2\,d\theta\,dZ,\qquad \norm{c}_m^2=\sup_Z\sum_k\sum_{|\alpha|\le m}\int\zeta_k^2|\partial^\alpha c|^2\,d\theta .
+\]
+
+\emph{Tangentially smooth} means that these are finite for all $m$, uniformly in $s$. Components refer to the local coframes, so $v$ and $w$ are sections of a vector bundle over $S^2$. On overlaps the local components differ by $\theta$-dependent factors only, so the local norm on the support of one $\zeta_k$ is bounded by the global one.
+
+\textbf{Step 1: products.} Let $m\ge4$, $|\beta|+|\gamma|\le m+1$, $|\beta|\le m$, $|\gamma|\le m$. Then $\norm{\partial^\beta c\,\partial^\gamma w}_{L^2}\le C\norm{c}_m\nnorm{w}_m$. If $m\ge5$ and $|\beta|\ge1$, then $\norm{\partial^\beta c\,\partial^\gamma w}_{L^2}\le C(\norm{c}_{m-1}\nnorm{w}_m+\norm{c}_m\nnorm{w}_{m-1})$.
+
+\emph{Reason:} use $H^2(S^2)\subset C^0$ \tb{} at fixed $s$ and $Z$, for one of the two factors. First bound: take the sup of $\partial^\beta c$ if $|\beta|\le m-2$, and the sup of $\partial^\gamma w$ if $|\beta|\ge m-1$ (then $|\gamma|\le2$). Second bound: take the sup of $\partial^\beta c$ if $|\beta|\le m-2$ (then it is $\le C\norm{c}_{m-1}$ for $|\beta|\le m-3$, and $\le C\norm{c}_m$ with $|\gamma|\le3$ for $|\beta|=m-2$), and the sup of $\partial^\gamma w$ if $|\beta|\ge m-1$. \textbf{No $Z$-derivative is needed.} Products of two functions $c$, and smooth functions of $c$, are bounded in the same way.
+
+\textbf{Step 2: transport.} For given $v$, (T1)--(T3) with the data at $Z=0$ are linear ODEs in $Z$ for $u=(e,L,\omega)$, at each $(s,\theta)$. Call the solution $u[v]$. Let $u_{\mathrm{st}}=(e_{\mathrm{st}},0,\omega_{\mathrm{st}})$, where $e_{\mathrm{st}}$ and $\omega_{\mathrm{st}}$ are the coframe and the connection of $\gamma_{\mathrm{st}}=-ds^2+h_0(\partial_{\theta^\alpha},\partial_{\theta^\beta})\,dy^\alpha dy^\beta$, and $\omega_{\mathrm{st}}=O(\eps)$. So $u-u_{\mathrm{st}}$ is a section of a bundle over $S^2$, and Step 0 applies to it. By (2.1), $u-u_{\mathrm{st}}=O(\eps)$ at $Z=0$. Gronwall in $Z$ and Step 1 give
+\[
+\norm{u[v]-u_{\mathrm{st}}}_m\le C(\eps+\nnorm{v}_m),\qquad \norm{u[v]-u[v']}_4\le C\nnorm{v-v'}_4 . \tag{4.4}
+\]
+
+For $m=4$ and in the second bound assume $\nnorm{v}_4,\nnorm{v'}_4\le1$. For $m\ge5$, $C$ depends on $m$ and on a bound for $\nnorm{v}_{m-1}$.
+
+\textbf{Step 3: energy estimate.} Let $\bar u=u_{\mathrm{st}}+\chi_1(Z)(u-u_{\mathrm{st}})$ with $\chi_1=1$ for $Z\le10$, $\chi_1=0$ for $Z\ge11$. Let $\mathcal L[\bar u]$ be $\mathcal L$ with the coefficients of $\bar u$, for all $Z\ge0$. As $\omega$ in $\bar u$ is a connection for every $Z$, this is one operator on $S^2\times[0,\infty)$. Write $\mathcal L=A^i\partial_i+M^3\partial_Z+\Gamma$ with $A^i=e_0^i+M^\alpha e_\alpha^i$. There is $\delta_0>0$ such that $\norm{u-u_{\mathrm{st}}}_4\le\delta_0$ implies $\tfrac12\le A^0\le2$ and $1.1A^0-M^3\ge0.05$.
+
+\emph{Claim.} Let $\norm{u-u_{\mathrm{st}}}_4\le\delta_0$ and $\mathcal L[\bar u]w=f$, with $w$ tangentially smooth, of bounded $Z$-support, $w=0$ for $s\le-1$, and with the four odd components of $w$ zero at $Z=0$. Then
+\[
+\nnorm{w(s)}_4\le C\int_{-1}^s\nnorm{f}_4\,ds',\qquad \nnorm{w(s)}_m\le C_m\int_{-1}^s(\nnorm{f}_m+\norm{u-u_{\mathrm{st}}}_m\nnorm{w}_{m-1})\,ds'\quad(m\ge5). \tag{4.5}
+\]
+
+$C$ does not depend on $\eps$. $C_m$ depends on $m$ and on a bound for $\norm{u-u_{\mathrm{st}}}_{m-1}$.
+
+\emph{Proof.} $M^3$ is constant, so $\partial^\alpha$ commutes with $M^3\partial_Z$, and
+\[
+\partial_i\langle A^i\partial^\alpha w,\partial^\alpha w\rangle+\partial_Z\langle M^3\partial^\alpha w,\partial^\alpha w\rangle=2\langle\partial^\alpha w,\partial^\alpha f-[\partial^\alpha,A^i\partial_i+\Gamma]w\rangle+\langle(\partial_iA^i-\Gamma-\Gamma^T)\partial^\alpha w,\partial^\alpha w\rangle .
+\]
+
+Multiply by $\zeta_k^2$ and integrate over $S^2\times[0,\infty)$. The energy is $\mathcal E=\sum_k\sum_{|\alpha|\le m}\iint\zeta_k^2\langle A^0\partial^\alpha w,\partial^\alpha w\rangle\,d\theta\,dZ$. It is equivalent to $\nnorm{w}_m^2$, because $\tfrac12\le A^0\le2$. The boundary term $-\langle M^3\partial^\alpha w,\partial^\alpha w\rangle$ at $Z=0$ is zero by Lemma 3.4, because tangential derivatives preserve the boundary condition. The cut-off costs $C\eps\nnorm{w}_m^2$, since $\partial_\alpha=\eps\partial_{\theta^\alpha}$. The commutator contains only tangential derivatives of $w$ and is bounded by Step 1. The coefficients of $u_{\mathrm{st}}$ depend only on $\theta$ and are smooth. Sum over $k$ and $|\alpha|\le m$. This bounds $\partial_s\mathcal E$ by $C\mathcal E$ plus $C\mathcal E^{1/2}$ times the norms on the right of (4.5), and Gronwall for $\mathcal E^{1/2}$ gives (4.5). \hfill$\square$
+
+\textbf{Step 4: the linear problem.} \emph{Let $u$ be as in Step 3 and tangentially smooth. Let $f$ be tangentially smooth, with bounded $Z$-support, $f=0$ for $s\le-1$. Then the problem of Step 3 has exactly one tangentially smooth solution $w$.}
+
+\emph{Proof.} Extend to $Z<0$ by $A^i(-Z)=A^i(Z)$, $\Gamma(-Z)=\Pi\Gamma(Z)\Pi$, $f(-Z)=\Pi f(Z)$. Mollify the extended $A^i$, $\Gamma$, $f$ in $Z$ only, with an even mollifier of width $\nu$. This is a linear symmetric hyperbolic system with smooth coefficients on $S^2\times\mathbb R$. It has a unique smooth solution $w_\nu$ that vanishes for $s\le-1$ \tb. By Lemma 3.4 the system is invariant under $w(Z)\to\Pi w(-Z)$, so $w_\nu(-Z)=\Pi w_\nu(Z)$. The estimates (4.5) hold for $w_\nu$ on $S^2\times\mathbb R$ uniformly in $\nu$, because they use no $Z$-derivative of a coefficient. Take a weak limit $w$. It solves the extended system, $w(-Z)=\Pi w(Z)$, and $M^3\partial_Zw\in L^2$. So $M^3w$ is continuous in $Z$, and $M^3w(0)=M^3\Pi w(0)=-\Pi M^3w(0)$. So $M^3w(0)$ has only odd components. As $M^3$ maps odd components to even ones and even to odd, $M^3$ annihilates the odd part of $w(0)$. By Lemma 3.4 the four odd components vanish at $Z=0$. Uniqueness is (4.5). \hfill$\square$
+
+\textbf{Step 5: iteration.} Let $\hat v=\chi_3(Z)\cdot{}$(the field whose four odd components are those of $\Cot$ and whose other components are $0$), $\chi_3=1$ near $Z=0$, $\chi_3=0$ for $Z\ge1$. By (2.2), $\nnorm{\hat v(s)}_m\le C_{m,N}\,\eps(s+1)_+^N$. Start with $v^0=0$. Given $v^n$, put $u^n=u[v^n]$, let $w^{n+1}$ solve $\mathcal L[\bar u^n]w^{n+1}=-\mathcal L[\bar u^n]\hat v$ by Step 4, and put $v^{n+1}=w^{n+1}+\hat v$.
+
+\begin{itemize}
+\item \emph{Level 4.} If $\nnorm{v^n}_4\le C'\eps$, then $\norm{u^n-u_{\mathrm{st}}}_4\le C(1+C')\eps\le\delta_0$ for $\eps\le\eps_0$. Then (4.5) gives $\nnorm{v^{n+1}(s)}_4\le C_N\,\eps(s+1)_+^N$ with $C_N$ independent of $C'$. Take $C'=C_0$.
+\item \emph{Level $m\ge5$,} by induction on $m$ and with the same $\eps_0$. For $y_n(s)=\nnorm{v^n(s)}_m$, (4.4) and (4.5) give $y_{n+1}(s)\le C_N\,\eps(s+1)_+^N+C\int_{-1}^sy_n\,ds'$. So $y_n(s)\le C_{m,N}\,\eps(s+1)_+^N$ for all $n$.
+\item \emph{Support.} $\mathcal L[\bar u^n]v^{n+1}=0$. Integrate the identity of Step 3 with $\alpha=0$ over $\{s'\le s,\ Z\ge1.1(s'+1)_+\}$. The lateral boundary contributes $\langle(1.1A^0-M^3)v^{n+1},v^{n+1}\rangle\ge0$. So $v^{n+1}=0$ for $Z\ge1.1(s+1)_+$.
+\item \emph{Convergence.} $w=v^{n+1}-v^n$ has zero four odd components at $Z=0$, and $\mathcal L[\bar u^n]w=-(\mathcal L[\bar u^n]-\mathcal L[\bar u^{n-1}])v^n$, where $M^3\partial_Z$ drops out. So $\sup_s\nnorm{v^{n+1}-v^n}_4\le C\sup_s\norm{u^n-u^{n-1}}_4\nnorm{v^n}_5\le C\eps\sup_s\nnorm{v^n-v^{n-1}}_4$. For small $\eps$ this is a contraction.
+\end{itemize}
+
+The limit $v$ is tangentially smooth, satisfies $\nnorm{v(s)}_m\le C_{m,N}\,\eps(s+1)_+^N$, and vanishes for $Z\ge1.1(s+1)_+$. That is within $Z\le6.6$, where $\bar u=u$. So $v$ and $u=u[v]$ solve (RP).
+
+\textbf{Step 6: derivatives in $Z$.} Say that $f$ has \emph{class $k$} if $\partial_Z^j\partial^\alpha f\in L^2(S^2\times[0,12])$, uniformly in $s$, for all $\alpha$ and all $j\le k$. For $k\ge1$ functions of class $k$ are bounded and form an algebra, and class $k$ times class $k-1$ is class $k-1$. By Step 5 and (T1)--(T3), $v$ has class $0$ and $u$ has class $1$. Suppose $v$ has class $k$ and $u$ has class $k+1$. Then $M^3\partial_Zv=-(A^i\partial_i+\Gamma)v$ has class $k$, so all components of $v$ except $y=(E_{33},B_{33})$ have class $k+1$. By Lemma 3.4, $y$ solves a linear transport equation $e_0^i\partial_iy=\Gamma_0y+r$, where $r$ and all coefficients have class $k+1$, and $y=0$ for $s\le-1$. The field $e_0^i\partial_i$ is tangent to $Z=\text{const}$, so $Z$ is a parameter. As $r$ and $\Gamma_0$ are bounded, with all tangential derivatives, solving at fixed $Z$ shows that $y$ is bounded too, with all tangential derivatives. Then estimates for difference quotients in $Z$ show that $y$ has class $k+1$. Then $u$ has class $k+2$ by (T1)--(T3). So $v$ and $u$ are smooth. Every step is linear in $v$ with bounded coefficients, so the bounds $\eps(s+1)_+^N$ persist, and Sobolev embedding gives (4.2). For (4.3) subtract the reference solution. At $Z=0$ use (2.2). For $Z>0$ integrate $\partial_Z(L-L_0)=-e\cdot d$, $\partial_Z(e-e_0)=Z(L-L_0)$, $\partial_Z(\omega-\omega_0)=Z\,e\cdot d$ and use (4.2). \hfill$\square$
+
+\subsection{5. All constraints vanish}
+
+\textbf{Proposition 2.} For the solution of (RP), $\sigma$, $\Theta$, $\Omega$, $\Delta$ and $\Lambda$ vanish. So $g'=Z^{-2}(dZ^2+G')$, $G'=\eta_{ab}\,\theta^a\theta^b$, is a smooth Lorentzian metric with $\Ric=-3g$ on $Z>0$, $Z^2g'$ is smooth up to $Z=0$, and $G'=\gamma$ at $Z=0$.
+
+\emph{Proof.} \textbf{(a) $\sigma$.} $\sigma=-L_b\wedge\theta^b$, so $\partial_Z\sigma=d_{3b3c}\,\theta^c\wedge\theta^b-Z\,L_b\wedge L^b=0$, and $\sigma=0$ at $Z=0$. So $\sigma\equiv0$.
+
+\textbf{(b) $Z=0$.} There $\Theta=0$ and $\Omega_{ab}=0$ ($a,b\le2$) by the choice of $\omega$ and $L$ and by Section 2. Let $\kappa_a=\tfrac12(d_{3abc}-\Cot_{abc})\,\theta^b\wedge\theta^c$ at $Z=0$. Four of its five independent components vanish by the boundary condition. Let $h$ be the fifth, the difference of the $B_{33}$-components. Then $\kappa_0=-h\,\theta^1\wedge\theta^2$ and $\kappa_\alpha=-\tfrac12h\,\epsilon_{3\alpha\beta}\,\theta^0\wedge\theta^\beta$. On $\{Z=0\}$ we have $\omega^{a3}=0$, so the restriction of $\Lambda_{3a}$ to $\{Z=0\}$ is $d_\omega(\tfrac12d_{3abc}\,\theta^b\wedge\theta^c)$. The same expression for $\Cot$ is $0$ (Section 2). So $\Lambda_{3a}$ restricted to $\{Z=0\}$ is $d_\omega\kappa_a$. By Lemma 3.5 (with $\Theta=0$) and Lemma 3.2, $\Lambda_{30}(e_0,e_1,e_2)=-J^*_{330}=\tfrac12S^*_{33}=0$. So $d_\omega\kappa_0=0$, which is a linear homogeneous ODE $\partial_sh=c(s,\theta)h$. As $h=0$ for $s\le-1$, $h\equiv0$. So $\kappa=0$, and this gives two facts at $Z=0$:
+\begin{align*}
+&\Delta_a=0, \tag{5.1}\\
+&j^*_\alpha=2J^*_{33\alpha}=-2\Lambda_{3\alpha}(e_0,e_1,e_2)=0\quad\text{for }\alpha=1,2. \tag{5.2}
+\end{align*}
+
+\textbf{(c) Transport in $Z$.} By (T1)--(T3) and Lemma 2, $\Theta$, $\Delta$, $\Omega$ have zero contraction with $\partial_Z$. As $\omega(\partial_Z)=0$, such a form $X$ satisfies $\partial_ZX=i_Zd_\omega X$. Contract (I1)--(I3) with $\partial_Z$ and use $i_Z\theta^A=\delta^A_3$, $i_ZP=0$, $\sigma=0$:
+\[
+\partial_Z\Theta^a=-Z\Delta^a,\qquad \partial_Z\Delta_a=-i_Z\Lambda_{3a},\qquad \partial_Z\Omega_{ab}=-Z\,i_Z\Lambda_{ab}\qquad(a,b\le2).
+\]
+
+All three vanish at $Z=0$. By Lemma 3.5 and 3.2, $|\Lambda|\le C(|j|+|j^*|+|\Theta|)$. Let $N(s)^2=\sum_k\iint\zeta_k^2(|j|^2+|j^*|^2)\,d\theta dZ$ at time $s$, the integral over $Z$ in $[0,12]$. Gronwall in $Z$ gives $\norm{(\Theta,\Delta,\Omega)(s)}_{L^2}\le C\,N(s)$.
+
+\textbf{(d) Evolution of $(j,j^*)$.} Insert Lemma 3.5 in (I4) with $\sigma=0$. This gives, up to sign, $\nabla^FJ^*_{FAB}$ times the volume form, plus $d_\omega(d_{ABGH}\,\Theta^G\wedge\theta^H)$, plus terms $J^*\cdot\Theta$. By (I1), $d_\omega\Theta$ is an algebraic expression in $\Omega$ and $\Theta$. So $\nabla^FJ^*_{FAB}$ is linear in $(\Theta,\Omega)$ with bounded coefficients, because $v$ is smooth. For $AB=0p$ these are the $\nabla^BJ^*_{B0p}$, and for $AB=qr$ they are, up to sign, the $\nabla^BJ_{B0p}$, because $J^*$ is the dual of $J$ in its last two indices. By (RP), $S=S^*=0$ on $Q$. So Lemma 3.6 gives
+\begin{align*}
+e_0(j_p)+\tfrac12\epsilon_{prm}e_r(j^*_m)&=-\nabla^BJ_{B0p}+\omega_0{}^q{}_p\,j_q+\tfrac12\epsilon_{prm}\,\omega_r{}^q{}_m\,j^*_q+\tfrac32\,\omega_q^{q0}j_p-\tfrac12\,\omega_p^{q0}j_q+\tfrac32\,\epsilon_{pqr}\,\omega_0^{q0}j^*_r,\\
+e_0(j^*_p)-\tfrac12\epsilon_{prm}e_r(j_m)&=-\nabla^BJ^*_{B0p}+\omega_0{}^q{}_p\,j^*_q-\tfrac12\epsilon_{prm}\,\omega_r{}^q{}_m\,j_q+\tfrac32\,\omega_q^{q0}j^*_p-\tfrac12\,\omega_p^{q0}j^*_q-\tfrac32\,\epsilon_{pqr}\,\omega_0^{q0}j_r,
+\end{align*}
+with $e_3=\partial_Z$. The $\omega_F^{AB}$ are smooth on the compact set $Q$, so they are bounded. So $(j,j^*)$ solves a linear symmetric hyperbolic system with right side $O(|j|+|j^*|+|\Theta|+|\Omega|)$. The connection terms enter only this right side. They change neither $A_c^0$ below nor the boundary form. $(j,j^*)$ vanishes for $s\le-1$ and for $Z\ge1.1(s+1)_+$. The boundary form $j_2j^*_1-j_1j^*_2$ is zero at $Z=0$ by (5.2). Let $A_c^0$ be the matrix that multiplies $\partial_s$ in this system. It is symmetric and close to the identity, because $e$ is close to $e_{\mathrm{st}}$, and it depends on $(s,\theta,Z)$. So the energy estimate holds for
+\[
+\mathcal E_c(s)=\sum_k\iint\zeta_k^2\langle A_c^0(j,j^*),(j,j^*)\rangle\,d\theta\,dZ,\qquad \tfrac12N^2\le\mathcal E_c\le2N^2,
+\]
+and not for $N^2$ itself. With zero boundary flux at $Z=0$, no flux at $Z=12$, where $(j,j^*)$ vanishes for $s\le5$, and (c) it gives
+\[
+d\mathcal E_c/ds\le C\mathcal E_c+C\,N(\norm{\Theta}_{L^2}+\norm{\Omega}_{L^2}+N)\le C'\mathcal E_c .
+\]
+
+As $\mathcal E_c=0$ at $s=-1$, $\mathcal E_c\equiv0$. So $N\equiv0$, and by (c) $\Theta=\Delta=\Omega=0$, hence $\Lambda=0$. Lemma 1 applies. $G'$ is Lorentzian because $e$ is close to $e_{\mathrm{st}}$. \hfill$\square$
+
+\subsection{6. Outside the cone: the map to the old coordinates}
+
+Let $\mathrm{Ext}=\{-2\le s\le5,\ \theta\in S^2,\ 1.1(s+1)_+\le Z\le12,\ Z>0\}$. There $v=0$, so $g'$ has constant curvature $-1$, like $g_0$. For $s\le-1$ the two metrics are equal.
+
+\textbf{Proposition 3.} For small $\eps$ there is a smooth map $\psi$ from $\mathrm{Ext}$ into the domain of $g_0$ with $\psi^*g_0=g'$ and $\psi=\mathrm{id}$ for $s\le-1$. In the form
+\[
+\psi(s,\theta,Z)=\bigl(s+Z\mu^0,\ \exp_\theta(\eps Z\mu^\theta),\ Z(1+\mu^3)\bigr)\qquad(\exp\text{ of the round sphere, }\mu^\theta\in T_\theta S^2),
+\]
+all derivatives of $\mu=(\mu^0,\mu^\theta,\mu^3)$ in $s$, $\theta$, $Z$ are $O(\eps(s+1)_+^N)$ for every $N$.
+
+\emph{Proof.} Let $\vartheta'^A=Z^{-1}\theta'^A$ and $\vartheta_0^A=Z^{-1}\theta_0^A$ be the orthonormal coframes of $g'$ and $g_0$. Their connection forms are $\hat\omega^{AB}=\omega^{AB}-Z^{-1}(\theta^AN^B-\theta^BN^A)$, $N^A=\delta^A_3$. We look for $\psi$ and a matrix $\Xi$ in the identity component of $SO(1,3)$ with
+\[
+\psi^*\vartheta_0^A=\Xi^A_B\,\vartheta'^B,\qquad d\Xi=\Xi\hat\omega'-(\psi^*\hat\omega_0)\Xi . \tag{6.1}
+\]
+
+\emph{ODE.} Contract (6.1) with $\partial_s$ and put $t^A=\Xi^A_b\,\theta'^b(\partial_s)$. This is an ODE along the $s$-lines:
+\[
+Z\partial_s\mu^3=(1+\mu^3)t^3,\qquad \partial_s\psi^i=(1+\mu^3)t^c(e_0)_c{}^i(\psi),\qquad \partial_s\Xi=\Xi\hat\omega'(\partial_s)-\hat\omega_0(\partial_s\psi)\Xi,
+\]
+where $(e_0)_c{}^i$ is the dual frame of $\theta_0^c$, and $i$ refers to $y^i$. Multiplied by $Z$ it reads $Z\partial_s\eta=f(p;\eta)$ with $\eta=(\mu,\Xi-1)$ and $f$ smooth in all arguments up to $Z=0$, because $Z\hat\omega$ is smooth. If $g'=g_0$, then $\eta=0$ is the solution. So $|f(p;\eta)|\le C|\eta|+C|u'-u_0|(p)$, and $|u'-u_0|\le C_N\,\eps(s+1)_+^N$ by (4.3). Start with $\eta=0$ at $s=-1$. On $\mathrm{Ext}$ the length of the $s$-interval is $s+1\le Z/1.1$. So the Gronwall factor $\exp(C(s+1)/Z)$ is bounded, and $|\eta|\le C_N\,\eps(s+1)^N$. The operators $Z\partial_s$, $Z\partial_Z$, $\partial_\theta$, applied to the ODE, give equations of the same form. So all products of them, applied to $\eta$, are $O(\eps(s+1)^N)$. Replacing $Z\partial_s$, $Z\partial_Z$ by $\partial_s$, $\partial_Z$ costs factors $1/Z\le1/(1.1(s+1))$, which are absorbed because $N$ is arbitrary.
+
+\emph{Isometry.} Let $X=\psi^*\vartheta_0-\Xi\vartheta'$ and $Y=\psi^*\hat\omega_0-\Xi\hat\omega'\Xi^{-1}+d\Xi\,\Xi^{-1}$. Both vanish for $s\le-1$, and the ODE says that their contractions with $\partial_s$ vanish. The structure equations $d\vartheta^A=-\hat\omega^A_B\wedge\vartheta^B$, $d\hat\omega^A_B+\hat\omega^A_C\wedge\hat\omega^C_B=-\vartheta^A\wedge\vartheta_B$ (curvature $-1$) hold for both metrics. They give $dX=-\psi^*\hat\omega_0\wedge X-Y\wedge\Xi\vartheta'$, and $dY$ is a sum of terms each of which contains $X$ or $Y$. So the Lie derivative of $(X,Y)$ along $\partial_s$ is linear and homogeneous in $(X,Y)$. Hence $X=Y=0$ and $\psi^*g_0=g'$. \hfill$\square$
+
+\subsection{7. Definition of \texorpdfstring{$H$}{H} and proof of (C1)--(C3\texorpdfstring{$'$}{'}), (C4)}
+
+Let $\chi_2(r)$ be smooth, $0$ for $r\le1.3$ and $1$ for $r\ge1.6$. Let $\lambda=\chi_2(Z/(s+1))$ for $s>-1$. Define $\Phi=\mathrm{id}$ for $s\le-1$, and for $s>-1$
+\[
+\Phi(s,\theta,Z)=\bigl(s+\lambda Z\mu^0,\ \exp_\theta(\lambda\eps Z\mu^\theta),\ Z(1+\lambda\mu^3)\bigr).
+\]
+
+$\lambda\ne0$ only inside $\mathrm{Ext}$, and derivatives of $\lambda$ cost factors $1/(s+1)$, which the flat factor $(s+1)^N$ absorbs. So $\Phi$ is smooth on $Q$, and $\Phi-\mathrm{id}$ is $O(\eps(s+1)_+^N)$ with all derivatives in $s$, $\theta$, $Z$. (The displacement in $\theta$ is even $O(\eps^2)$.) For small $\eps$, $\Phi$ is a diffeomorphism onto a set that contains $\{-2\le s\le4.5,\ 0\le Z\le11\}$. Put
+\[
+H=(\Phi^{-1})^*g'-g_0\qquad\text{on }N_\eps=\{-2<s<4,\ 0<Z<8\}.
+\]
+
+\textbf{(C1)} $(\Phi^{-1})^*g'$ is Einstein by Proposition 2. Near $Z=0$ and for $s>-1$ it equals $g'$, because $\lambda=0$ there, and its boundary metric is $\gamma$, that is $g_\eps$. For $s\le-1$ it is $g_0$. The flat factor gives smoothness of $Z^2(g_0+H)$ at the corner $s=-1$, $Z=0$.
+
+\textbf{(C2)} For $s\le-1$, $g'=g_0$ and $\Phi=\mathrm{id}$. Let $q=\Phi(p)$ with $Z(q)\ge2(s(q)+1)>0$. As $|Z(q)-Z(p)|\le C\eps Z(p)$ and $|s(q)-s(p)|\le C\eps(s(p)+1)$, we have $Z(p)\ge1.7(s(p)+1)$ for small $\eps$. So $\lambda=1$ and $\Phi=\psi$ near $p$, and $(\Phi^{-1})^*g'=g_0$ near $q$.
+
+\emph{The wave cone.} The support statement (4.1) is the energy identity on the region behind $Z=1.1(s+1)$. It needs only $1.1A^0-M^3>0$, that is, these hypersurfaces are spacelike for the perturbed metric $dZ^2+G'$. The room between the slopes $1.1$ and $2$ is used for the interpolation.
+
+\textbf{(C3)} $\bar H=Z^2H$. We have $Z^2(\Phi^{-1})^*g'=(Z/(Z\circ\Phi^{-1}))^2(\Phi^{-1})^*(Z^2g')$. By (4.3), $Z^2g'-Z^2g_0$ is $O(\eps(s+1)_+^N)$ with all derivatives in $s$, $\theta$, $Z$. By the bounds on $\Phi$ the same holds for $\bar H$. Since $\partial_s=\eps\partial_T$, $\partial_Z=\eps\partial_{\zt}$ and $\partial_\theta$ is not rescaled, this is (C3).
+
+\textbf{(C4), first part.} For $Z<1.3(s+1)$, $\lambda=0$, so $\bar H=G'-G_0$ has no $dZ$-components. Integrate (T1), (T2): $e=e|_{Z=0}-\tfrac12Z^2P[\gamma]-\int_0^ZZ'\int_0^{Z'}(e\cdot d)\,dZ''\,dZ'$. The last term is $Z^3$ times a smooth function that is $O(\eps)$ with all derivatives. For $e_0$ the formula holds without the last term. Insert both in $G=\eta_{ab}\,\theta^a\theta^b$. The terms quadratic in $Z^2P$ are $Z^4\cdot O(\eps^2)$.
+
+\textbf{(C3$'$)} Now $|s|\le A\eps Z^2$ and $Z<8$. Let $Z_A=\min(1,(10A\eps_0)^{-1/2})$. If $Z\ge Z_A$, (C3) suffices, because $\eps\le Z_A^{-2}\cdot\eps Z^2=Z_A^{-2}\cdot\zt^2/\eps$, and $Z\partial_Z$, $Z\partial_s$ cost at most a factor $8$. If $Z<Z_A$, then $|s|\le0.1$, so $Z<1.2(s+1)$, and by (C4) $\bar H=a_1-Z^2a_2+Z^3R_1$. Here $a_2$ and $R_1$ are $O(\eps)$ with all derivatives, so $Z^2a_2$ and $Z^3R_1$ and all their $D'$-derivatives are $O(\eps Z^2)=O(\zt^2/\eps)$. The term $a_1=h_{\eps F(s)}-h_{\eps s}$ does not depend on $Z$. It satisfies $|\partial_\theta^ja_1|\le C\eps|F(s)-s|\le C\eps|s|\le C_A\eps^2Z^2$, and $|\partial_s\partial_\theta^ja_1|,|\partial_s^2a_1|\le C\eps$. So $a_1$, $\partial_\theta$-derivatives of $a_1$ and $(Z\partial_s)^2a_1$ are $O(\eps Z^2)$. One factor $Z\partial_s$ gives $O(\eps Z)=O(\zt)$, also after a further $Z\partial_Z$ or $\partial_\theta$.
+
+\emph{Sharpness.} At $T=0$, $\partial_T(h_{\eps F(T/\eps)}-h_T)=(F'(0)-1)\partial_Th_T=-2K$. So $\zt\partial_T\bar H=-2K\zt+O(\zt^2/\eps)$, which is not $O(\zt^2/\eps)$ where $K\ne0$.
+
+\textbf{(C4), second part.} Let $K$ be trace-free, and use components in the coframe $\hat e^\alpha$. From $-ds^2+h_{\eps F(s)}(dy,dy)$ one computes $P_{\alpha\beta}=\eps F''(s)K_{\alpha\beta}+O(\eps^2)$ and $\Cot_{\alpha0\beta}=\eps F'''(s)K_{\alpha\beta}+O(\eps^2)$. The other components of $P$ and the other independent components of $\Cot$ are $O(\eps^2)$. Let $v_1$ have $E_{\alpha\beta}=-K_{\alpha\beta}F'''(s-Z)$, $d_{3\alpha0\beta}=K_{\alpha\beta}F'''(s-Z)$, and all other components $0$. It solves $\partial_sv_1+M^3\partial_Zv_1=0$ and vanishes for $s\le-1$ and for $Z\ge s+1$. The four odd components of $v-\eps v_1$ at $Z=0$ are $O(\eps^2)$, and $\mathcal L[\bar u](v-\eps v_1)=-\eps(\mathcal L[\bar u]-\partial_s-M^3\partial_Z)v_1=O(\eps^2)$, because $e_0-\partial_s$, $e_\alpha$ and $\Gamma$ are $O(\eps)$. By (4.5) (after subtracting an extension of the boundary values as in Step 5) and Step 6, $v=\eps v_1+O(\eps^2)$. By (T2), $L_{\alpha\beta}=-\eps F''(s-Z)K_{\alpha\beta}+O(\eps^2)$. By (T1),
+\begin{align*}
+G'_{\alpha\beta}&=h_{\eps F(s)}-2\eps K_{\alpha\beta}\int_0^ZZ'F''(s-Z')\,dZ'+O(\eps^2)\\
+&=h_{\eps F(s)}+2\eps K_{\alpha\beta}[F(s-Z)+ZF'(s-Z)-F(s)]+O(\eps^2),
+\end{align*}
+and the other components of $G'-G_0$ are $O(\eps^2)$. Since $h_{\eps F(s)}-h_{\eps s}=2\eps K(F(s)-s)+O(\eps^2)$, this is the formula in (C4) for $g'-g_0$. The bracket $F(s-Z)+ZF'(s-Z)-s$ vanishes for $Z\ge s+1$. In the same way $L_{\alpha\beta}$ and the connection $\omega$ of $g'$ agree on $\mathrm{Ext}$ with those of $g_0$ up to $O(\eps^2)$, because $F$ and its derivatives enter them only through $F''(s-Z)$ and through the same bracket with one more derivative. So $u'-u_0=O(\eps^2)$ on $\mathrm{Ext}$, hence $\psi-\mathrm{id}=O(\eps^2)$ by Section 6, and $\Phi$ changes $\bar H$ only by $O(\eps^2)$. \hfill$\square$
+
+\subsection{8. Proof of (C5): static on both sides}
+
+For $s\ge0$ the boundary metric $\gamma$ is the static metric $\gamma_{\mathrm{st}}$, and all derivatives of $F$ vanish at $s=0$. Keep the solution $(u',v')$ of Section 4 for $0\le s\le5$. Solve (RP) also for $-s_1-\tfrac12\le s\le0$, backwards from $s=0$, with the data of $\gamma_{\mathrm{st}}$ at $Z=0$ (coframe, connection, $L=-P[\gamma_{\mathrm{st}}]$, four odd components zero), and with $v$ equal to $v'$ to infinite order at $s=0$.
+
+\emph{Existence.} Let $\hat v(s)=\sum_kc_k\,\varphi(2^k|s|)\,v'(2^k|s|)$, $s<0$, be the smooth (Seeley) extension of $v'$ \tb, with $\varphi=1$ near $0$ supported in $[0,0.1]$. It is $O(\eps)$ with all derivatives and vanishes for $Z\ge1.3$. Its four odd components vanish at $Z=0$, because those of $v'$ do for $s\ge0$. Put $v=w+\hat v$ and iterate as in Step 5 in the direction of decreasing $s$: $\mathcal L[\bar u^n]w^{n+1}=-\mathcal L[\bar u^n]\hat v$, $u^n=u[\hat v+w^n]$, $w^n$ flat at $s=0$. The right side is $O(\eps)$. It is flat at $s=0$, because $\hat v+w^n$ and $u^n$ match $v'$ and $u'$ there to infinite order and $\mathcal L[u']v'=0$. Steps 1--6 work in both directions of $s$: the boundary term is zero, not only of one sign, and the reflection in Step 4 does not involve $s$. In more detail, extend $w^{n+1}$ and the right side by $0$ to $s\ge0$. This is smooth in $s$ because they are flat at $s=0$. So Step 4 applies with the vanishing for $s\le-1$ replaced by vanishing for $s\ge0$, (4.5) holds with the integral from $s$ to $0$, and the levels $m=4$ and $m\ge5$, the contraction and Step 6 go through with $\eps$ in place of $\eps(s+1)_+^N$. So for $\eps<\eps_0(s_1)$ there is a solution, smooth across $s=0$, that is $O(\eps)$ with all derivatives in $s$, $\theta$, $Z$. As $v'=0$ for $s=0$, $Z\ge1.1$, the support argument (it now needs $1.1A^0+M^3>0$, which holds near $u_{\mathrm{st}}$ because $\Pi M^3\Pi=-M^3$) gives $v=0$ for $Z\ge1.1(1+|s|)$.
+
+\emph{Constraints.} At $s=0$ all zero quantities vanish. Section 5 holds backwards: $h$ solves $\partial_sh=c\,h$ with $h=0$ at $s=0$, and the energy estimate for $(j,j^*)$ runs backwards: the two equations for $(j,j^*)$ in Section 5(d) hold here too, with the connection terms of $g''$, which are bounded, and the boundary flux is zero, so $|d\mathcal E_c/ds|\le C'\mathcal E_c$ for the weighted energy $\mathcal E_c$ of Section 5(d), and $\mathcal E_c=0$ at $s=0$ gives $\mathcal E_c\equiv0$ for $s\le0$. So the resulting metric $g''$, equal to $g'$ for $s\ge0$, is Einstein for $-s_1-\tfrac12\le s\le5$.
+
+\emph{Gauge.} Extend $\psi$ and $\Xi$ to $s<0$, $Z\ge1.1(1+|s|)$ by the ODE of Section 6, started at $s=0$. There $Z\ge1.1$, so nothing is singular, and $\psi^*g_0=g''$, $\psi-\mathrm{id}=O(\eps)$. Let $m(s)$ be smooth with $m(s)=s+1$ for $s\ge0$ and $0.9(1+|s|)\le m(s)\le1.1(1+|s|)$ for $s\le0$. Define $\Phi$ as in Section 7 with $\lambda=\chi_2(Z/m(s))$. For $s\le0$, $\lambda\ne0$ only where $Z\ge1.17(1+|s|)$, so $\psi$ is defined there. $\lambda=1$ where $Z\ge1.76(1+|s|)$, so $(\Phi^{-1})^*g''=g_0$ where $Z\ge2(1+|s|)$. Put $g_{\mathrm{st}}=(\Phi^{-1})^*g''$ and $S_*=\Phi(\{s=0\})$. For $s\ge0$, $\Phi$ and $g''$ are those of Section 7, so $g_{\mathrm{st}}=g_0+H$ on $\Phi(\{s\ge0\})$. $S_*$ is spacelike, equals $\{s=0\}$ for $Z<1.3$, and $|s|\le C\eps$ on it, so $|T|\le C\eps^2$. \hfill$\square$
+
+\subsection{9. Checks (they test the algebra and the signs, and are not part of the proof)}
+
+\begin{itemize}
+\item \textbf{\texttt{c1\_identities.py}.} Lemma 2 with the signs as printed, (3.1), (3.2) and Lemma 3.5, for random polynomial fields. Exact rational arithmetic, except Lemma 3.5 (floating point, error $10^{-14}$).
+\item \textbf{\texttt{c2\_linear\_algebra.py}.} The rest of Lemma 3: symmetry of the $M^p$, eigenvalues $0$, $\pm\tfrac12$, $\pm1$, reflection, kernel, boundary forms, the $E_{33}$- and $B_{33}$-rows, the formulas for $J$ and $J^*$, and the principal part of the subsidiary system.
+\item \textbf{\texttt{c8\_item6.py}.} Lemma 3.6 with all connection terms, as printed, for arbitrary $\omega_F^{AB}$, torsion allowed. Exact symbolic algebra, difference 0.
+\item \textbf{\texttt{c3\_evolve.py}, \texttt{c4\_measure.py}.} (RP) solved numerically for $h_T=(1+K(x)T)^2dx^2+dy^2$ with $K=1+\tfrac12\cos x$. The six unused constraints and the Einstein equation, computed from $G'$ alone, are then measured. For $\eps=0.01$, a kick with $|\partial_sv|\approx680\,\eps$ and an $x$-dependence made strong on purpose ($d/dy^1=1\cdot d/dx$), with 32, 44, 60 Chebyshev points in $Z$: the largest unused constraint is $9\times10^{-3}$, $1.8\times10^{-3}$, $6\times10^{-4}$ (units $\eps$). The residual of the Einstein equation is $0.26$, $0.057$, $0.014$ during the kick, where its single terms are of size $10$, and $0.052$, $0.009$, $0.002$ after it.
+\item \textbf{\texttt{c5\_scaling.py}.} Same $h_T$ with $d/dy^1=\eps\,d/dx$, for $\eps=0.02$, $0.01$, $0.005$. At $T=0$, $|\bar H|/\eps=1.23$, $1.21$, $1.20$, $|\partial_x\bar H|/\eps=0.42$, $0.41$, $0.40$, $|\partial_x^2\bar H|/\eps=0.43$, $0.41$, $0.40$. The distance from the first-order formula (with the trace terms added, since $K$ has a trace here) is $14.3\,\eps^2$ in all three cases. $|\zt\partial_T\bar H|/\zt$ tends to $3.00=2\max|K|$ as $\zt\to0$, which shows the correction in (C3$'$).
+\item \textbf{\texttt{c6\_glue.py}.} The map $\psi$ of Section 6 is integrated for the numerical solution, and $\psi^*g_0=g'$ is tested with numerical derivatives of $\psi$. The error is $8.6\times10^{-4}\,\eps$ with 32 points and $8.1\times10^{-5}\,\eps$ with 44 points, while $|g'-g_0|=0.45\,\eps$ in unmatched coordinates.
+\item \textbf{\texttt{c7\_backward.py}.} (C5): backward run from $s=0$ with static boundary metric. At $s=-0.5$, with 32, 44, 60, 76 points, the largest unused constraint is $2.5\times10^{-2}$, $3.5\times10^{-3}$, $2.8\times10^{-3}$, $1.4\times10^{-3}$ and the Einstein residual is $1.2$, $0.38$, $0.21$, $0.06$ (units $\eps$).
+\item \textbf{What these runs don't test.} The family above is symmetric under $y\to-y$, so $B_{33}$, the boundary component that isn't prescribed, is identically zero in it. A separate program with $h_{xy}\ne0$ finds that $B_{33}$ at $Z=0$ matches the Cotton tensor to about $10^{-11}$ without being imposed, with the Einstein residual falling as $4\times10^{-2}$, $7\times10^{-4}$, $5\times10^{-5}$ under refinement. For the backward run of (C5) its residual across $S_*$ falls as $0.21$, $2\times10^{-3}$, $2\times10^{-4}$. All runs use flat periodic or homogeneous boundaries, not $S^2$.
+\end{itemize}
+
+The scripts and their output are in the ZIP, folders \path{repair-v3/helpers/collar/checks}, \path{repair-v3/helpers/attack-collar/code} and \path{repair-v5/checks} (c8).
+
+\clearpage
+\section{Appendix B. Lemmas M, R and I (causality, rays, and the static past)}
+
+Each step is marked [proved], [quoted: source] or [assumed: item of Appendix A or C, or base proof]. $\mu$, $\delta$, $\eta$ are small numbers unrelated to $\eps$.
+
+\subsection{0. Definitions and final statements}
+
+\textbf{Spacetimes with boundary.} $\widetilde M$ is a connected, time-oriented smooth 4-manifold with boundary $Y$ (possibly empty) and a smooth Lorentzian metric $\tilde g$ for which $Y$ is timelike; $M = \widetilde M\setminus Y$. Causal curves are locally Lipschitz with non-zero causal tangent a.e.; they may run along $Y$. Timelike curves have tangents in a compact part of the open cone, locally. $p \le q$, $p \ll q$, $J^\pm$, $I^\pm$ refer to such curves in $\widetilde M$; $J(B) = J^+(B) \cup J^-(B)$, $I(B) = I^+(B) \cup I^-(B)$, and $B \subset J(B)$. A curve is inextendible if it has no end point in $\widetilde M$. A \emph{Cauchy slice} is a set $N \subset \widetilde M$ that every inextendible causal curve meets for exactly one parameter value.
+
+\textbf{Class D.} $Y \ne \emptyset$; $g = \Omega^{-2} \tilde g$ on $M$, $\Omega \ge 0$ smooth, a defining function of $Y$; $\Ric(g) = -3g$; and there is a Cauchy slice $S_*$ which is a compact connected smooth spacelike hypersurface, smooth up to its boundary $S' = S_* \cap Y$ and transversal to $Y$. Put $S_o = S_*\setminus S'$ and $W(\widetilde M) = \widetilde M\setminus J(S')$.
+
+\textbf{Filling in.} $W_{\max}$ is the maximal globally hyperbolic vacuum development of the data (metric, second fundamental form) of $g$ on $S_o$. $\widehat M = \widetilde M \cup W_{\max}$, glued along $W(\widetilde M)$ (Lemma 1.4).
+
+\textbf{Rivals.} $A \subset S'$ is compact, the closure of its interior, with smooth boundary $\gamma$ (disjoint closed curves). A \emph{rival} for $A$ in $\widetilde M$ is a set $m' \subset M$ such that
+\begin{itemize}
+\item (r1) $m'$ is an embedded $C^2$ spacelike surface, extremal for $g$, and its closure in $\widetilde M$ is $m' \cup \gamma$;
+\item (r2) there are a Cauchy slice $N'$ of $\widetilde M$ with $N' \cap Y = S'$ and a relatively open $R' \subset N'$ with $R' \cap S' = A\setminus\gamma$ and frontier $m' \cup \gamma$ in $N'$, and near each point of $m'$ the set $R'$ lies on exactly one side of $m'$ in $N'$.
+\end{itemize}
+
+(If $R'$ lies on both sides of some components of $m'$, delete these components and add them to $R'$. The rest is a rival, and the area drops.) A rival is \emph{regular} if $m' \cup \gamma$ is a $C^1$ surface with boundary $\gamma$ which is spacelike along $\gamma$ too. The rivals of the main text are the regular rivals.
+
+\textbf{Cutoffs.} A cutoff function is a smooth $\Omega \ge 0$ as in class D; $\area(m';\delta) = \area(m' \cap \{\Omega > \delta\})$.
+
+\textbf{Lemma M.}
+\begin{itemize}
+\item (M1) The region $M^0_\eps$ of 2.1 with the metric $g_0+H$ is in class D for $\eps \le \eps_1$. It is globally hyperbolic, boundary included. Every graph $\tau = f(q)$ over $\overline{\mathbb B}$ inside it with boundary $S'$ and Lipschitz constant $\ell$ (hemisphere metric), $\ell(1 + C_0 \eps) < 1$, is a Cauchy slice $N$ of it with $N \cap Y = S'$.
+\item (M2) Let $\widetilde M$ be in class D. Then $\widehat M$ is in class D with the same $Y$ and $S_*$, and $\widehat M\setminus J(S') = W_{\max}$. Every rival in $\widetilde M$ is a rival in $\widehat M$ and lies in $W_{\max}$. If $\widetilde M_1$ and $\widetilde M_2$ in class D share $S_*$ with its data, then $\widehat M_1$ and $\widehat M_2$ have the same rivals (as subsets of $W_{\max}$) and, on $W_{\max}$ near $S'$, the same cutoff functions. So for filled spacetimes the set of rivals and their regulated areas depend only on $S_*$ with its data.
+\item (M3) (r2) is the ``spacelike homology'' of Headrick, Hubeny, Lawrence, Rangamani for the boundary slice $S'$. If a homology slice ends on another cut $S''$ of $Y$ through $\gamma$, with the same domain of dependence of the region in $Y$, and $m'$ is smooth up to the edge, then (r2) holds as well.
+\item (M4) Outside the causal future of the boundary cut $\{T = -\eps\}$, where the kick starts, $\widehat M_\eps$ is isometric to an open part of empty AdS$_4$.
+\end{itemize}
+
+\textbf{Lemma R.} Let $\widehat M$ be in class D, $m'$ a rival for $A$ in $\widehat M$, $Q = N'\setminus R'$, and $\Sigma$ a Cauchy slice of $\widehat M$ with $\Sigma \cap Y = S'$ such that
+\begin{itemize}
+\item ($\Sigma$1) $\Sigma\setminus S'$ is a $C^1$ spacelike hypersurface;
+\item ($\Sigma$2) near $S'$ there is a Lipschitz function $f_\Sigma$ which vanishes exactly on $\Sigma$ and grows along future causal curves at a rate $\ge c_\Sigma > 0$ per unit of coordinate length;
+\item ($\Sigma$3) in the coordinates $(z,T,\theta)$ of 3.1, $|T| \le Cz$ on $\Sigma$ near $S'$, and $T/z \to 0$ along $\Sigma$ at $\mathcal H^1$-almost every point of $\gamma$.
+\end{itemize}
+
+Then $P := \Sigma\setminus J(Q)$ is open in $\Sigma$, $P \cap S' = A\setminus\gamma$, the frontier of $P$ in $\Sigma$ is $n \cup \gamma$ with $n \subset \Sigma\setminus S'$, and:
+\begin{itemize}
+\item (R1) $\mathcal H^2(n \cap K) < \infty$ for compact $K \subset \Sigma\setminus S'$. So $P$ has locally finite perimeter there.
+\item (R2) There is a map $\Phi\colon m' \to \Sigma\setminus S'$ with $n \subset \Phi(m')$ and $\area(n \cap B) \le \area(m' \cap \Phi^{-1}(n \cap B))$ for every Borel set $B$.
+\item (R3) If $m'$ is regular, then $\area(n;\delta) \le \area(m';\delta) + o(1)$ as $\delta \to 0$, for every cutoff function.
+\item (R4) If $m'$ is regular and $|T| \le Cz^2$ on $\Sigma$ near $\gamma$, then near the edge $n$ lies in $\{|\xi| \le C'z^2\}$ (coordinates of 3.1), and outside this set $P$ is, near $S'$, exactly the side of $\Sigma$ that touches $A\setminus\gamma$.
+\end{itemize}
+
+$C$, $C'$ and $o(1)$ may depend on $m'$, $\Sigma$, $\widehat M$. (R2) uses only extremality and $\Ric(k,k) \ge 0$ for null $k$. The ten slices $\Sigma_I$ satisfy the hypotheses, with $|T| \le Cz^2$ near all of $S'$, the pole included (4.5). $m_I$ also has $|\xi| \le Cz^2$ near the edge. So by (R4) $P$ and the side $P_I$ of $m_I$ in $\Sigma_I$ with trace $A$ differ near $S'$ only at points with $|\xi| \le C'z^2$, at $g$-distance $O(z)$ from $m_I$. This is the edge control that Lemma L asks for, with $\nu = 1$.
+
+\textbf{Lemma I.} There is a constant $c_4 > 0$ such that for $\eps \le \eps_1$ there are a smooth Cauchy slice $S_*^\eps$ of $M^0_\eps$ and a spacetime $\widetilde M_{\mathrm{st}}$ in class D that shares $S_*^\eps$ and its data with $M^0_\eps$. The boundary of $\widetilde M_{\mathrm{st}}$ contains $\{|T| < c_4 \eps\} \times S^2$ and lies in the conformal class of $-dT^2 + h_0$ ($h_0$ the unit round metric). So $\widehat M_{\mathrm{st}}$ and $\widehat M_\eps$ have the same rivals with the same regulated areas. In the frame $-dt^2+dr^2+r^2d\varphi^2$ the static region contains $\{|t| < \tan(c_4 \eps/2)\}$, that is, all of the plane for a positive time.
+
+\textbf{Remarks on the statements.}
+\begin{enumerate}
+\item For a development $\widetilde M$ that is too small, such as $M^0_\eps$ itself, the rivals are only some of the rivals of $\widehat M$. That is why spacetimes are filled in.
+\item In Lemma R it isn't enough that $\Sigma$ is uniformly spacelike with boundary $S'$: without ($\Sigma$3) the error can tend to $2\pi c > 0$ (4.6).
+\item In (r1) no H\"older bound at the edge is asked for: a rival that is $C^1$ up to the edge has $|Du| \le Cz$ (3.2).
+\end{enumerate}
+
+\subsection{1. Causality with a timelike boundary}
+
+$h$ is a Riemannian metric on $\widetilde M$ whose closed balls are compact.
+
+\textbf{1.1 Lemma} [proved]. (a) There is a smooth future timelike field $X$ on $\widetilde M$, tangent to $Y$, with complete flow $F_s$. Its flow lines are inextendible. (b) $I^\pm(p)$ is open. (c) $p \ll q \le r$, or $p \le q \ll r$, implies $p \ll r$.
+
+\emph{Proof.} (a) At points of $Y$ project a future timelike field $\tilde g$-orthogonally to $TY$. The projection is timelike and future because $Y$ is timelike. Extend it, patch with a partition of unity (future timelike vectors form a convex cone) and scale to $|X|_h \le 1$. The flow is complete and preserves $Y$. A complete flow line of a field without zeros has no end point.
+
+(b) Let $c$ be timelike from $p$ to $r$. Take a chart at $r$ in which $\widetilde M$ is a ball or a half ball. For small $\eta$ the chord from $c(1-\eta)$ to $r$ is timelike, with direction in a fixed compact part of the open cone. So for $r'$ close to $r$ the segment from $c(1-\eta)$ to $r'$ is timelike, and it lies in $\widetilde M$.
+
+(c) Let $c\colon [0,1] \to \widetilde M$ be causal from $q$ to $r$ with $|c'|_h = L$. Put $c_\delta(u) = F_{-\delta\varphi(u)}(c(u))$, $\varphi(u) = e^{B(1-u)} - 1$. Then $c_\delta' = dF(c') + \delta|\varphi'|X$ and $\varphi \le |\varphi'|/B$. On the compact set involved $F_{-\sigma}^* \tilde g = \tilde g + O(\sigma)$, and $\tilde g(v,X) \le -2a|v|_h$ for future causal $v$. For small $\delta$
+\[
+\tilde g(c_\delta',c_\delta') \le C\delta\varphi L^2 - 2\delta|\varphi'|aL \le \delta|\varphi'|L(CL/B - 2a) < 0 \quad\text{if } B > CL/a.
+\]
+So $F_{-\mu}(q) \ll r$ for all small $\mu > 0$. If $p \ll q$, then $p \ll F_{-\mu}(q)$ by (b), hence $p \ll r$. The other case is the time dual. \hfill$\square$ (Compare [AFS, Prop.\ 2.6].)
+
+\textbf{1.2 Lemma} [proved]. Let $N$ be a Cauchy slice of $\widetilde M$. The following and the time duals hold.
+\begin{itemize}
+\item (a) No causal curve joins two different points of $N$, and there are no closed causal curves. $\widetilde M$ is the disjoint union of $I^-(N)$, $N$, $I^+(N)$. $N$ and $J^+(N) = N \cup I^+(N)$ are closed.
+\item (b) For compact $K$ the $h$-lengths of all causal curves in $J^+(N)$ that end on $K$ are bounded.
+\item (c) For compact $K$ the set $J^-(K) \cap J^+(N)$ is compact. For closed $B \subset N$ the set $J^+(B)$ is closed.
+\item (d) $J^+(p) \cap J^-(q)$ is compact for all $p$, $q$. With (a), $\widetilde M$ is globally hyperbolic in the sense of [AFS, Def.\ 2.15].
+\item (e) If $p_k \to b \in N$ and $q_k \in J(p_k) \cap N$, then $q_k \to b$.
+\end{itemize}
+
+\emph{Proof.} Every causal curve can be prolonged to an inextendible one by flow lines of $X$.
+
+(a) A causal curve through two points of $N$, prolonged, meets $N$ twice. A closed one, run through repeatedly, is inextendible and meets $N$ never or infinitely often. The flow line of $p$ meets $N$, so $p \in I^-(N) \cup N \cup I^+(N)$. A point in two of these sets, or in $J^+(N) \cap I^-(N)$, would give a causal curve between points of $N$. $I^\pm(N)$ are open.
+
+(b) \emph{Limit curves.} Let $c_k\colon [0,L_k) \to \widetilde M$ be past causal curves parametrized by $h$-length, $c_k(0) \to p$, $L_k \to L \in (0,\infty]$. By Arzel\`a-Ascoli a subsequence converges locally uniformly on $[0,L)$ to a curve $c$. Chords of the $c_k$ in a small chart lie in convex cones close to the causal cones, so $c'$ is causal a.e. If $t$ is a function with $|dt(v)| \ge |v|_h$ for causal $v$ near a point, then $|t(c_k(u)) - t(c_k(u'))| \ge |u-u'|$ passes to $c$. So $c$ is a causal curve, and if $L = \infty$ it has no end point for $u \to \infty$. Now suppose (b) fails. Then there are such $c_k \subset J^+(N)$ with $c_k(0) \in K$ and $L_k \to \infty$, and the limit $c\colon [0,\infty) \to J^+(N)$ is past inextendible from $p \in K$. Add the flow line to the future of $p$. The result meets $N$ once, at $r$. If $r = c(u)$, then $q \le c(u+1) \le r$ for some $q \in N$, against (a). If $r \ne p$ is on the flow line, then $q \le p \le r$ for some $q \in N$, against (a).
+
+(c) A point of $J^-(K) \cap J^+(N)$ lies on a causal curve in $J^+(N)$ from $N$ to $K$. By (b) its length is bounded, and limits of such curves are again such curves, or points. For the second claim let $p_k \to p$, $p_k \in J^+(b_k)$, $b_k \in B$, and apply (b) to $\{p_k\} \cup \{p\}$.
+
+(d) A causal curve from $p$ to $q$ is cut by $N$ at most once. If it is not cut, prolong it by the fixed flow line of $p$ or $q$ up to $N$. By (b) and its dual all these curves have bounded length.
+
+(e) Let $q_k \le p_k$ (else dual), with past causal curves $c_k \subset J^+(N)$ from $p_k$ to $q_k$ of length $L_k$. If $L_k$ does not tend to 0, a subsequence converges on some $[0,u]$, $u > 0$, to a past causal curve $c$ from $b$, and $c(u) \in J^+(N)$, $c(u) \ne b$. So $q \le c(u) \le b$ with $q \in N$, against (a). Hence $L_k \to 0$. \hfill$\square$
+
+\textbf{1.3 Lemma} [proved]. Let $\widetilde M$ be in class D. Then $F\colon \mathbb R \times S_* \to \widetilde M$, $(s,x) \mapsto F_s(x)$, is a diffeomorphism; write $p = F(s(p),x(p))$. $I^+(S_*) = \{s > 0\}$.
+\begin{itemize}
+\item (a) Every Cauchy slice is the graph $\{F(n(x),x)\}$ of a continuous function $n\colon S_* \to \mathbb R$. In particular it is compact.
+\item (b) $J(S')$ is closed and contains $Y$. $W = W(\widetilde M)$ is open and $S_o \subset W \subset M$. A causal curve with both ends in $W$ lies in $W$.
+\item (c) $S_o$ is a Cauchy slice of $W$. So $(W,g)$ is globally hyperbolic with Cauchy surface $S_o$.
+\item (d) $N \mapsto N\setminus S'$ is a bijection from the Cauchy slices $N$ of $\widetilde M$ with $N \cap Y = S'$ onto the Cauchy slices of $W$.
+\item (e) If $x_k \in S_o$ and $x_k \to b \in S'$, then $\sup\{|s| : F(s,x_k) \in W\} \to 0$.
+\end{itemize}
+
+\emph{Proof.} $X$ is transversal to the spacelike $S_*$, and each flow line meets $S_*$ once.
+
+(a) A flow line meets $N$ once; this defines $n$. $F(n(x)+\mu,x)$ is in the open set $I^+(N)$, so $F(n(x)+\mu,x') \in I^+(N)$ and $n(x') < n(x)+\mu$ for $x'$ near $x$. The other bound is dual.
+
+(b) $J(S')$ is closed by 1.2(c). Flow lines in $Y$ meet $S_*$ in $S'$, so $Y \subset J(S')$. $S_o \cap J(S') = \emptyset$ by 1.2(a). If $p \le r \le q$ with $p, q \in W$, then $r \in J^+(S')$ would give $q \in J^+(S')$, and $r \in J^-(S')$ would give $p \in J^-(S')$.
+
+(c), (d) Let $c$ be an inextendible causal curve of $\widetilde M$, meeting $S_*$ at $x$. If $x \in S'$, then $c \subset J(S')$, so $c \cap W = \emptyset$, and $c$ meets $S'$ only at $x$. If $x \in S_o$, then $c$ does not meet $S'$, and by (b) $c \cap W$ is an arc of $c$ that contains $x$; it is inextendible in the open set $W$. Conversely, an inextendible causal curve of $W$, prolonged in $\widetilde M$, is such an arc. So $S_o$ is a Cauchy slice of $W$, and $N_0 \subset W$ is a Cauchy slice of $W$ if and only if $N_0 \cup S'$ is one of $\widetilde M$. If $N$ is a Cauchy slice with $N \cap Y = S'$, then $N\setminus S' \subset W$ by 1.2(a).
+
+(e) $F(\mu,b) \in I^+(b)$, which is open, so $F(s,x_k) \in J^+(S')$ for $s \ge \mu$ and large $k$. Dually for $s \le -\mu$. \hfill$\square$
+
+\textbf{1.4 Lemma (filling in)} [proved; quoted: CBG]. Let $\widetilde M$ be in class D, $W = W(\widetilde M)$. By [CBG] the globally hyperbolic vacuum development $W$ of the data on $S_o$ embeds isometrically onto an open subset of $W_{\max}$, with $S_o$ fixed and time orientation preserved. Let $\widehat M$ be the union of $\widetilde M$ and $W_{\max}$ with $W$ identified with its image. Then $\widehat M$ is a Hausdorff manifold with boundary $Y$ and is in class D with the slice $S_*$; $\widehat M\setminus J(S') = W_{\max}$; and every Cauchy slice of $\widetilde M$ is a Cauchy slice of $\widehat M$.
+
+\emph{Proof.} $S_o$ is a Cauchy slice of $W_{\max}$: inextendible causal curves meet it [O'Neill, Lemma 14.29], and only once, since near the spacelike $S_o$ they cross from the open set $I^-(S_o)$ to the disjoint open set $I^+(S_o)$. So 1.2 applies to $W_{\max}$ and $S_o$.
+
+\emph{Hausdorff.} $\widetilde M$ and $W_{\max}$ are open and Hausdorff. If $\widehat M$ is not Hausdorff, there are $p_k \in W$ with $p_k \to p \in \widetilde M\setminus W$ in $\widetilde M$ and $p_k \to q$ in $W_{\max}$. Let $p_k \in J^+(S_*)$ for all $k$ (else dual). Then $p \in J(S') \cap J^+(S_*)$, so $p \in J^+(b)$ for some $b \in S'$. Choose $q^+ \in I^+(q)$ in $W_{\max}$. For large $k$ the points of $S_o$ in the past of $p_k$ in $W_{\max}$ lie in $K := J^-(q^+) \cap S_o$, and $K$ is compact by 1.2(c). We find points of $S_o$ in the past of some $p_k$ in $W$ that leave every compact subset of $S_o$; this is the contradiction. If $p = b$, take any point of $J^-(p_k) \cap S_*$. It is in $S_o$, the curve is in $W$ (1.3(b)), and the point tends to $b$ by 1.2(e). If $p \ne b$, take points $r_j \to b$, $r_j \ne b$, on a causal curve from $b$ to $p$. The flow line of $r_j$ comes from $x(r_j) \ll r_j$, and $x(r_j) \to b$. Since $I^-(r_j)$ is open there is $z_j \in S_o$ with $z_j \ll r_j$ and $z_j \to b$. By 1.1, $z_j \ll p$, and $z_j \ll p_k$ for $k \ge k_j$. The curve from $z_j$ to $p_k$ lies in $W$ by 1.3(b).
+
+\emph{$S_*$ is a Cauchy slice of $\widehat M$.} $\widehat M\setminus S_*$ is the disjoint union of the open sets $\widehat M_\pm$ made of $I^\pm(S_*) \subset \widetilde M$ and $I^\pm(S_o) \subset W_{\max}$; these agree on $W$. Near $S_*$ a future causal curve crosses $S_*$ from $\widehat M_-$ to $\widehat M_+$. So it meets $S_*$ at most once. Let $c$ be an inextendible causal curve of $\widehat M$ that misses $S_*$. If $c$ meets $W_{\max}$, let $c_1$ be a component of $c \cap W_{\max}$. It misses $S_o$, so it has an end point in $W_{\max}$. By Hausdorffness this is a point of $c$ or an end point of $c$. The first contradicts that $c_1$ is a component, the second that $c$ is inextendible. So $c \subset \widetilde M$, $c$ is inextendible there and misses $S_*$, a contradiction. Hence $\widehat M$ is in class D. (Away from $Y$ change $\Omega$ to a positive function on $W_{\max}$.)
+
+\emph{$\widehat M\setminus J(S') = W_{\max}$.} $\widehat M\setminus W_{\max} = \widetilde M\setminus W \subset J(S')$. Let $p \in W_{\max}$ and suppose $b \le p$, $b \in S'$, along a causal curve $c$ ($p \le b$ is dual). The component $c_1$ of $c \cap W_{\max}$ that ends at $p$ has no past end point in $W_{\max}$. Prolonged to the future in $W_{\max}$ it meets $S_o$, at a point $q$ with $q \le p$ or $p \le q$. In both cases $b$ and $q$ are joined by a causal curve, against 1.2(a).
+
+\emph{Cauchy slices of $\widetilde M$.} Let $c$ be an inextendible causal curve of $\widehat M$. As above every component of $c \cap \widetilde M$ is inextendible in $\widetilde M$, so it meets $S_*$. Since $c$ meets $S_*$ once, there is exactly one component, and it meets a Cauchy slice $N$ of $\widetilde M$ exactly once. \hfill$\square$
+
+\textbf{1.5 Lemma (one smooth structure at $S'$)} [proved]. Let $\widetilde M_1$, $\widetilde M_2$ in class D share $S_*$ (same manifold with boundary, same data of $g$ on $S_o$). Then $\widehat M_1$ and $\widehat M_2$ contain the same $W_{\max}$, and:
+\begin{itemize}
+\item (a) If $p_k \in W_{\max}$ and $b \in S'$, then $p_k \to b$ in $\widehat M_1$ if and only if $p_k \to b$ in $\widehat M_2$.
+\item (b) Let $\widehat M_i^e$ be a slight extension of $\widehat M_i$ across its boundary. There are neighbourhoods $U_i$ of $S'$ in $\widehat M_i^e$ and a diffeomorphism $\Theta\colon U_1 \to U_2$ which is the identity on $S_* \cap U_1$ and on $W_{\max} \cap U_1$, with $\Theta(W_{\max} \cap U_1) = W_{\max} \cap U_2$.
+\item (c) If $\Omega_i$ are defining functions of the two boundaries, then $\Omega_2/\Omega_1$ on $W_{\max} \cap U_1$ extends to a smooth positive function on $U_1$.
+\end{itemize}
+
+\emph{Proof.} (a) Let $p_k \to b$ in $\widehat M_1$. In $\widehat M_2$ let $x_k$ be the foot on $S_*$ of the flow line through $p_k$. Since $p_k \in W_{\max} = \widehat M_2\setminus J(S')$, $x_k \in S_o$ and the arc between them is in $W_{\max}$. So $x_k \in J(p_k) \cap S_*$ in $\widehat M_1$, and $x_k \to b$ by 1.2(e). By 1.3(e) in $\widehat M_2$ the flow parameter of $p_k$ tends to 0. So $p_k \to b$ in $\widehat M_2$.
+
+(b) Extend $S_*$ slightly to $S_*^e$, the same for both $i$, and take $f$, $\theta$ on $S_*^e$ near $S'$ with $S' = \{f = 0\}$, $f > 0$ on $S_o$, $df \ne 0$, $\theta$ a smooth retraction to $S'$, $(f,\theta)$ coordinates. Let $n_i$ be the future unit normal of $S_*^e$ for $\tilde g_i$ and $e_i$ the unit vector along $\operatorname{grad} f$ in $S_*^e$. The null vectors $\nu_i^\pm = n_i \pm e_i$ have on $S_o$ directions that do not depend on $i$, because they depend only on the conformal class. Let $E_i^\pm(u,x) = \exp_x(u\nu_i^\pm(x))$, a diffeomorphism from $(-2a,2a) \times V$ onto a neighbourhood of $S'$, $V$ a neighbourhood of $S'$ in $S_*^e$. Let $\pi_i^\pm$ be the foot point map $E_i^\pm(u,x) \mapsto x$ and
+\[
+\Psi_i = (f\circ\pi_i^+,\ f\circ\pi_i^-,\ \theta\circ\pi_i^+).
+\]
+On $S_*^e$, $\Psi_i = (f,f,\theta)$. On $\nu_i^+$ the differential of $\Psi_i$ is $(0, 2df(e_i), 0) \ne 0$. So $\Psi_i$ is a diffeomorphism from a neighbourhood of $S'$ onto a neighbourhood of $\{(0,0)\} \times S'$.
+
+\emph{Claim: if $p_k \in W_{\max}$ and $p_k \to b \in S'$, then $\pi_1^\pm(p_k) = \pi_2^\pm(p_k) \in S_o$ for large $k$.} Let $p_k \in J^+(S_o)$ (else dual) and $p_k = E_1^+(u_k,x_k)$, so $u_k \ge 0$, $u_k \to 0$, $x_k \to b$. Follow the arc $E_1^+(\cdot,x_k)$ from $p_k$ to the past. It cannot leave $W_{\max}$ before it meets $S_o$, since $S_o$ is a Cauchy slice of $W_{\max}$. It meets $S_*^e$ only for $u = 0$, since $E_1^+$ is injective. So the arc lies in $W_{\max}$ and $x_k \in S_o$. In $W_{\max}$ it is, up to parametrization, the null geodesic from $x_k$ in the direction $\nu^+$. All its points tend to $b$ in $\widehat M_1$, so also in $\widehat M_2$ by (a). In $\widehat M_2$ it is $E_2^+([0,u'_k],x_k)$, and for large $k$ it stays in $E_2^+((-a,a) \times V)$. By injectivity on $(-2a,2a) \times V$, $u'_k < a$. So $\pi_2^+(p_k) = x_k$. The same for $\pi^-$.
+
+By the claim $\Psi_1 = \Psi_2$ on $W_{\max}$ near $S'$. $\Theta = \Psi_2^{-1}\circ\Psi_1$ has the stated properties.
+
+(c) On $W_{\max} \cap U_1$, $\tilde g_1 = \Omega_1^2 g$ and $\Theta^* \tilde g_2 = \Omega_2^2 g$. So $\Omega_2/\Omega_1 = |\det \Theta^*\tilde g_2 / \det \tilde g_1|^{1/8}$ there, and the right side is smooth and positive on $U_1$. \hfill$\square$
+
+\subsection{2. Proof of Lemma M}
+
+\textbf{2.1 The region $M^0_\eps$, and (M1)} [proved; assumed: (C1)-(C3)]. The closed cylinder is $\mathbb R \times \overline{\mathbb B}$ with time $\tau$ and the round hemisphere metric $\hat g$ on $\overline{\mathbb B}$; $\varphi^2g_0 = -d\tau^2 + \hat g$, $\varphi$ a defining function of the boundary. $S' = \{\tau = \beta(\theta)\}$, $\beta$ smooth on $\partial\overline{\mathbb B} = S^2$, $|d\beta| \le \ell_0 < 1$. The pole is one of the points of $S^2$ and plays no special role. Let $f_1,\dots,f_m\colon \overline{\mathbb B} \to \mathbb R$ (they may depend on $\eps$) be $\ell_1$-Lipschitz, $\ell_1 < 1$, $f_j = \beta$ on $\partial\overline{\mathbb B}$, with $|T| \le \eps/2$ on the parts of the graphs in $\{\zt \le 8\eps\}$. These are all slices to be used: the slice $s_*$ of 5.1, the smooth $S_*^\eps$ of 5.2, the $\Sigma_I$ ($|T| \le C \zt^2$ by 4.5), and the slices through the surfaces of Lemma U. Put
+\[
+G_+ = \max f_j + c_2 \eps, \qquad M^0_\eps = \{\tau < G_+\}, \text{ metric } g_0+H,\ H := 0 \text{ outside } N_\eps.
+\]
+$T$ is smooth with $\partial_\tau T > 0$ near $S'$. So for $c_2$ small (independent of $\eps$), on $\zt \le 8\eps$, $T < 3\eps$ below $G_+$. By (C2) $H = 0$ where $T \le -\eps$, and near $\zt = 8\eps$ for $T < 3\eps$. So $g_0+H$ is a smooth vacuum metric on $M^0_\eps$, and $\varphi^2(g_0+H)$ is smooth up to the boundary by (C1). By (C3) $H$ is $O(\eps)$ in a frame orthonormal for $g_0$. So causal vectors $v$ of $g_0+H$ satisfy $|v^q|_{\hat g} \le \kappa|v^\tau|$, $v^\tau \ne 0$, $\kappa = 1 + C_0 \eps$. Let $\eps$ be so small that $\ell_1\kappa < 1$.
+
+Let $f$ be as in (M1). Along a future causal curve $\tau - f$ grows at a rate $\ge 1-\ell\kappa$ with respect to $\tau$. Let $c$ be inextendible in $M^0_\eps$, parametrized by $\tau \in (\tau_-,\tau_+)$. It is Lipschitz and $\tau_+$ is finite. So it has a limit in $\mathbb R \times \overline{\mathbb B}$ at $\tau_+$, and this lies on the graph of $G_+$, where $\tau > f$. If $\tau_-$ were finite, $c$ would have a limit there too, which would be a point of $M^0_\eps$ ($\tau - G_+ < 0$ grows along $c$). So $\tau_- = -\infty$, and $\tau - f \to -\infty$ at that end. So $\tau - f$ vanishes exactly once. Hence the graph of $f$ is a Cauchy slice. (The proof doesn't use that $f = \beta$ on $\partial\overline{\mathbb B}$.) In particular $S_*^\eps$ is one, and $M^0_\eps$ is in class D. Global hyperbolicity is 1.2(d). \hfill$\square$
+
+\textbf{2.2 (M2)} [proved; quoted: CBG in 1.4]. The first statement is 1.4. Let $m'$ be a rival of $\widetilde M$ with slice $N'$. $N'$ is a Cauchy slice of $\widehat M$ by 1.4, with $N' \cap Y = S'$; (r1), the rest of (r2) and regularity concern only $\widetilde M$. So $m'$ is a rival of $\widehat M$. By 1.2(a) $N'\setminus S'$ does not meet $J(S')$, so $m' \subset N'\setminus S' \subset W_{\max}$.
+
+Let $\widetilde M_1$, $\widetilde M_2$ share $S_*$. By 1.3(d) in $\widehat M_1$ and $\widehat M_2$ the Cauchy slices that meet the boundary in $S'$ are for both $i$ the sets $N_0 \cup S'$, $N_0$ a Cauchy slice of $W_{\max}$. Closures and frontiers near $S'$, and ``$C^1$ surface with boundary $\gamma$, spacelike along $\gamma$'', agree by 1.5(a),(b). So the rivals agree. By 1.5(c) a cutoff function of $\widehat M_2$ is, on $W_{\max}$ near $S'$, a smooth positive function times one of $\widehat M_1$, so it is the restriction of a cutoff function of $\widehat M_1$. Since $m' \cup \gamma$ is compact and meets the boundary only in $\gamma \subset S'$, only the values on $W_{\max}$ near $S'$ matter for small $\delta$. \hfill$\square$
+
+\emph{Use.} The spacetime $M_\eps$ of Theorem 1 is $\widehat M_\eps$, the filled $M^0_\eps$. For every $\widetilde M$ in class D that shares $S_*$ with it, every rival in $\widetilde M$ is a rival in $\widehat M_\eps$. So a lower bound for the areas of all rivals in $\widehat M_\eps$ holds in $\widetilde M$ as well, and the ten surfaces of Lemma U give the upper bound as soon as they are rivals in $\widetilde M$. By 1.4 the slices of (M1) are Cauchy slices of $\widehat M_\eps$, and by 1.3(d) of every $\widehat M$ that shares $S_*$.
+
+\textbf{2.3 (M3)} [the reduction proved; quoted: HHLR]. HHLR, Section 4.3, fix a Cauchy slice $\Sigma_B$ of the boundary with $A \subset \Sigma_B$ and ask for an acausal bulk Cauchy slice that meets the boundary in $\Sigma_B$ and contains a codimension-zero submanifold with boundary $A \cup m'$. With $\Sigma_B = S'$ this is (r2).
+
+Let now $N''$ be a Cauchy slice of $\widetilde M$ with $N'' \cap Y = S'' \supset \gamma$, $R'' \subset N''$ as in (r2) with $R'' \cap S'' = A''\setminus\gamma$, and $D(A'') = D(A)$ in $Y$. Let $m' \cup \gamma$ be smooth up to the edge. The hypotheses of [HHLR, Thm 11] hold: $\widetilde M$ is globally hyperbolic (1.2(d)), $\Ric(k,k) = 0$, and null geodesics of $Y$ are null geodesics of $\widetilde M$, because $Y$ is totally geodesic in the conformal frame of 3.1. The theorem and its time dual give $J^\pm(m' \cup \gamma) \cap Y = J_Y^\pm(\gamma)$, $J_Y$ the causal relation of $Y$. $S'$ is part of $S_*$, so $S'\setminus\gamma$ does not meet $J(\gamma)$. So no point of $S'\setminus\gamma$ is causally related to $m' \cup \gamma$, and $K = m' \cup S'$ is compact and acausal. By [HHLR, Lemma 14] there is a Cauchy slice $N' \supset K$. Flow lines in $Y$ meet $N'$ and $S' \subset N'$ once, so $N' \cap Y = S'$. Moving points along flow lines gives by 1.3(a) a homeomorphism $\pi\colon N'' \to N'$ that fixes $m' \cup \gamma$. $R' = \pi(R'')$ is open, one-sided, with frontier $m' \cup \gamma$. For $a \in A''\setminus\gamma$ the flow arc between $a$ and $\pi(a)$ does not meet $J_Y(\gamma)$: if $a \le r \le \pi(a)$ and $e \in \gamma$, then $e \le r$ gives $e \le \pi(a)$ in $S'$, and $r \le e$ gives $a \le e$ in $S''$; the case $\pi(a) \le a$ is the same. So $\pi(a)$ is in the same part, $\operatorname{int} D(A)$, of $Y\setminus J_Y(\gamma)$, and $R' \cap S' = A\setminus\gamma$. \hfill$\square$ This is not used in the proofs of the theorems.
+
+\textbf{2.4 (M4): empty AdS outside the future of the kick} [proved; quoted: CBG in 1.4]. Let $B = \{T = -\eps\} \subset Y$, the cut at which the kick starts. \emph{$\widehat M_\eps\setminus J^+(B)$ is isometric to an open part of empty AdS$_4$.}
+
+\emph{A slice through $B$.} Let $s_*$ be the function of 5.1, whose graph is $\{T = 0\}$ for $\zt < \varrho_1'$, and let $S_b$ be $\{T = -\eps \chi(\zt/\varrho_1')\}$ for $\zt < \varrho_1'$ and the graph of $s_*$ elsewhere, with $\chi = 1$ on $[0,1/2]$ and $\chi = 0$ near 1. For small $\eps$ $S_b$ is a smooth graph over $\overline{\mathbb B}$ with Lipschitz constant $< 1$, and it lies on or below the graph of $s_*$, so below $G_+$. So by 2.1 and 1.4 it is a Cauchy slice of $M^0_\eps$ and of $\widehat M_\eps$, with boundary $B$. On and below $S_b$, $H = 0$: $H$ can be non-zero only for $\zt < 8\eps$, which is $< \varrho_1'/2$ for small $\eps$, and there $T \le -\eps$ on and below $S_b$. $H$ vanishes with all its derivatives on $S_b$, since it is smooth and zero for $T \le -\eps$. So $S_b$ has the same data in $\widehat M_\eps$ and in empty AdS$_4$, and $\widehat M_\eps$ and AdS$_4$ agree on $D_- = \{\text{points of AdS$_4$ on or below } S_b\}$, as far as $D_-$ goes.
+
+\emph{(i) Above $S_b$.} AdS$_4$ with its boundary is in class D with the slice $S_b$. Fill it in by 1.4 (with $S_b$, $B$ in place of $S_*$, $S'$): $\widehat{\mathrm{AdS}} = \mathrm{AdS}_4 \cup W_b$, where $W_b$ is the maximal development of the data on $S_b\setminus B$. \emph{$\widehat{\mathrm{AdS}} = \mathrm{AdS}_4$.} Otherwise, as $\widehat{\mathrm{AdS}}$ is connected and has the same boundary $Y$, there is an interior point $p$ of $\widehat{\mathrm{AdS}}$ in the topological boundary of AdS$_4$. Let $O$ be a convex normal neighbourhood of $p$, $I^+(p,O)$ the timelike future of $p$ inside $O$, and $r \in I^+(p,O)$ with $r \notin \mathrm{AdS}_4$, if there is one. Points $q \in \mathrm{AdS}_4 \cap O$ close to $p$ satisfy $q \ll r$ in $O$, so the timelike geodesic from $q$ to $r$ leaves AdS$_4$ at a finite parameter value. If there is no such $r$, then $I^+(p,O) \subset \mathrm{AdS}_4$, and the timelike geodesics from its points to $p$ leave AdS$_4$ at a finite parameter value. Both are impossible, because timelike geodesics of AdS$_4$ are complete. So $W_b = \mathrm{AdS}_4\setminus J(B)$. By 1.3(c), $\widehat M_\eps\setminus J(B)$ is a globally hyperbolic vacuum development of the data on $S_b\setminus B$. By [CBG] it embeds isometrically in $W_b \subset \mathrm{AdS}_4$, with $S_b$ fixed.
+
+\emph{(ii) Below $S_b$.} The points of $\widehat M_\eps$ on or below $S_b$ are $D_-$. Otherwise there is a point $p$ of $\widehat M_\eps\setminus D_-$ in $I^-(S_b)$, not in $Y$, and a timelike curve from $p$ to $S_b$. Going back from $S_b$ along it, let $p'$ be the first point not in $D_-$. It is not in $Y \subset M^0_\eps$. In a convex normal neighbourhood of $p'$ there is a point $q \in D_-$ of the curve with $p' \ll q$, and the past timelike geodesic from $q$ to $p'$ leaves $D_-$ at a finite parameter value. This is impossible, because in AdS$_4$ this geodesic stays in $D_-$ and is complete.
+
+\emph{Together.} A point of $\widehat M_\eps\setminus J^+(B)$ on or above $S_b$ is not in $J^-(B)\setminus B$, by 1.2(a). So it is in the set of (i), and the other points are in $D_-$. The embedding of (i) is the identity near $S_b\setminus B$, so also on the part of $D_-$ where it is defined. So the two maps fit together. The result is an isometry onto its image, and it is injective because it respects the sides of $S_b$. ($H$ itself need not vanish between the light cone of $B$ and $\zt = 2(T+\eps)$. There $g_0+H$ is AdS in other coordinates.) \hfill$\square$
+
+\subsection{3. The edge}
+
+\textbf{3.1 Coordinates} [proved]. Let $\widetilde M$ be in class D. The leading order of $\Ric(g) = -3g$ gives $|d\Omega|^2_{\tilde g} = 1$ on $Y$. So the first-order equation $|d(e^\omega\Omega)|^2 = 1$ in the metric $e^{2\omega}\tilde g$, with $\omega$ prescribed on $Y$, is non-characteristic at $Y$ and has a smooth solution near $S'$. With $z = e^\omega\Omega$ and the gradient lines of $z$,
+\[
+g = z^{-2}(dz^2 + G_z), \qquad G_z \text{ smooth up to } z = 0.
+\]
+From now on $\tilde g = z^2g$. The order $1/z$ of the tangential part of $\Ric(g) = -3g$ is $2G' + \tr(G^{-1}G')G = 0$ at $z = 0$ ($G' = \partial_zG_z$; check c1). So $G' = 0$ at $z = 0$, $G' = O(z)$, and $Y$ is totally geodesic for $\tilde g$. On $Y$ near $S'$ let $T$ be the signed distance from $S'$ along normal geodesics of $Y$. Extend functions from $Y$ constantly along $z$-lines. Then $S' = \{z = T = 0\}$ and $\{T = 0\}$ is orthogonal to $Y$. Near $\gamma$ use coordinates $(z,y,\xi)$, $\xi = (\xi^1,\xi^2)$: $\xi^2 = T$, $\xi^1$ the signed distance to $\gamma$ in $S'$, $y$ arclength on $\gamma$. On $\gamma = \{z = 0, \xi = 0\}$: $G_{yy} = 1$, $G_{yA} = 0$, $G_{AB} = \eta_{AB} = \operatorname{diag}(1,-1)$.
+
+For $\varphi = w/z$ with a smooth $w(z,x)$ ($;$ is the covariant derivative of $G_z$ on the slices $z = \text{const}$):
+\begin{align*}
+\Hess_g \varphi(\partial_z,\partial_z) &= \varphi g_{zz} + w_{zz}/z - w_z/z^2,\\
+\Hess_g \varphi(\partial_z,\partial_i) &= w_{zi}/z - G'_i{}^j w_j/(2z), \tag{3.1}\\
+\Hess_g \varphi(\partial_i,\partial_j) &= \varphi g_{ij} + w_{;ij}/z - w_z G_{ij}/z^2 + \tfrac12G'_{ij}(w_z/z - w/z^2)
+\end{align*}
+(check c1). On an extremal surface $m'$, $\Delta_{m'}\varphi$ is the trace of $\Hess_g \varphi$ over $Tm'$.
+
+\textbf{3.2 Lemma (regular rivals)} [proved; quoted: GT 9.11 in Step 3]. Let $m'$ be a regular rival (only (r1) and the regularity at $\gamma$ are used). Near $\gamma$ it is a graph $\xi = u(y,z)$, $z < z_1$, with $|u| \le Cz^2$ and $|Du| \le Cz$. In particular $m'$ meets $Y$ orthogonally.
+
+\emph{Proof.} \emph{Step 0: $m'$ is not tangent to $Y$ at the edge.} Suppose $T m' \subset TY$ at $e_0 \in \gamma$. Let $(y,r,q)$ be normal coordinates of $G_0$ at $e_0$ on $Y$, $\partial_y$ tangent to $\gamma$, $\partial_r$ in $T m'$ pointing into $m'$, $\partial_q$ timelike. Near $e_0$, $m'$ is $\{z = \zeta(y,r),\ q = q(y,r)\}$ over $\{r \ge \rho(y)\}$, with $\zeta$, $q$, $\rho$ of class $C^1$ vanishing at 0 with their first derivatives, and $\zeta > 0$ for $r > \rho$. For small $R$ let $x_R = (0,R,q(0,R))$, $c(x) = (R/8)^2 - (\text{squared } G_0\text{-distance of } x \text{ and } x_R)$, $w = c - z^2$, $\varphi = w/z$, and look at the part of $m'$ over the disk $|(y,r) - (0,R)| \le R/2$. There $|q - q(0,R)| \le o(1)|(y,r) - (0,R)|$, so $w < 0$ over the boundary of the disk. At the center $\varphi \ge R^2/(100 \zeta(0,R)) \ge R$, since $\zeta = o(R)$. So $\varphi$ has a positive interior maximum on this part of $m'$, at a point $s$ with $\varphi(s) \ge R$, and there $\Delta_{m'}\varphi \le 0$. But $c_{;ij} = -2(G_0)_{ij} + O(R^2 + z^2)$, $w_z = -2z$, $w_{zz} = -2$, and $G' = O(z)$, so by (3.1) $\Hess_g \varphi = \varphi g + {}$(error of size $O(zR^2)$ in $g$-orthonormal frames, $z \le R$). The planes $T m'$ near $e_0$ are uniformly spacelike, so $\Delta_{m'}\varphi(s) \ge 2R - CR^3 > 0$. Contradiction.
+
+So near $\gamma$, $m' \cup \gamma$ is a graph $\xi = u(y,z)$, $u$ of class $C^1$ for $z \ge 0$, $C^2$ for $z > 0$, $u(y,0) = 0$. ($\gamma$ is compact and the closure of $m'$ meets $Y$ only in $\gamma$, so this is all of $m'$ in $z < z_1$.) The mean curvature vector of $m'$ for $\tilde g$ is $-2(\partial_z)^\perp/z$. In components, with $F = (z,y,u)$, $h_{ij} = \tilde g(\partial_iF,\partial_jF)$, $i,j \in \{y,z\}$, $\Gamma_{ij} = \tilde\Gamma(\partial_iF,\partial_jF)$:
+\[
+h^{ij}u_{ij} - (2/z)u_z = E, \qquad E^A = -h^{ij}\Gamma^A_{ij} + h^{ij}\Gamma^z_{ij} u^A_z + h^{ij}\Gamma^y_{ij} u^A_y, \tag{3.2}
+\]
+and $E$ is bounded.
+
+\emph{Step 1: $u_z(y,0) = 0$.} Let $c = u_z(y_0,0)$ and $v_\rho(a) = [u(y_0+\rho a_1, \rho a_2) - \rho a_2c]/\rho$ for $a$ in the ball $B$ of radius $1/2$ about $(0,1)$. $v_\rho \to 0$ uniformly, and $h^{ij}\partial_{ij}v_\rho = (2/a_2)u_z + \rho E \to 2c/a_2$ uniformly. If some component $c^A > 0$ (else change the sign), then $h^{ij}\partial_{ij}v_\rho^A \ge c^A$ on $B$ for small $\rho$. For small fixed $\kappa > 0$ the function $v_\rho^A - \kappa|a-(0,1)|^2$ satisfies $h^{ij}\partial_{ij}(\cdot) > 0$, so it has no interior maximum, and $v_\rho^A(0,1) \le \max_{\partial B} v_\rho^A - \kappa/4$. For $\rho \to 0$ this reads $0 \le -\kappa/4$. So $c = 0$. Hence $h^{zz} \to 1$ as $z \to 0$.
+
+\emph{Step 2: $|u| \le Kz^2$.} Let $|E| \le C_1$ and $|h^{zz}-1| \le 1/2$ for $z \le z_1$. Take $K > C_1$ with $Kz_1^2 \ge |u|$ at $z = z_1$. For $w = \pm u^A - Kz^2$, $h^{ij}w_{ij} - (2/z)w_z = \pm E^A + K(4 - 2h^{zz}) \ge K - C_1 > 0$. At an interior maximum the left side is $\le 0$. On $z = 0$ and $z = z_1$, $w \le 0$. So $w \le 0$.
+
+\emph{Step 3: $|Du| \le Cz$.} Put $v(a) = u(y_0+z_0a_1, z_0(1+a_2))/z_0^2$ on $|a| < 1/2$. Then $|v| \le 4K$ and $h^{ij}\partial_{ij}v - 2(1+a_2)^{-1}\partial_2v = E$ is bounded, with uniformly elliptic $h^{ij}$ whose modulus of continuity does not get worse as $z_0 \to 0$. Interior $W^{2,4}$ estimates and Sobolev embedding give $|Dv(0)| \le C$. \hfill$\square$
+
+\subsection{4. Proof of Lemma R}
+
+$W = \widehat M\setminus J(S')$, $N'_o = N'\setminus S'$, $\Sigma_o = \Sigma\setminus S'$; both are Cauchy slices of $W$ by 1.3(d). $Q = N'\setminus R'$ is compact, with frontier $m' \cup \gamma$ in $N'$.
+
+\textbf{4.1 The set $P$} [proved]. $J(Q)$ is closed by 1.2(c), so $P = \Sigma\setminus J(Q)$ is open in $\Sigma$. A point of $S'$ in $J(Q)$ is in $Q$, so $P \cap S' = A\setminus\gamma$. If $b \in S'\setminus A$ and $p_k \in \Sigma$, $p_k \to b$, then points $q_k \in J(p_k) \cap N'$ tend to $b$ by 1.2(e); near $b$, $N' \subset Q$; so $p_k \in J(Q)$. So the frontier of $P$ in $\Sigma$ is $n \cup \gamma$ with $n \subset \Sigma_o$. In particular $n$ accumulates on $S'$ only at $\gamma$.
+
+\textbf{4.2 The rays} [proved; quoted: O'Neill, Thm 10.51]. Near $s \in m'$ take coordinates $(t,x)$, $x \in \mathbb R^3$, $\partial_t$ future timelike. $N'$ is near $s$ a graph $t = n(x)$, $n$ continuous (each $t$-line near $s$ runs from $I^-(N')$ to $I^+(N')$ and meets $N'$ once), and $x$ maps $m'$ near $s$ to a $C^2$ surface $m_0 \subset \mathbb R^3$, since $m'$ is spacelike. By (r2) $m_0$ has the $x$-image of $R'$ on one side and that of $\operatorname{int} Q$ on the other.
+
+\emph{Exactly one of the two future null normal directions $k$ of $m'$ at $s$ points to the $R'$ side ($dx(k)$ points to that side of $m_0$); the other points to the $Q$ side.} Let $v \ne 0$ be normal to $m'$ with $dx(v) \in Tm_0$. Then $v = w + c\partial_t$ with $w \in T_sm'$. So $0 = g(v,w) = |w|^2 + c g(\partial_t,w)$, $c \ne 0$, and $g(v,v) = c g(v,\partial_t) = -|w|^2 + c^2g(\partial_t,\partial_t) < 0$. So the kernel of the linear map ``normal plane $\to \mathbb R^3/Tm_0$'' is a timelike line, and the two future null directions, which lie on different sides of it, point to opposite sides. The same holds for past directions.
+
+\emph{Definition of $\Phi$.} $\Phi(s) = s$ for $s \in \Sigma$. For $s \in I^-(\Sigma)$ let $k(s)$ be the future null normal pointing to the $R'$ side, for $s \in I^+(\Sigma)$ the past one. The null geodesic of $W$ from $s$ in the direction $k(s)$ meets the Cauchy slice $\Sigma_o$ of $W$ exactly once; $\Phi(s)$ is this point.
+
+\emph{$n \subset \Phi(m')$, and if $\Phi(s) \in n$ there is no focal point of $m'$ strictly between $s$ and $\Phi(s)$.} Let $p \in n$. Then $p \in J(Q)$, and $p \notin I(Q)$, because $I(Q)$ is open and does not meet $P$. All causal curves used now lie in $W$, by 1.3(b).
+\begin{itemize}
+\item \emph{$p \in N'$.} Then $p \in Q$ by 1.2(a). If $p$ were interior to $Q$ in $N'$, points $p_k \in P$, $p_k \to p$, would have $q_k \in J(p_k) \cap N' \to p$, so $q_k \in Q$, against $p_k \notin J(Q)$. So $p \in m'$, $\Phi(p) = p$.
+\item \emph{$p \in I^+(N')$} ($I^-$ is dual). Then $s \le p$ for some $s \in Q$. If $s$ were interior to $Q$ in $N'$, take $r \to s$ on the causal curve from $s$ to $p$, $r \ne s$. Then $r \in I^+(N')$, so $q_r \ll r$ for some $q_r \in N'$, and $q_r \to s$ by 1.2(e). So $q_r \in Q$ for $r$ near $s$, and $p \in I^+(Q)$ by 1.1(c), a contradiction. So $s \in m'$. Since $p \in J^+(s)\setminus I^+(m')$, the causal curve from $s$ to $p$ is a null geodesic normal to $m'$ without focal points of $m'$ before $p$. It starts to the $R'$ side. Otherwise its point $r$ close to $s$ lies over a point $x$ on the $Q$ side. Since $s \le r$, 1.2(a) shows that $r$ is above $q := (n(x),x) \in Q$ on the $t$-line. So $q \ll r \le p$, a contradiction. Finally $s \notin \Sigma$ and $s \in J^-(\Sigma)$ by 1.2(a), so $p = \Phi(s)$.
+\end{itemize}
+
+If $\Phi(s) = p \in n$ for some other $s \in m'$, the same theorem shows that there is no focal point before $p$. Since $\Phi$ is a function, each point of $m'$ is used at most once.
+
+\textbf{4.3 Areas: (R1) and (R2)} [proved; quoted: area formula, criterion for finite perimeter]. Let $m'_- = m' \cap I^-(\Sigma)$, $m'_+ = m' \cap I^+(\Sigma)$, $m'_0 = m' \cap \Sigma$. On the open parts $m'_\pm$ the field $k$ is $C^1$. The geodesic is transversal to the $C^1$ spacelike $\Sigma_o$. So by the implicit function theorem the parameter $\lambda(s)$ at which it meets $\Sigma_o$, and $\Phi$, are $C^1$. Let $e_1,e_2$ be an orthonormal basis of $T_sm'$, $J_a$ the Jacobi fields of the variation $s \mapsto \exp_s(\lambda k(s))$ along $e_a$, and $\eta$ the geodesic. Then $d\Phi(e_a) = J_a + d\lambda(e_a)\eta'$, and $g(J_a,\eta') = 0$ for all $\lambda$. So $\Phi$ multiplies area at $s$ by $j(s) = |\det L(\lambda(s))|$, where $J_a = L_a^b E_b + (\dots)\eta'$ in a parallel orthonormal pair $E_a$ normal to $\eta'$ with $E_a(0) = e_a$. The matrix $L$ satisfies $L'' = -L \,\mathrm{Rm}$, $\mathrm{Rm}_{ab} = g(R(E_a,\eta')\eta',E_b)$, $L(0) = I$, and $L'(0)$ is symmetric with trace $-g(H,k) = 0$ ($H$ the mean curvature vector), since $m'$ is extremal. $V = L^{-1}L'$ is symmetric with $V' = -V^2 - \mathrm{Rm}$. So its trace $\theta$ has $\theta(0) = 0$ and $\theta' \le -\theta^2/2 - \Ric(\eta',\eta') \le 0$. Hence $\det L$ decreases from 1 and is positive before the first focal point. So $0 \le j(s) \le 1$ whenever $\Phi(s) \in n$.
+
+For a Borel set $B \subset \Sigma_o$ let $E_\pm = m'_\pm \cap \Phi^{-1}(n \cap B)$, a Borel set. By the area formula $\mathcal H^2(\Phi(E_\pm)) \le \int_{E_\pm} j \le \area(E_\pm)$. Also $n \cap B \cap \Phi(m'_0) = n \cap B \cap m'_0$. Adding the three parts gives (R2). No transversality of $m'$ and $\Sigma$ is needed.
+
+If $K \subset \Sigma_o$ is compact, $\Phi^{-1}(K) \subset J(K) \cap N'_o$, which is compact in $W$ by 1.2(c). $m'$ is closed in $W$ and embedded, so $m' \cap J(K)$ has finite area. This gives $\mathcal H^2(n \cap K) < \infty$. A set whose topological boundary has locally finite $\mathcal H^2$ has locally finite perimeter. This is (R1).
+
+\textbf{4.4 The cutoff: (R3) and (R4)} [proved]. \emph{Rays near the edge.} Let $s = (z,y,u(y,z)) \in m'$ be near $\gamma$, so $|T(s)| \le Cz^2$ by 3.2. $\Sigma$ is near $S'$ a graph $T = \sigma(z,\theta)$ by ($\Sigma$2); write $|\sigma|$ for its value at $(z(s),\theta(s))$. Then $|f_\Sigma(s)| \le C|T(s)-\sigma| \le C(z^2+|\sigma|)$. Along the ray from $s$ to $\Phi(s)$ $f_\Sigma$ runs monotonically to 0, at a rate $\ge c_\Sigma$. So the coordinate length of the ray is
+\[
+\ell \le C(z^2 + |\sigma|), \tag{4.1}
+\]
+as long as it stays in the chart, and since this is small it does. The tangent $k$ of the ray (affine for $\tilde g$, $|k| \sim 1$) is normal to $e_z = \partial_z + u^A_z\partial_A$, so $|k^z| = |G(k,u_z)| \le C|Du| \le Cz$ at $s$, and $|dk^z/d\lambda| = |\tfrac12G'(k,k)| \le C$. So $|k^z| \le C(z+\ell)$, $z$ changes along the ray by at most $C(z+\ell)\ell$, and for a cutoff function $\Omega = ze^w$
+\[
+\beta(s) := |\Omega(\Phi(s)) - \Omega(s)| \le C(z+\ell)\ell. \tag{4.2}
+\]
+By ($\Sigma$3), $\beta \le Cz^2$, and $\beta/z^2 \to 0$ as $z \to 0$ for almost every $y$.
+
+\emph{Bookkeeping.} By (R2), $\area(n;\delta) \le \area\{s: \Omega(\Phi(s)) > \delta\} \le \area(m';\delta) + \area(D_\delta)$, $D_\delta = \{s \in m': \Omega(s) \le \delta < \Omega(\Phi(s))\}$. No statement about rays from the interior part of $m'$ is needed, since such $s$ are counted in $\area(m';\delta)$. For small $\delta$, $D_\delta$ lies in the graph part of $m'$, where $\partial_z\Omega \ge c > 0$ and $\delta - C\delta^2 \le \Omega \le \delta$. For fixed $y$ the points of $D_\delta$ fill a set of $z$-length $\le C \sup \beta \le C\delta^2\mu_\delta(y)$, with $\mu_\delta \le C$ and $\mu_\delta(y) \to 0$ for almost every $y$. The area element is $\le C\delta^{-2}dydz$. So $\area(D_\delta) \le C\int\mu_\delta(y)dy \to 0$ by dominated convergence. This is (R3). If $|\sigma| \le Cz^2$, then $\beta \le Cz^3$ and the error is $O(\delta)$.
+
+(R4): if $p_k \in n$ and $p_k \to b \in \gamma$, then $p_k = \Phi(s_k)$ with $s_k \in J(p_k) \cap N' \to b$ by 1.2(e). So points of $n$ near the edge come from points of $m'$ near the edge, and (4.1) with $|u| \le Cz^2$ gives $|\xi| \le C'z^2$ on $n$. The rest of $\Sigma$ near $S'$ does not meet $n$, so by 4.1 its side that touches $A\setminus\gamma$ lies in $P$ and the side that touches $S'\setminus A$ does not meet $P$. \hfill$\square$
+
+\textbf{4.5 The slices $\Sigma_I$} [proved from: (F1), base proof B]. ($\Sigma$1): (F1) gives a $C^1$ graph with slope $< 1$ for $z > 0$, spacelike also for $g_0+H$ when $\eps$ is small. ($\Sigma$2): $f_\Sigma = \tau - f_I(q)$, $f_I$ the function of $\Sigma_I$ in the cylinder, with Lipschitz constant $< 1$ by (F1), as in 2.1. ($\Sigma$3): $\Sigma_I = \{t = \tau_I(x,y,z)\}$ is filled by the leaves $(X_a,T_a)$. The estimates of B, uniform in $a$, give $|X_a - a - X_0(y)| + |T_a - b(a+X_0(y),y)| \le Cz^2$ for $z \le 1$. So $|\tau_I - b(x,y)| \le Cz^2$. For large $|a|$, $T_a = 0$. For the other $a$ and $y^2+z^2$ large, $|T_a| \le Cz^2(1+y^2+z^2)^{-5/4}$. With $\vec x = (x,y,z)$, in the inverted chart $(t',\vec x') = (t,\vec x)/(|\vec x|^2-t^2)$ this reads $|t'| \le Cz'^2|\vec x'|^{1/2}$ near the pole. In the coordinates of 3.1 for $g_0+H$, $T$ vanishes on $S'$, and $dT$ vanishes on the normal of $Y$ at $S'$. That normal is the same for $g_0$ and $g_0+H$, because $H = 0$ on $S'$ ((C3$'$) with $D' = 1$, $T = 0$). So $|T| \le C(|t-b| + z^2)$, and $|T| \le C(|t'| + z'^2)$ near the pole. Hence $|T| \le Cz^2$ on $\Sigma_I$ near all of $S'$, with $C$ depending on $\eps$. By (M1) and 1.4 $\Sigma_I$ is a Cauchy slice of $\widehat M_\eps$.
+
+\textbf{4.6 ($\Sigma$3) is needed} [proved; check c2]. In empty AdS, $\vec x = (x,y,z)$, let $S' = \{t = 0\}$, $m'$ the hemisphere $t = 0$, $|\vec x| = 1$, $A$ the outside of the unit disk (pole included), $N' = \{t = 0\}$. Let $\Sigma$ be a uniformly spacelike slice with $t = -cz$ near the edge, $0 < c < 1$, and $t \le 0$ elsewhere. $J(Q) \cap \Sigma$ is given by $|\vec x| - 1 \le |t|$. So $n = \{|\vec x| = 1 + |t|\}$ lies on the light cone of a boundary point. Every cross-section of this cone has the area element $d\omega/\omega_z^2$, $\omega = \vec x/|\vec x|$. Near the edge $|\vec x| = 1+cz$, so $z > \delta$ reads $\omega_z > \delta/(1+c\delta)$. So $\area(n;\delta) - \area(m';\delta) = 2\pi c$ for all small $\delta$. The inequality (R3) fails.
+
+\subsection{5. Proof of Lemma I}
+
+\textbf{5.1 A smooth slice of AdS} [proved]. Notation of 2.1; $\varrho = {}$distance to $\partial\overline{\mathbb B}$ in $\hat g$. The hypersurface $\{T = 0\}$ is orthogonal to $Y$ along $S'$, so near $\partial\overline{\mathbb B}$ it is a smooth graph $\tau = e_1(q)$ with $e_1 = \beta$ on $\partial\overline{\mathbb B}$ and $|\nabla e_1| \le \ell_0 + C\varrho$. $E_0(q) = \inf_\theta(\beta(\theta) + \ell_0 \operatorname{dist}(q,\theta))$ is $\ell_0$-Lipschitz on $\overline{\mathbb B}$ and equals $\beta$ on $\partial\overline{\mathbb B}$, because distances in the hemisphere between boundary points are the distances of $S^2$. So $|E_0 - e_1| \le C\varrho$. Let $E_\eta$ be a smooth function on $\{\varrho \ge \varrho_1/2\}$ with Lipschitz constant $\le \ell_0+\eta$ and $|E_\eta - E_0| \le \eta\varrho_1$ (mollify in charts, patch with a partition of unity). Take $\chi(\varrho) = 1$ for $\varrho \le \varrho_1$, 0 for $\varrho \ge \varrho_2$, $|\chi'| \le 2/(\varrho \log(\varrho_2/\varrho_1))$. Then $s_* = \chi e_1 + (1-\chi)E_\eta$ is smooth with
+\[
+|\nabla s_*| \le \ell_0 + C\varrho_2 + \eta + C/\log(\varrho_2/\varrho_1) < 1
+\]
+for $\varrho_2$, $\eta$ small and then $\varrho_1$ small. The slice $\{\tau = s_*(q)\}$ does not depend on $\eps$ and is $\{T = 0\}$ near the boundary.
+
+\textbf{5.2 The slice $S_*^\eps$} [proved; assumed: (C5) with $s_1 = 4$]. (C5) gives a hypersurface which is a graph $T = \sigma(\zt,\theta)$ for $\zt < 10\eps$, with $\sigma = 0$ for $\zt < 1.3\eps$. It is the image of $\{s = 0\}$ under a map $\Phi$ with $\Phi - \mathrm{id} = O(\eps)$, with all derivatives in the variables $s = T/\eps$, $Z = \zt/\eps$, $\theta$ (Appendix A, Section 8). So $|\sigma| \le C \eps^2$ and $|\partial_{\zt} \sigma| + |\partial_\theta \sigma| \le C \eps$. Let $\chi(Z) = 1$ for $Z \le 4$ and 0 for $Z \ge 6$, and let $S_*^\eps$ be $\{T = \chi(\zt/\eps)\sigma\}$ for $\zt < 10\eps$ and the slice of 5.1 elsewhere, where it is $\{T = 0\}$ for $\zt < \varrho_1'$ with a fixed $\varrho_1' > 10\eps$. It is smooth up to the boundary, its boundary is $S'$, and as a graph $\tau = f(q)$ it differs from $s_*$ by $O(\eps)$ in $C^1$. So its Lipschitz constant is $\le \ell_* + C \eps$ with a fixed $\ell_* < 1$, and $|T| \le \eps/2$ on it where $\zt \le 8\eps$. By (M1) it is a Cauchy slice of $M^0_\eps$.
+
+\textbf{5.3 The static spacetime} [proved; assumed: (C5)]. Let $f$ be the function of $S_*^\eps$ and $G'_\pm = f \pm c_5 \eps$, with $c_5 > 0$ so small that $|T| < 3\eps$ on $\{G'_- < \tau < G'_+\}$, $\zt < 11\eps$. Put $\widetilde M_{\mathrm{st}} = \{G'_- < \tau < G'_+\}$ with the metric $g_{\mathrm{st}} = g_0 + H_{\mathrm{st}}$, $H_{\mathrm{st}} := 0$ for $\zt \ge 11\eps$. $H_{\mathrm{st}}$ vanishes where $\zt \ge 2(|T|+\eps)$, and this includes $\zt \ge 8\eps$ when $|T| < 3\eps$. So the metric is smooth and vacuum, smooth up to the boundary after rescaling, with boundary metric in the class of $-dT^2 + h_0$. $H_{\mathrm{st}} = O(\eps)$ in orthonormal frames. As in 2.1 (every inextendible curve now also has a limit at its lower end, on the graph of $G'_-$, where $\tau < f$), $S_*^\eps$ is a Cauchy slice and $\widetilde M_{\mathrm{st}}$ is in class D. Its boundary contains $\{|T| < c_4 \eps\} \times S^2$, since $T$ and $\tau$ have comparable increments along the lines $\theta = \text{const}$ of $Y$.
+
+\emph{The data agree.} For $\zt \le 4\eps$, $S_*^\eps$ is the hypersurface of (C5). There $g_{\mathrm{st}}$ and $g_0+H$ are both smooth across it and agree on its future side, so they agree on it with all derivatives. For $\zt \ge 4\eps$, $|T| \le C \eps^2$ on $S_*^\eps$, so $H$ and $H_{\mathrm{st}}$ both vanish near it. So $\widetilde M_{\mathrm{st}}$ and $M^0_\eps$ share $S_*^\eps$ with its data.
+
+\textbf{5.4 Conclusion} [proved]. Let $\widehat M_{\mathrm{st}}$ be the filled $\widetilde M_{\mathrm{st}}$, the spacetime $M'_\eps$ of Theorem 2. By 1.4 it is Hausdorff, globally hyperbolic with its boundary, and vacuum, with $\widehat M_{\mathrm{st}}\setminus J(S') = W_{\max}$. By (M2) $\widehat M_{\mathrm{st}}$ and $\widehat M_\eps$ have the same rivals and regulated areas. \hfill$\square$
+
+\textbf{5.5 A second route} (not used). Friedrich's existence theorem (\arxiv{1401.7172}, Theorem 3.1, read through a page reader) gives a solution on $\mathopen]{-t_0},t_0\mathclose[ \times S_*$ for some $t_0 > 0$ from smooth data on a compact slice and a smooth boundary conformal class that satisfy the corner conditions to all orders. The corner conditions involve only the $T$-derivatives of the boundary class at $T = 0$. These are the same for $g_\eps$ and for the static metric, because all derivatives of $F$ vanish at 0, and the smooth solution $M^0_\eps$ satisfies them for $g_\eps$. This gives a static development with no lower bound for its duration.
+
+\textbf{5.6 Flat time} [proved; check c1]. Let $h_0$ be the unit round metric, $\chi$ the polar angle, the pole at $\chi = \pi$. With $t = \sin T/(\cos T + \cos \chi)$, $r = \sin \chi/(\cos T + \cos \chi)$,
+\begin{gather*}
+-dt^2 + dr^2 + r^2d\varphi^2 = (\cos T + \cos \chi)^{-2}(-dT^2 + d\chi^2 + \sin^2\chi\, d\varphi^2),\\
+T = \arctan(t+r) + \arctan(t-r).
+\end{gather*}
+For fixed $t > 0$, $T$ is positive and decreasing in $r \ge 0$. So $|T| \le 2 \arctan|t|$ for all $r$. Hence $\{|t| < \tan(c/2)\} \subset \{|T| < c\}$. The plane $t = 0$ is $T = 0$ without the pole.
+
+\subsection{6. Sources}
+
+\begin{itemize}
+\item Maximal development (used in 1.4): Choquet-Bruhat, Geroch, Comm.\ Math.\ Phys.\ 12 (1969) 26 [CBG], read as Theorem 2.8 in Sbierski, \arxiv{1309.7591}: ``Given initial data there exists a GHD $\widetilde M$ that is an extension of any other GHD of the same initial data''. On a cosmological constant Sbierski says that it ``does not pose any additional difficulty as long as a local existence and uniqueness statement holds''.
+\item O'Neill, Semi-Riemannian Geometry, Lemma 14.29, and Chapter 10, Theorem 51 (a causal curve from a spacelike submanifold $P$ to a point of $J^+(P)\setminus I^+(P)$ is a null geodesic normal to $P$ without focal points of $P$ before that point). Used only inside $W$ and $W_{\max}$, which have no boundary. Causality with a timelike boundary: compare Ak\'e Hau, Flores, S\'anchez, \arxiv{1808.04412} [AFS]; what is needed is proved in Section 1.
+\item GT: Gilbarg-Trudinger, Theorem 9.11. Area formula and the criterion for locally finite perimeter: Federer 3.2.3 and 4.5.11.
+\item HHLR (only for (M3)): Headrick, Hubeny, Lawrence, Rangamani, \arxiv{1408.6300}, Theorem 11 and Lemma 14.
+\item arXiv papers were read through a page reader that paraphrases, books are quoted from memory.
+\item Scripts that test the identities of Section 3, the example 4.6, the area comparison in empty AdS and the shift along rays are in the ZIP, folder repair-v3/\allowbreak helpers/\allowbreak causal/\allowbreak checks.
+\end{itemize}
+
+\clearpage
+\section{Appendix C. Lemmas F, U, L and E (slices, bounds, edge terms)}
+
+[P] means proved here, [Q] quoted, [A] assumed (from the other appendices). $\square$ ends a proof. In this appendix $R=(y^2+z^2)^{1/2}$, and $R_1$, $R_2$ are fixed radii.
+
+\subsection{0. Conventions}
+
+\textbf{0.1 Frames.} Patch: $P=(t,X)$, $X=(x,y,z)$, $z>0$, $g_0=z^{-2}\bar g$, $\bar g=-\mathrm dt^2+\mathrm dx^2+\mathrm dy^2+\mathrm dz^2$, $r=|X|$, $R=(y^2+z^2)^{1/2}$. Frame $e_m=z\,\partial_m$; its brackets, hence its connection coefficients, are constant. Pole chart: $P'=P/I_0$, $I_0=r^2-t^2$ (used for $|t|<r/2$, $r$ large), an isometry of $g_0$; frame $e'_m=z'\partial'_m$; $e_m=\Theta_m{}^n e'_n$, $\Theta=1-2PP^{\mathsf T}\eta_4/I_0$ with $\eta_4=\mathrm{diag}(-1,1,1,1)$, homogeneous of degree $0$, so $\Theta$ and its derivatives along the $e_m$ are bounded. The pole is $P'=0$.
+
+\emph{Unit scale} means components and derivatives in one of the frames $e$, $e'$, $(\zt\partial_{\zt},\zt\partial_T,\zt\partial_\theta)$. They are related by matrices which are bounded with all their unit-scale derivatives, so it does not matter which is used. ($\Theta$ has no limit at the pole. What is used there are these bounds and, in 1.4 and 2.6, that $\Theta$ approaches the purely spatial reflection $1-2XX^{\mathsf T}/r^2$, which depends on $X/r$, as $t/r\to0$.) $|D^jH|$ is the size of the unit-scale derivatives of order $j$. $C,c>0$ depend on the fixed $h$ (and comb, $F$, Lemma C), never on $\eps$, the cutoff $\delta$, the label $a$, or the rival. A function $f=(X,T)(y,z)$ stands for the surface $\{(x,t)=f(y,z)\}$; $Df$ is its $(y,z)$-gradient; $(x,t)$-vectors are multiplied with $\eta=\operatorname{diag}(1,-1)$.
+
+\textbf{0.2 Cut and edges} (base proof A, D). $b(x,y)=\beta h\,\psi(x/h)\cos\theta(y)$, $\beta=(1-\lambda)/(1+\lambda)$, $\lambda=h^4$, $\operatorname{supp}\psi$ in $[-m_0,m_0]$, $\operatorname{supp}b$ in $\{|x|\le m_0h,\ |y|\le Y_1\}$, $|\nabla b|\le\beta<1$. $S'=\{t=b\}$ and the pole. Edge of one active set: $f_0=(X_0,T_0)(y)$, $X_0=h\,\xi(y)$, $|\xi|<1$, $\operatorname{supp}\xi$ in $[-Y_1,Y_1]$, $T_0(y)=b(X_0(y),y)$.
+
+\textbf{0.3 Half-plane.} On $\{(y,z): z>0\}$ with area $\mathrm dA=z^{-2}\,\mathrm dy\,\mathrm dz$ (hyperbolic plane $\mathbb H^2$) let $s=z/(1+R^2)=1/(2\cosh d)$, $d=$ distance to $(0,1)$. Then
+\begin{itemize}
+\item (0.1) $|\nabla\log s|\le1$; $\mathrm dA=\pi s^{-2}\,\mathrm ds$ after integration over the angle; so $\int_{s<v}s^m\,\mathrm dA\le Cv^{m-1}$, $m>1$, and $\int_{s>v}s^m\,\mathrm dA\le Cv^{m-1}$, $m<1$;
+\item (0.2) $Lu:=z^2\Delta u-2z\,u_z$ satisfies $L(z\phi)=z(\Delta_{\mathbb H^2}-2)\phi$, and $(\Delta_{\mathbb H^2}-2)s^m=-(2-m)(1+m)s^m-4m(m+1)s^{m+2}$.
+\end{itemize}
+
+Put $B_p=z\,s^{p-1}$, and $LB_p\le-p(3-p)B_p$ for $1<p<3$. Norms: $|\phi|_{k;m}:=\sup$ over unit balls of $s^{-m}|\phi|_{C^{k,\alpha}(\text{ball})}$, $0<\alpha<1$ fixed.
+
+\textbf{Lemma 0 [P].} For $0<m<2$, $\Delta_{\mathbb H^2}-2$ is an isomorphism from $\{|\phi|_{2;m}<\infty\}$ onto $\{|S|_{0;m}<\infty\}$.
+
+\emph{Proof.} Solve on the balls $d<k$ with zero data. By (0.2) and the maximum principle $|\phi_k|\le|S|_{0;m}s^m/((2-m)(1+m))$. Interior Schauder estimates on unit balls and a diagonal sequence give a solution with the bound. It is unique because $s^m\to0$ at all of infinity (edge and pole) and the zeroth order coefficient is $-2$. \hfill$\square$
+
+\textbf{0.4 Defining functions and $T$.} A defining function is a $\rho>0$, smooth inside, $\rho=z\,w$ near bounded parts of the boundary, $\rho=z'w'$ near the pole, $w,w'>0$ smooth up to the boundary. $\zt$ (changed away from the boundary) is one. Near $S'$ $\rho$ lies between two multiples of $z/(1+r^2)$. For $|t|<r/2$ or $P$ bounded:
+\begin{itemize}
+\item (0.3) $|e\log\rho|\le C$ for unit $e$; $|e_x\log\rho|+|e_t\log\rho|\le Cz/(1+r)$ [$\log\rho=\log z-\log I_0+\log w'$, $\partial_x\log I_0=2x/I_0$, $\partial_t\log I_0=-2t/I_0$];
+\item (0.4) $|e_xT|+|e_tT|\le C\,\zt$; $\partial_zT=0$ at $z=0$ and $\partial_{z'}T=0$ at $z'=0$, because the lines $(T,\theta)=$ const leave the boundary orthogonally. Near the pole $S'=\{t'=0\}$, so there $|T|\le C(|t'|+z'^2)$.
+\end{itemize}
+
+\textbf{0.5 Hypotheses on $H$ [A].} For some $\gamma$ in $(1/2,1]$:
+\begin{itemize}
+\item (H1) $H$ is smooth on $N_\eps=\{0\le\zt<8\eps,\ -2\eps<T<4\eps\}$ in the frame $(\zt\partial_{\zt},\zt\partial_T,\zt\partial_\theta)$; $H=0$ where $T\le-\eps$ or $\zt\ge2(T+\eps)$; it is extended by $0$ to $\zt\ge8\eps$ where $T<3\eps$.
+\item (H2) $|\partial^jH|\le C\eps^{\gamma-j}$ on $N_\eps$ for products $\partial^j$ of $j\le3$ of $\partial_{\zt}$, $\partial_T$, $\partial_\theta$.
+\item (H3) $H=0$ at $\zt=0$, $T=0$.
+\end{itemize}
+
+Lemma C gives this with $\gamma=1$; (H3) follows from (C3$'$) with $D'=1$. Consequence, since $\zt<8\eps$:
+\[
+|D^jH|\le C\eps^{\gamma-1}\zt\le C'\eps^\gamma\quad\text{on }N_\eps\text{ with }|T|\le\zt,\qquad j=0,1,2,3.\tag{0.5}
+\]
+
+\subsection{1. Lemma F}
+
+\textbf{Lemma F [P].} For $h<h_0$ (one threshold for all $a$ and all ten sets; $h$ is then fixed, also below the thresholds of the base proof):
+\begin{itemize}
+\item \textbf{(F1)} For $a$ in $\mathbb R$ there is an extremal surface $m_a$ of $g_0$ with edge $\{x=X_0(y)+a\}$ on $S'$, the graph of $f_a=(X_a,T_a)=(a,0)+\chi_0(z)f_{0,a}(y)+w_a(y,z)$, $f_{0,a}(y)=(X_0(y),T_{0,a}(y))$, $T_{0,a}(y):=b(X_0(y)+a,y)$. Uniformly in $a$: $|Df_a|\le C_0h$, and with $B=z^2(1+R^2)^{-5/4}=z\,s(1+R^2)^{-1/4}$
+\[
+|\partial_a^k\partial_y^l w_a|+z|D\,\partial_a^k\partial_y^l w_a|+z^2|D^2\partial_a^k\partial_y^l w_a|\le C_{kl}B\qquad(\text{all }k,l\ge0).\tag{1.1}
+\]
+For $|a|\ge a_1:=(m_0+1)h$: $T_a=0$ and $f_a=(a,0)+f_*$, $f_*$ independent of $a$. The $m_a$ fill, each point once, one graph $\Sigma=\{t=\tau(X)\}$, $z>0$, with $\sup|\nabla\tau|<1$, boundary $S'$, and $\tau=0$ where $|a|\ge a_1$. $\Sigma$ is smooth inside, $C^{1,1}$ up to $S'$ away from the pole, and $C^1$ at the pole, with slope zero there. At the pole it is in general not $C^{1,1}$ (remark after 1.4).
+\item \textbf{(F2)} The unit normal $V$ of the leaves in $(\Sigma,g_0)$, toward increasing $a$, has $\dv V=0$ and $|V(\log\rho)|\le Cz\bigl[(1+R^2)^{-5/4}+(1+r)^{-1}\bigr]$ for every defining function $\rho$: $O(z)$ near bounded parts of $S'$, $O(z'/r')$ at distance $r'$ from the pole at points with $|a|\le z$.
+\item \textbf{(F3)} There is a smooth unit field $V'=(1-|Y|^2)^{1/2}V+Y$ on $\Sigma$, $Y$ tangent to the leaves, with $V'=V$ on $m_I$ ($a=0$), $|Y|\le\min(1/4,C|a|/z)$, and, for a constant $c_1>0$,
+\[
+\sgn(a)\dv V'\ge c_1\min(|a|/z,1)\ \text{ on all of }\Sigma,\qquad |V'(|Y|^2)|\le\tfrac14\sgn(a)\dv V'.\tag{1.2}
+\]
+\end{itemize}
+Where it is small, $|a|/z$ is the distance to $m_I$ up to constants.
+
+\textbf{1.1 Leaves.} $E_0(f):=z^4\dv(z^{-2}\Phi(Df))$, $\Phi=\eta F_P$ as in base B, depends on $Df$ only, so it commutes with constant shifts of $f$ and with shifts of $y$. $b(X_0(y)+a,y)=\beta h\,\psi(\xi(y)+a/h)\cos\theta(y)$, so $|f_{0,a}|_{C^3}\le Ch$ uniformly in $a$. Items 1--3 of base B [Q] use nothing else about the reference $e=\chi_0f_{0,a}$. They give $w_a$, unique in a ball of radius $Ch$ of the $B$-weighted $C^{2,\alpha}$ space, and $|Df_a|\le C_0h$. The linearization in $w$ is $L+O(h^2)$, invertible, so $w$ depends smoothly, with bounded derivatives, on the data in $C^3_c$ (implicit function theorem). The data $f_{0,a}(y+v)$, $|v|\le1$, are smooth in $(a,v)$ with bounded derivatives, and their solution is $w_a(y+v,z)$ by uniqueness. Differentiate at $v=0$: (1.1). If $|a|\ge a_1$ then $\psi(\xi+a/h)=0$, the data are $(X_0,0)$, and $T_a=0$ by uniqueness. By (1.1) $|\partial_zf_a|\le Cz(1+R^2)^{-5/4}$, $|D^2f_a|\le C(1+R^2)^{-5/4}$, also after $\partial_a^k\partial_y^l$.
+
+\textbf{1.2 Jacobi fields.} Let $\mathbb Y$ in $\mathbb R^{2,3}$, $\mathbb Y\cdot\mathbb Y=-1$, be the embedding of base C1; every extremal surface satisfies $\Delta\mathbb Y=2\mathbb Y$. For a family of extremal surfaces with normal variation $n$ (tangential parts are reparametrizations): $\delta g_{ij}=-2\langle\mathrm{II}_{ij},n\rangle$, $D_iD_j\mathbb Y=\mathrm{II}_{ij}+g_{ij}\mathbb Y$, $D_in=D^\perp_in-\langle\mathrm{II}_{ij},n\rangle\partial^j\mathbb Y$. The normal part of the derivative of $\Delta\mathbb Y=2\mathbb Y$ is $\Delta^\perp n+\sum\langle\mathrm{II}_{ij},n\rangle\mathrm{II}_{ij}-2n=0$. Let $k,l$ be future null normals, $k$ toward larger $x$, $l$ toward smaller $x$, $\langle k,l\rangle=-1$, $\omega_i=-\langle D_ik,l\rangle$, $\mathrm{II}=K_1k+K_2l$, $\tr K_1=\tr K_2=0$. For $n=\mathfrak a k-\mathfrak b l$, with functions $\mathfrak a$, $\mathfrak b$, one has $\langle n,n\rangle=2\mathfrak a\mathfrak b$, and the equation is the cooperative system
+\[
+-(D+\omega)^2\mathfrak a+(2+K_1\cdot K_2)\mathfrak a=|K_1|^2\mathfrak b,\qquad -(D-\omega)^2\mathfrak b+(2+K_1\cdot K_2)\mathfrak b=|K_2|^2\mathfrak a.\tag{1.3}
+\]
+
+\textbf{1.3 Comparison with the shift.} Let $(\hat{\mathfrak a},\hat{\mathfrak b})$ belong to $(\partial_x)^\perp$. $\partial_x$ is a Killing field, so (1.3) holds. The $x$-translates of $m_a$ fill $t=T_a(y,z)$, of slope $\le C_0h<1$, so $(\partial_x)^\perp$ is spacelike and points to larger $x$: $\hat{\mathfrak a},\hat{\mathfrak b}>0$. Let $(\mathfrak a,\mathfrak b)$ belong to $(\partial_af_a)^\perp$ and $m_1=\mathfrak a/\hat{\mathfrak a}$, $m_2=\mathfrak b/\hat{\mathfrak b}$. Then
+\[
+\begin{aligned}
+&\Delta m_1+2\langle Dm_1,(D+\omega)\hat{\mathfrak a}\rangle/\hat{\mathfrak a}+|K_1|^2(\hat{\mathfrak b}/\hat{\mathfrak a})(m_2-m_1)=0,\\
+&\Delta m_2+2\langle Dm_2,(D-\omega)\hat{\mathfrak b}\rangle/\hat{\mathfrak b}+|K_2|^2(\hat{\mathfrak a}/\hat{\mathfrak b})(m_1-m_2)=0.
+\end{aligned}\tag{1.4}
+\]
+
+Let $c=\inf\min(m_1,m_2)$ on $m_a$. If $c$ is attained inside, say by $m_1$, then $v=m_1-c\ge0$ satisfies $\Delta v+b\cdot Dv-qv=-q(m_2-c)\le0$ with $q=|K_1|^2\hat{\mathfrak b}/\hat{\mathfrak a}\ge0$. The strong maximum principle gives $v=0$, so $c$ is also a boundary value. Hence $\inf\min(m_1,m_2)$, and likewise $\sup\max(m_1,m_2)$, are taken from the boundary values.
+
+\emph{Boundary values.} With $\zeta=\partial_af_a=(\partial_aT_a,\partial_aX_a,0,0)$ in $(t,x,y,z)$, $m_1=\langle\zeta,l\rangle/\langle\partial_x,l\rangle$ and $m_2=\langle\zeta,k\rangle/\langle\partial_x,k\rangle$ do not change if $k,l$ are rescaled, so they are continuous functions of $(\zeta,Df_a)$. By (1.1) they extend continuously to $z=0$ and tend to $1$ as $R\to\infty$, uniformly in $a$. At the edge $\partial_zf_a=0$. Put, with $b$ taken at $(X_0+a,y)$, $z_0=(b_x,1,0)$ and $v=(T_{0,a}',X_0',1)=X_0'z_0+(b_y,0,1)$ in $(t,x,y)$. Then
+\[
+m_1m_2=\Gram(z_0,v)/\Gram(\partial_x,v)=(1-|\nabla b|^2)/(1-T_{0,a}'^{\,2})\ge1-\beta^2.\tag{1.5}
+\]
+
+With $l=(1,l_x,l_y)$, $k=(1,k_x,k_y)$, $l_x<0<k_x$: $m_1=1-b_x/l_x$, $m_2=1-b_x/k_x$. One of them is $\ge1$, so by (1.5) both are positive; both are $\le3$ as $|l_x|,k_x\ge1/2$. So
+\[
+c_0\le m_1,m_2\le3\ \text{ on every }m_a,\ a\text{ in }\mathbb R,\qquad c_0=(1-\beta^2)/3.\tag{1.6}
+\]
+
+\textbf{1.4 The slice.} Let $J>0$, $J^2=\Gram_{\bar g}(\zeta,\partial_yf_a,\partial_zf_a)$, $\partial_if_a=(\partial_iT_a,\partial_iX_a,\delta_{iy},\delta_{iz})$, and $j=\partial_aX_a$. As $\langle n,n\rangle=2\mathfrak a\mathfrak b$, $J^2=m_1m_2\Gram_{\bar g}(\partial_x,\partial_yf_a,\partial_zf_a)$:
+\[
+J^2=m_1m_2(1-|DT_a|^2),\qquad c\le J\le C.\tag{1.7}
+\]
+
+The three vectors are bounded, so they span uniformly spacelike 3-planes. $\zeta$ lies in this plane, so $|\partial_aT_a|<|\partial_aX_a|$; since $j=1$ at $z=0$, $j>0$ everywhere. $X_a-a$ is bounded, so $a\to X_a(y,z)$ is an increasing bijection of $\mathbb R$ for each $(y,z)$: no crossings, no gaps. In the coordinates $(x,y,z)$ the Gram determinant is $1-|\nabla\tau|^2=J^2/j^2\ge c$; also $j\ge J\ge c$. By (1.1) $(a,y,z)\to(T_a,X_a,y,z)$ has bounded second derivatives on bounded sets up to $z=0$, and $\partial_zf_a=0$ there, so $\Sigma$ is $C^{1,1}$ up to $S'$ away from the pole, and orthogonal to $z=0$ there. Near the pole $\tau=0$ if $|a|\ge a_1$; if $|a|<a_1$ then $x$ is bounded and $|\tau|\le CB$, $|\nabla\tau|\le C(B+B/z)\le C(1+R)^{-1/2}$. In the pole chart $|t'|\le CB/R^2\le Cz'^2r'^{1/2}$, and the slope tends to $0$ because $\Theta$ tends to a purely spatial reflection as $t/r\to0$. So $\Sigma$ closes at the pole, $C^1$ with slope $0$. With $S'$ and the pole it is compact, $C^1$, with spacelike tangent planes everywhere, so it is uniformly spacelike in the frame of the cylinder too. $T(f_a)$ vanishes at $z=0$ and $\partial_z(T(f_a))=O(z)$ by (0.4); with (0.4) at the pole:
+\[
+\begin{aligned}
+&|T|\le A_0\zt^2\text{ on }\Sigma\text{ for }\zt<\bar z.\text{ So for small }\eps,\ |T|\le\min(\zt/4,\eps/2)\text{ on }\Sigma\text{ where }\zt<8\eps,\\
+&\text{and }H=0\text{ on }\Sigma\text{ unless }\zt<3\eps.
+\end{aligned}\tag{1.8}
+\]
+
+\emph{Remark (the pole).} $C^{1,1}$ fails at the pole for every nonempty active set. $T_I$ is $\le0$ and not $0$ on the edge, so $T_I<0$ inside. With $u=z/R$, $v=R^{-3/2}(u^4-1/16)$ satisfies $Lv=R^{-3/2}u^2\bigl(4u^2-(11/4)u^4-21/64\bigr)$, which is $\ge R^{-3/2}/8$ for $1/2\le u\le1$. By (1.1) the same sign holds at large $R$ for the operator $z^2g^{ij}\partial_i\partial_j-2z\,\partial_z$ that annihilates $T_I$. Comparison with $-T_I$ in the sector $u\ge1/2$, where $v=0$ on the sides, gives $-T_I(0,z)\ge c\,z^{-3/2}$. In the pole chart this is $|t'|\ge c\,z'^{7/2}$ at a point with $y'=0$, $x'=O(z'^2)$. At distance $O(z'^2)$ from it, at the same $y'$, $z'$, one has $|a|>a_1$, so $t'=0$ with zero gradient. A $C^{1,1}$ graph would have $|t'|\le C\,z'^4$. Below, only the following is used at the pole: $\tau$ is $C^1$ with slope zero, $|t'|\le C\,z'^2r'^{1/2}$, and the leaf estimates (1.1). Second derivatives of $\tau$ are used only for bounded $R$ (in 2.6), and inside.
+
+\textbf{1.5 $V$.} In the leaf coordinates $(a,y,z)$ of $\Sigma$ the volume is $z^{-3}J\,\mathrm da\,\mathrm dy\,\mathrm dz$, and
+\[
+\begin{gathered}
+V=(z/\bar N)(\partial_a-\mathrm{sh}^y\partial_y-\mathrm{sh}^z\partial_z),\qquad \mathrm{sh}^i=\bar g^{ij}\langle\zeta,\partial_jf_a\rangle,\qquad \bar N^2=\langle n,n\rangle_{\bar g}\text{ in }[c,C],\\
+\mathrm{sh}^y=O(|Df_a|),\qquad \mathrm{sh}^z=O(|\partial_zf_a|).
+\end{gathered}\tag{1.9}
+\]
+
+The mean curvature vector of each leaf vanishes, so $\dv V=0$. $V(\log z)=-\mathrm{sh}^z/\bar N=O(z(1+R^2)^{-5/4})$. Near bounded parts $\log\rho=\log z+\log w$; near the pole $\log\rho=\log z-\log I_0+\log w'$, $|V(I_0)|\le Czr$, $V(\log w')=O(z')$. This is (F2) ($z/r=z'/r'$ up to a bounded factor).
+
+\textbf{1.6 $V'$.} Let $\sigma=a/z$, $\mathfrak h(v)=v(1+v^2)^{-1/2}$, $\chi_1=1$ on $[0,1]$, $0$ on $[2,\infty)$, $g:=J^{-\chi_1(R/R_1)}$, $G:=\langle\partial_zf_a,\partial_zf_a\rangle_{\bar g}$ in $[1/2,2]$. $J=1$ when $\zeta=(0,1)$, $Df=0$, so for $R\ge R_1$ $|\log J|+|z\,\partial_z\log J|\le C(B+B/z)\le CR_1^{-1/2}$. Fix $R_1$ so large that
+\[
+|z\,\partial_z\log(Jg)|\le1/2\text{ on }\Sigma;\quad c\le g\le C;\quad V(\log g),\ V(\log G),\ z\,\partial_z\log g,\ z\,\partial_z\log G\text{ are bounded}\tag{1.10}
+\]
+(for $R\le2R_1$ all derivatives of $J$ are bounded; $z|\partial_aG|$, $z|\partial_yG|$, $z^2|\partial_zG|$ are $\le Cz^3(1+R^2)^{-5/2}$). Put
+\[
+\begin{gathered}
+Y:=-\kappa g\,\mathfrak h(a/z)\,z\,\partial_z|_{a,y},\qquad |Y|^2=\kappa^2g^2\mathfrak h^2G,\qquad V(\sigma)=(1+\sigma\,\mathrm{sh}^z)/\bar N,\\
+\dv Y=z^3J^{-1}\partial_z(z^{-3}JY^z)=\kappa g\bigl[2\mathfrak h+\sigma\,\mathfrak h'(\sigma)-\mathfrak h\,z\,\partial_z\log(Jg)\bigr].
+\end{gathered}\tag{1.11}
+\]
+
+$|\mathfrak h'(\sigma)V(\sigma)|\le C(1+|\sigma|)(1+\sigma^2)^{-3/2}\le C$, so $|V(|Y|^2)|\le C\kappa^2|\mathfrak h|$ and $|Y(|Y|^2)|\le C\kappa^3|\mathfrak h|$. With $\dv V=0$
+\[
+\dv V'=\dv Y-\frac{V(|Y|^2)}{2(1-|Y|^2)^{1/2}},\qquad \sgn(a)\dv V'\ge\tfrac32\kappa g|\mathfrak h|-C\kappa^2|\mathfrak h|\ge\kappa g|\mathfrak h|\tag{1.12}
+\]
+for $\kappa=\kappa(h)$ small, now fixed. As $|\mathfrak h(v)|\ge\min(|v|,1)/2^{1/2}$, (1.2) follows, its second part again for $\kappa$ small. \hfill$\square$
+
+\subsection{2. Lemma U}
+
+$A_\eps(m;\delta)$, $A_0(m;\delta)$: area in $g_0+H$, in $g_0$, of the part $\{\rho>\delta\}$ of $m$. Fix $1<p_-<3/2<p_+<1+\gamma$ ($\gamma=1$: $5/4$ and $7/4$). Note $p_+<2$.
+
+\textbf{Lemma U [P].} For $\eps<\eps_0$ there is $u=(u_X,u_T)$ with
+\[
+|u|+z|Du|+z^2|D^2u|\le C\eps^{1+\gamma-p}B_p\qquad\text{for }p=p_-\text{ and }p=p_+,\tag{2.1}
+\]
+such that the graph $m_I^\eps$ of $f_I+u$ is extremal in $g_0+H$, has edge $\gamma_I$, is smooth inside, and has a closure of class $C^{1,p_+-1}$, pole included, spacelike up to the edge and orthogonal to the boundary. It lies in a slice $\Sigma^\eps=\{t=\tau^\eps(X)\}$, a uniformly spacelike $C^1$ graph over the closed hemisphere with boundary $S'$ and $|T|\le\eps/2$ where $\zt<8\eps$, and cuts it into $x<X^\eps$ and $x>X^\eps$. For every defining function $\rho$ the limit $\lim_{\delta\to0}[A_\eps(m_I^\eps;\delta)-A_\eps(m_I;\delta)]$ exists and is at most $C\eps^{2\gamma-1}$ in absolute value. (With (M1), $m_I^\eps$ is a regular rival in the sense of Appendix B, Section 0.)
+
+\textbf{2.1 Equation.} $\bar H_{mn}=H(e_m,e_n)$. The area of a graph $f$ in $g_0+H$ is $\int z^{-2}\mathbb F(\bar H(f,y,z),Df)\,\mathrm dy\,\mathrm dz$, $\mathbb F(K,M)=\det[(E+M)^{\mathsf T}(\eta_4+K)(E+M)]^{1/2}$, where the columns of $E+M$ are $\partial_yf$, $\partial_zf$. $\mathbb F$ is analytic near $K=0$, $M$ small, and $\mathbb F(0,M)=F(M)$. $\partial_x,\partial_t$ span a complement of the tangent planes, so $f$ is extremal iff
+\[
+E_\eps(f)^A:=\eta^{AA}\bigl[z^4\partial_i\bigl(z^{-2}\mathbb F_{M_i^A}(\bar H,Df)\bigr)-z^2\mathbb F_K(\bar H,Df)\cdot\partial_A\bar H\bigr]=0,\quad A=x,t;\qquad E_\eps=:E_0+\mathcal H.
+\]
+\[
+z^{-1}\mathcal H(f)=\text{an analytic function of }(\bar H,\,z\,\partial\bar H,\,Df,\,zD^2f)\text{ on the graph, zero where }\bar H=0\text{ and }z\,\partial\bar H=0.\tag{2.2}
+\]
+
+\textbf{2.2 Linear and quadratic part.} $E_0(f_I+u)=\mathcal L u+Q(u)$, since $E_0(f_I)=0$. By base B $|Df_I|+z|D^2f_I|\le Ch$ in scaled H\"older norms, and $\Phi(M)-M=O(|M|^3)$, so $|\mathcal L u-Lu|\le Ch^2(z^2|D^2u|+z|Du|)$, also for H\"older quotients. By (0.2) and Lemma 0, for $h<h_0$, $u\to\mathcal L u/z$ is an isomorphism from $\{|u/z|_{2;p-1}<\infty\}$ onto $\{|S|_{0;p-1}<\infty\}$ with inverse bounded by $k_0$, for $p=p_-$ and $p=p_+$, and the two inverses agree. $Q$ is at least quadratic in $(Du,zD^2u)$:
+\[
+\begin{aligned}
+&|(Q(u)-Q(v))/z|_{0;p-1}\le C\mu\,|(u-v)/z|_{2;p-1},\\
+&\mu=\sup\text{ of the unit-scale }C^{1,\alpha}\text{ norms of }Du\text{ and }Dv,\text{ if }\mu\le1.
+\end{aligned}\tag{2.3}
+\]
+
+\textbf{2.3 Trial surfaces.} $\mathcal B:=\{u: |u/z|_{2;p-1}\le C_*\eps^{1+\gamma-p}\text{ for }p=p_-,p_+\}$, $C_*$ fixed below. For $u$ in $\mathcal B$ the unit-scale $C^{2,\alpha}$ norm of $u/z$ is at most $C_*\eps^{1+\gamma-p_+}s^{p_+-1}$, uniformly small. Integrate (0.3), (0.4) along the segment from $f_I$ to $f_I+u$: $\zt$ changes by a factor in $[1/2,2]$ and $T$ by at most $C\,\zt|u|/z$. As $\zt$ lies between two multiples of $s$ on these surfaces, (1.8) gives for $\zt<8\eps$ and $\eps<\eps_0(C_*)$
+\[
+|T|\le A_1\zt^2+C\,C_*\eps^{1+\gamma-p_+}\zt^{\,p_+}\le\min(\zt/4,\eps/2).\tag{2.4}
+\]
+
+So trial surfaces stay where $H$ is defined and (0.5) holds, and $H=0$ on them unless $\zt<2(T+\eps)\le3\eps$. With (2.2), (0.5) and $p\le p_+<2$
+\[
+\begin{aligned}
+&|\mathcal H(f_I+u)/z|_{0;p-1}\le C\sup s^{1-p}\eps^{\gamma-1}s\,\mathbf 1_{s<C\eps}\le C_1\eps^{1+\gamma-p},\\
+&|(\mathcal H(f_I+u)-\mathcal H(f_I+v))/z|_{0;p-1}\le C\eps^\gamma|(u-v)/z|_{2;p-1},
+\end{aligned}\tag{2.5}
+\]
+$C_1$ independent of $C_*$ (first line: $j\le2$ in (0.5); second line: $j\le3$).
+
+\textbf{2.4 Contraction.} $u=-\mathcal L^{-1}[Q(u)+\mathcal H(f_I+u)]$. Take $C_*=2k_0C_1$. By (2.3), (2.5) the right side maps the complete metric space $\mathcal B$ into itself and contracts both norms by $k_0C(C_*\eps^{1+\gamma-p_+}+\eps^\gamma)<1/2$ for $\eps<\eps_0$. The fixed point satisfies (2.1); it is smooth inside because $H$ is.
+
+\textbf{2.5 Edge and pole.} If $|Du|\le Cz^{p-1}$, $|D^2u|\le Cz^{p-2}$, $1<p<2$, then $Du$ is $C^{0,p-1}$ up to $z=0$: for $|P_1-P_2|<z/2$ integrate $D^2u$, otherwise both values are $\le C|P_1-P_2|^{p-1}$. $f_I$ is $C^{1,1}$ up to $z=0$ with $\partial_zf_I=0$ there. This gives the edge. Pole: $P\to P/I_0$ is an isometry with bounded unit-scale derivatives between the frames $e$, $e'$. So near the pole $m_I$ is a graph $(x',t')=f'(y',z')$ with $|f'|+z'|Df'|+z'^2|D^2f'|\le Cz'^2$ (from (1.1), as $B/z\le s$), and $m_I^\eps$ is the graph of $f'+u'$ with $|u'|+z'|Du'|+z'^2|D^2u'|\le C_\eps z'^{\,p_+}$. The same argument applies.
+
+\textbf{2.6 Slice.} $(X^\eps,T^\eps):=f_I+u$, $d(y,z):=T^\eps-\tau(X^\eps,y,z)$ with $\tau=\tau_I$, $\tau^\eps:=\tau+\chi_2(x(1+R^2)^{-1/2})\,d(y,z)$, $\chi_2=1$ on $[-1,1]$, $0$ off $[-2,2]$. $T_I=\tau(X_I,\cdot)$ gives $|d|\le2|u|$. For $R\le R_2$, $|Dd|\le C(R_2)(|Du|+|u|)\le C(R_2)\eps^{1+\gamma-p_-}$. For $R\ge R_2$, $|Dd|\le C(|Df_I|+|Du|+\sup_{R\ge R_2}|\nabla\tau|)\le C(R_2^{-1/2}+\eps^{1+\gamma-p_-})$. And $|d|(1+R^2)^{-1/2}\le2|u|/z$. So with $R_2$ large, then $\eps$ small, $\sup|\nabla\tau^\eps|<1$. $d=0$ at $z=0$; at the pole $d/R$ and the slopes tend to $0$. As $|X^\eps|<(1+R^2)^{1/2}$, $\Sigma^\eps$ contains $m_I^\eps=\{x=X^\eps\}$. $|T|\le\eps/2$ for $\zt<8\eps$ as in (2.4). $H=O(\eps^\gamma)$, so $\Sigma^\eps$ is uniformly spacelike for $g_0+H$ too.
+
+\textbf{2.7 Area.} $\Omega:=\{(y,z):\rho(f_I(y,z),y,z)>\delta\}$, $f_\vartheta=f_I+\vartheta u$, $a(\vartheta):=\int_\Omega z^{-2}\mathbb F(\bar H(f_\vartheta,y,z),Df_\vartheta)\,\mathrm dy\,\mathrm dz$; $a(0)=a(1)-a'(1)+\int_0^1\vartheta\,a''(\vartheta)\,\mathrm d\vartheta$.
+\begin{itemize}
+\item \emph{Quadratic response.} $|a''|\le C\int(|Du|^2+|u/z|^2)\,\mathrm dA$. Use (2.1) with $p_+$ where $s<\eps$, with $p_-$ where $s>\eps$, and (0.1): the integral is $\le C\bigl[\eps^{2(1+\gamma-p_+)}\eps^{2p_+-3}+\eps^{2(1+\gamma-p_-)}\eps^{2p_--3}\bigr]=2C\eps^{2\gamma-1}$. Here $p_-<3/2<p_+$ is used. It converges absolutely up to $z=0$ and the pole.
+\item \emph{First variation.} $f_1$ is extremal, so $a'(1)=\int_{\partial\Omega}z^{-2}\mathbb F_{M_i}(\bar H,Df_1)\cdot u\,n_i\,\mathrm dl$, in hyperbolic terms at most $\sup(|\mathbb F_Mn||u/z|)$ times the length $\le C/\delta$. $|u/z|\le C_\eps\delta^{p_+-1}$. $\mathbb F_{M_z}(0,M)=O(|M_z|)$. Near bounded parts $\partial\Omega$ is $z=z_\delta(y)$ with $|z_\delta'|\le C\delta$, so $|\mathbb F_Mn|\le C(|\partial_zf_1|+\delta+|\bar H|)\le C_\eps\delta^{p_+-1}$; near the pole $|\mathbb F_M|\le C(|Df_1|+|\bar H|)\le C_\eps\delta^{p_+-1}$. Hence $|a'(1)|\le C_\eps\delta^{2p_+-3}\to0$.
+\item \emph{Common cutoff.} $m_I^\eps$ is cut at $\rho(f_1)=\delta$, not at $\rho(f_I)=\delta$. By (0.3) $|\log\rho(f_1)-\log\rho(f_I)|\le C|u|/(1+R)\le C_\eps\delta^{p_+}(1+R)$ where $\rho\sim\delta$, and near the pole $1+R\le C/(|y'|+\delta)$ there. The two domains differ by hyperbolic area $\le C_\eps\delta^{p_+-1}\bigl(1+\int\mathrm dy'/(|y'|+\delta)\bigr)\to0$. \hfill$\square$
+\end{itemize}
+
+\subsection{3. Lemma L}
+
+\textbf{Lemma L [P].} Let $P$ be a set of locally finite perimeter in $\Sigma=\Sigma_I$ ($z>0$), $n$ its reduced boundary, $P_I=\{a<0\}$ (its boundary is $m_I$). Suppose there are $\nu>1/2$, $C_n$, $\delta_n>0$, depending on $P$ in any way, with
+\[
+|a|/z\le C_n\rho^\nu\ \text{ at almost every point of }P\triangle P_I\text{ with }\rho<\delta_n\qquad(\triangle=\text{symmetric difference}).\tag{3.1}
+\]
+
+Then for $\eps<\eps_0$: $A_\eps(n;\delta)\ge A_\eps(m_I;\delta)-C_L\eps^{2\gamma-1}-o(1)$ as $\delta\to0$. $\eps_0$, $C_L$ do not depend on $P$, $\nu$, $C_n$, $\delta_n$; the $o(1)$ may.
+
+(3.1) says that near the edge $n$ lies within $O(z^{1+\nu})$ of $m_I$ and $P$ has the trace $A$ on $S'$ off the edge: $|a|\sim|x-X_I(y,z)|$ because $c\le j\le C$, and near the pole a point of $\Sigma$ at unit-scale distance $d<1$ from $m_I$ has $|x-X_I(y,z)|\le C\,d\,z$. Nothing is assumed about $n$ where $\rho>\delta_n$: it may be far away, folded, disconnected, of large area.
+
+\textbf{3.1 Pointwise.} $g_0':=g_0|_\Sigma$, $h':=H|_\Sigma$. $\Sigma$ is uniformly spacelike, so $|h'|\le C|H|$ in $g_0'$. By (1.8), (H1), (0.5) there is $C_2$ with $|h'|,|\mathsf q|\le w$,
+\[
+\mathsf q:=\tfrac12(\tr h'-h'(V,V)),\qquad w:=C_2\eps^{\gamma-1}\zt\,\chi_3(\zt/\eps)\le C\eps^\gamma,\qquad \chi_3=1\text{ on }[0,3],\ 0\text{ on }[4,\infty).
+\]
+
+Let $N$ be the $g_0'$-unit normal of $n$ pointing out of $P$. For $w\le1/8$, $\mathrm dA_\eps/\mathrm dA_0=\det(1+h'|_{N^\perp})^{1/2}\ge1+\frac12(\tr h'-h'(N,N))-w^2$. Also $|h'(V,V)-h'(N,N)|=|h'(V-N,V+N)|\le2w|V-N|$ and $|V-N|\le|V'-N|+2^{1/2}|Y|$. With $w|V'-N|\le w^2+|V'-N|^2/4$, $2^{1/2}w|Y|\le w^2/2+|Y|^2$ and $W:=3w^2+|Y|^2$:
+\[
+\mathrm dA_\eps/\mathrm dA_0\ge1+\mathsf q-W-|V'-N|^2/4.\qquad\text{As }\langle V',N\rangle\ge1-|V'-N|^2/2\text{ and }1+\mathsf q-W\ge3/4,
+\]
+\[
+\begin{aligned}
+&\mathrm dA_\eps/\mathrm dA_0\ge\langle Z,N\rangle,\qquad Z:=(1+\mathsf q-W)V'.\qquad\text{On }m_I\text{: }Y=0,\ N=V'=V,\\
+&\langle Z,V\rangle=1+\mathsf q-3w^2\ge\mathrm dA_\eps/\mathrm dA_0-3w^2\quad\text{(arithmetic-geometric mean).}
+\end{aligned}\tag{3.2}
+\]
+
+\textbf{3.2 Divergence.} $\mathsf q=\frac12\bar g^{ij}\bar H(\partial_if_a,\partial_jf_a)$. $V'$ has bounded components in the frame $e$ and $V'(Df_a)$ is bounded by (1.1), (1.9), so $|V'(\mathsf q)|\le C(|H|+|D^1H|)$. By (0.3) $|V'(w)|\le C\eps^{\gamma-1}\zt\,\mathbf 1_{\zt<4\eps}=:C\,w_*$. With (0.5) and (1.2)
+\[
+\begin{aligned}
+\sgn(a)\dv Z&=(1+\mathsf q-W)|\dv V'|+\sgn(a)\bigl[V'(\mathsf q)-6wV'(w)-V'(|Y|^2)\bigr]\\
+&\ge\tfrac12c_1\min(|a|/z,1)-C_3w_*.
+\end{aligned}\tag{3.3}
+\]
+
+\textbf{3.3 Flux.} $\{\rho\ge\delta\}$ is compact in $\Sigma$, $z>0$, and $Z$ is $C^1$ there. For almost every $\delta$ the divergence theorem for $P$ and $P_I$ [Q] gives
+\[
+\begin{aligned}
+&\int_{n,\,\rho>\delta}\langle Z,N\rangle-\int_{m_I,\,\rho>\delta}\langle Z,V\rangle\\
+&\qquad=\int_{(P\triangle P_I),\,\rho>\delta}\sgn(a)\dv Z\,\mathrm dvol-\int_{\rho=\delta}(\mathbf 1_P-\mathbf 1_{P_I})\langle Z,\nu_\delta\rangle\,\mathrm dA.
+\end{aligned}\tag{3.4}
+\]
+
+Here $\nu_\delta$ is the unit normal of $\{\rho=\delta\}$ in $\Sigma$ that points toward smaller $\rho$.
+
+\emph{Volume term.} By (3.3) it is $\ge-\int_\Sigma(C_3w_*-\frac12c_1\min(|a|/z,1))_+\,\mathrm dvol$, which does not depend on $P$. For $\eps$ small $C_3w_*\le c_1/8$, so the integrand vanishes unless $|a|<(2C_3/c_1)w_*z$ ($\le z/4$). There $|x|\le|a|+C\le z+C$, so $\zt$ lies between two multiples of $s(y,z)$, and $w_*\le\bar w(y,z):=C\eps^{\gamma-1}s\,\mathbf 1_{s<C\eps}$. With $\mathrm dvol=z^{-3}J\,\mathrm da\,\mathrm dy\,\mathrm dz$, $J\le C$:
+\[
+\begin{aligned}
+\int_\Sigma(\ldots)_+\,\mathrm dvol&\le\int\mathrm dy\,\mathrm dz\,z^{-3}\,C\,C_3\bar w\,(4C_3/c_1)\bar w\,z\le C\int\bar w^2\,\mathrm dA\\
+&=C\eps^{2\gamma-2}\int_{s<C\eps}s^2\,\mathrm dA\le C\eps^{2\gamma-1}.
+\end{aligned}\tag{3.5}
+\]
+
+Where $a$ is of order one, and in fact wherever $|a|/z\ge C\eps^\gamma$, the gain $c_1\min(|a|/z,1)$ beats the loss, which is at most $C\eps^\gamma$. The loss only counts in the layer $|a|\le C\eps^\gamma z$ around $m_I$. The pole needs no separate treatment.
+
+\emph{Flux at the cutoff.} The gradient of $\log\rho$ in $\Sigma$ is $\ge1/2$ near $S'$, so $|\langle Z,\nu_\delta\rangle|\le C|V'(\log\rho)|\le C(|V(\log\rho)|+|a|/z)$. Near bounded parts the area element of $\{\rho=\delta\}$ is $\le C\delta^{-2}\,\mathrm da\,\mathrm dy$, $|a|\le C\delta^{1+\nu}$, $|V(\log\rho)|\le C\delta$ by (F2): total $C(\delta^\nu+\delta^{2\nu-1})$. Near the pole the area element is $\le C\delta^{-2}\,\mathrm dx'\,\mathrm dy'$, the $x'$-width is $\le C\delta^{1+\nu}$, $|V(\log\rho)|\le C\delta/r'$, $r'\ge c(|y'|+\delta)$: total $\le C\int_{|y'|<c}\bigl(\delta^\nu/(|y'|+\delta)+\delta^{2\nu-1}\bigr)\,\mathrm dy'\le C(\delta^\nu\log(1/\delta)+\delta^{2\nu-1})$. Both tend to $0$ since $\nu>1/2$.
+
+\textbf{3.4 End.} By (3.2), (3.4), (3.5) $A_\eps(n;\delta)\ge\int_{m_I,\,\rho>\delta}(1+\mathsf q-3w^2)\,\mathrm dA_0-C\eps^{2\gamma-1}-o(1)\ge A_\eps(m_I;\delta)-3\int_{m_I}w^2\,\mathrm dA_0-C\eps^{2\gamma-1}-o(1)$, and $\int_{m_I}w^2\,\mathrm dA_0\le C\int\bar w^2\,\mathrm dA\le C\eps^{2\gamma-1}$. For the exceptional $\delta$ use that $A_\eps(n;\cdot)$ is monotone and $A_\eps(m_I;\cdot)$ continuous. \hfill$\square$
+
+\emph{Remark (weaker edge control).} If (3.1) is only known with some $\nu\ge\nu_0$, $0<\nu_0\le1/2$, the same $\nu_0$ for all rivals, multiply $Y$ by $s^\tau$ with $1-2\nu_0<\tau<2\gamma-1$. Then $\sgn(a)\dv V'\ge c\,s^\tau\min(|a|/z,1)$, the cutoff flux is $O(\delta^\nu\log(1/\delta)+\delta^{2\nu-1+\tau})$, and (3.5) becomes $O(\eps^{2\gamma-1-\tau})$.
+
+\subsection{4. Lemma E}
+
+\textbf{Lemma E [P].} For every defining function $\rho$, $\lim_{\delta\to0}\Sigma_\pm A_\eps(m_I;\delta)$ exists, does not depend on $\rho$, and equals $\Delta_0+O(\eps^\gamma)$, where $\Delta_0=\lim_{\delta\to0}\Sigma_\pm A_0(m_I;\delta)$ is the number of base Section E. (If, as in (C3$'$), $|H|\le C\zt^2/\eps$ on the $m_I$, each $A_\eps(m_I;\delta)-A_0(m_I;\delta)$ converges too.)
+
+\textbf{4.1 Classes.} Signed list of active sets: $+13$ $+14$ $+23$ $+24$ $+1234$ $-0$ $-123$ $-124$ $-134$ $-234$. The supports of the four profiles have positive distance, so at each $y$ at most one profile, say $i$, is nonzero; the others vanish at $y$ with their first derivatives (smooth and $\ge0$). The edge at $y$ is $(u,v)=(\lambda A-C,\lambda C-A)$, $A$, $C$ sums of active profiles. So $f_{0,I}(y)=f_{0,J}(y)$ and $f_{0,I}'(y)=f_{0,J}'(y)$ whenever $I$, $J$ both contain $i$ or both omit $i$, and for all $I$, $J$ if no profile is nonzero at $y$; this includes the closing points of the strips and all $|y|>Y_1$. Each $i$ is in 3 plus and 3 minus sets and absent from 2 and 2. So for every $y$ the five plus sets can be matched with the five minus sets inside classes, by one of five fixed matchings ($i=1,2,3,4$ or none).
+
+\textbf{4.2 Within a pair $(I,J)$ at $y$.} The references $\chi_0f_0$ agree at $(y,z)$ with their first derivatives, so by (1.1) with $a=0$, for all $z>0$ and also towards the pole,
+\[
+|f_I-f_J|/z+|Df_I-Df_J|\le CB/z\le C\,s,\qquad |\partial_yf_I-\partial_yf_J|\le CB.\tag{4.1}
+\]
+
+\emph{Densities.} $F_I:=F(Df_I)$, $\mathbb F_I:=\mathbb F(\bar H(f_I,y,z),Df_I)$. $\mathbb F-F$ vanishes at $K=0$. The segment from $f_I(y,z)$ to $f_J(y,z)$ lies in $|T|\le\zt$ for $\zt<8\eps$, by (1.8), (0.4), (4.1). So by (0.5)
+\[
+\begin{aligned}
+|(\mathbb F_I-F_I)-(\mathbb F_J-F_J)|&\le C(|D^1H||f_I-f_J|/z+|H||Df_I-Df_J|)\\
+&\le C\eps^{\gamma-1}s^2\,\mathbf 1_{s<C\eps},\qquad\text{with }\mathrm dA\text{-integral}\le C\eps^\gamma.
+\end{aligned}\tag{4.2}
+\]
+
+$F$ depends on $\partial_zf$ only through terms of order $\ge2$ in $\partial_zf$. So by (4.1) and $|\partial_zf_I|\le Cz$, $|F_I-F_J|\le C\,s^2$ on bounded sets; for large $R$ it is $\le C(|Df_I|^2+|Df_J|^2)\le C\,s^2$. This is integrable ($\int s^2\,\mathrm dA<\infty$).
+
+\emph{Cutoffs.} By (0.3), (4.1) $|\log\rho(f_I)-\log\rho(f_J)|\le C|f_I-f_J|/(1+R)\le C\,s^2(1+R)$. So the domains $\{\rho(f_I)>\delta\}$, $\{\rho(f_J)>\delta\}$ (at the $y$ of the pair) differ by hyperbolic area $\le C\delta+C\int_{|y'|<c}\delta\,\mathrm dy'/(|y'|+\delta)\to0$, while $\mathbb F_I$, $\mathbb F_J$ are bounded.
+
+\emph{Conclusion.} $\Sigma_\pm A_\eps(m_I;\delta)=\sum_{\text{pairs}}\int_{\rho(f_J)>\delta}(\mathbb F_I-\mathbb F_J)\,\mathrm dA+o(1)\to\int\Sigma_\pm\mathbb F_I\,\mathrm dA$, by dominated convergence, for every $\rho$; the same with $F$. The truncations by the domains $\Omega_j$ of the base proof give $\int\Sigma_\pm F_I\,\mathrm dA=\Delta_0$. The difference of the two integrals is $O(\eps^\gamma)$ by (4.2). All estimates are uniform in $y$, closing points and pole included. \hfill$\square$
+
+\subsection{5. The bound on \texorpdfstring{$\Delta_\eps$}{Delta\_eps}}
+
+\textbf{Definition.} Fix a defining function $\rho$. $\mathcal R_I$: the set of regular rivals (Appendix B, Section 0) for the $I$-th region, $I=1\ldots10$. The areas $A_\eps(m';\delta)$ are finite and tend to infinity as $\delta\to0$, so ``least regulated area'' can only mean least area relative to a fixed surface with the same edge:
+\begin{gather*}
+S_I(m'):=\liminf_{\delta\to0}\,[A_\eps(m';\delta)-A_\eps(m_I;\delta)],\qquad S_I:=\inf_{m'\text{ in }\mathcal R_I}S_I(m'),\\
+\Delta_\eps:=\lim_{\delta\to0}\Sigma_\pm A_\eps(m_I;\delta)+\Sigma_\pm S_I.
+\end{gather*}
+
+\textbf{Theorem [P, given (H1)--(H3) and Lemmas M, R].} For $\eps<\eps_0$ the limit exists, $|S_I|\le C\eps^{2\gamma-1}$ for all ten $I$, and
+\[
+|\Delta_\eps-\Delta_0|\le e(\eps):=C(\eps^\gamma+\eps^{2\gamma-1}).\qquad\text{In particular }\Delta_\eps<0\text{ for small }\eps.
+\]
+
+\emph{Proof.} Lemma E gives the limit, $\Delta_0+O(\eps^\gamma)$. Upper bound: $m_I^\eps$ is in $\mathcal R_I$ and $S_I(m_I^\eps)\le C\eps^{2\gamma-1}$ by Lemma U. Lower bound: let $m'$ be a rival. By (F1) and (M1) $\Sigma_I$ is a uniformly spacelike $C^1$ acausal Cauchy slice with boundary $S'$, so Lemma R applies with $\Sigma=\Sigma_I$ and gives $n$ with (3.1) and $A_\eps(m';\delta)\ge A_\eps(n;\delta)-o(1)$. Lemma L gives $A_\eps(n;\delta)\ge A_\eps(m_I;\delta)-C_L\eps^{2\gamma-1}-o(1)$. The $o(1)$ depend on $m'$, $C_L$ does not. So $S_I(m')\ge-C_L\eps^{2\gamma-1}$ for every rival, hence for the infimum. $S_I$ is bounded on both sides, so the signs in $\Sigma_\pm$ do not matter. \hfill$\square$
+
+\emph{Comments.} (i) $\delta\to0$ is taken for each rival before the infimum. At fixed $\delta$ the $o(1)$ are not uniform over rivals, and nothing is claimed about $\inf_{m'}A_\eps(m';\delta)$. (ii) If $S_I$ is attained by $m_I^*$, with $\lim$ in place of $\liminf$, then $\Delta_\eps=\lim\Sigma_\pm A_\eps(m_I^*;\delta)$, the usual regulated HRT combination. The reference $m_I$ drops out: any other surface whose area difference to $m_I$ converges gives the same $\Delta_\eps$.
+
+\subsection{6. Rates, sources, checks}
+
+\begin{itemize}
+\item With $|H|\le C\eps^\gamma$ in place of $C\eps$, everything above works for $1/2<\gamma\le1$, with the error $\eps^\gamma+\eps^{2\gamma-1}$.
+\item \emph{Quoted.} Base proof, Section B, items 1--3 (contraction and bounds for one edge), and Section E ($\Delta_0$ is the limit for the truncations by $\Omega_j$). Interior Schauder estimates, maximum and strong maximum principle for scalar equations with zeroth order coefficient $\le0$ (Gilbarg--Trudinger, ch.\ 3 and 6), implicit function theorem, divergence theorem for sets of locally finite perimeter (De Giorgi, Federer).
+\item \emph{Assumed from the other appendices.} (H1)--(H3) from Lemma C; (M1) for $\Sigma_I$ and $\Sigma_I^\eps$; Lemma R for $\Sigma=\Sigma_I$, which gives (3.1) with $\nu=1$ by (R4).
+\item \emph{Checks} (\path{repair-v3/helpers/slices/checks}; they test the algebra and are not part of the proof): (1.3), (1.4), $\dv V=0$, (1.9), (1.11), (1.12) on a formal family of extremal surfaces; the weights and (3.2) on random data; (1.6) and (1.2) on computed leaves with $h=0.3$ and slopes up to $0.999$. $h=0.3$ is not claimed to be below $h_0$.
+\end{itemize}
+\end{document}

@@ -1,7 +1,7 @@
 # HRT breaks an RT inequality in AdS₄
 
-Eli Root, December 24, 2026\
-We prove that in pure AdS₄, for nearly light-like regions, classical HRT entropies can violate a five-region inequality that every static (RT) entropy obeys. So, at any fine enough common cutoff, HRT entropies in 3+1 can lie outside the RT entropy cone.
+Eli Root, December 24, 2026. Second result added December 26, 2026\
+We prove that in pure AdS₄, for nearly light-like regions, classical HRT entropies can violate a five-region inequality that every static (RT) entropy obeys. So, at any fine enough common cutoff, HRT entropies in 3+1 can lie outside the RT entropy cone. We also prove that the same inequality can fail when all the regions lie at one time on a flat, static boundary, if the bulk moves ([second result](#second-result-all-regions-at-one-time)).
 
 **Why it matters.** HRT obeys the RT inequalities in 2+1 if the bulk is simply connected (Czech and Dong 2019). Grado-White et al. (2024) thought this “very likely” in all dimensions.
 
@@ -21,15 +21,35 @@ Here h scales the tooth depth in t ± x, λ is the tilt off light-like, and Φ�
 
 **What it rests on.** Our proof rests on uniqueness, by a maximum principle: no other spacelike extremal surface has the same edge, however steep. Section F uses null rays instead.
 
-**Open questions.** (1) Does the violation survive the excised-buffer regulator (Grado-White et al. 2025)? (2) Can regions at one time violate the inequality if the bulk itself changes?
+## Second result: all regions at one time
+
+We prove that there are six regions H, 1, 2, 3, 4 and O, all at time t = 0 on a boundary that is flat and static for a short time before and after, and a moving vacuum bulk in 3+1, for which HRT entropies violate the same inequality, Δ < 0. So the failure does not need a tilted cut.
+
+![Two drawings. Panel a shows the flat cut at time zero, with teeth 1 and 2 cut out of H and teeth 3 and 4 cut out of O. Panel b shows the boundary and the bulk beside it. A short kick stops the motion of the boundary, and light rays carry any rival surface back to the old slice.](flat-cut/RT-HRT-4D_Flat-Cut_Picture_2026-12-26_v1.png)
+
+**What it builds on.** It starts from a violation on a tilted cut of empty AdS₄, which Arhan Canli posted first. The sign comes from our own proof of that case above.
+
+**The idea.** In a suitable conformal frame the tilted cut is flat, but the boundary around it moves. We stop this motion with a short kick of duration ε that ends on the cut. The kick changes each area by a finite amount near the edge, but these changes cancel in Δ up to order ε. Light rays show that no other extremal surface undercuts the old ones by more than that. So Δ stays negative if the kick is short enough. The same areas occur in a bulk whose boundary is static both before and after the cut.
+
+**Why believe it.** For a mild, uniform motion we solved the full vacuum equations through the kick and found all ten surfaces. Δ approaches its old value as ε shrinks, with a difference of −1.5 × 10⁻⁵ at ε = 0.1 and −8.6 × 10⁻⁷ at ε = 0.025. Δ is positive in that test, so it checks the convergence and not the sign.
+
+**What it rests on.** Our proof rests on the vacuum solution near the kick, which we construct by hand (Appendix A), and on the first result. Appendix A is what to check first. The violation is as tiny as in the first proof, the kick gets more violent as ε shrinks, and we do not compute how short it must be.
+
+**What is new.** As far as we know, this is the first violation of a static inequality with all regions at one time on a flat, static boundary.
+
+## Open questions, files and credits
+
+**Open questions.** (1) Does the violation survive the excised-buffer regulator (Grado-White et al. 2025)? (2) Can a gentle motion of the bulk also break the inequality? (3) How long can the boundary stay static?
 
 **Files**
 
-- [The proof](RT-HRT-4D_Proof_2026-12-25_v9.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v9.tex))
-- [The checker](RT-HRT-4D_Checker_2026-12-25_v3.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-25_v3.py`
+- [First result: the proof](RT-HRT-4D_Proof_2026-12-25_v9.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v9.tex))
+- [First result: the checker](RT-HRT-4D_Checker_2026-12-25_v3.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-25_v3.py`
+- [Second result: the proof](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.pdf) (PDF, 33 pages, with [LaTeX source](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.tex)) and a [one-page summary](flat-cut/RT-HRT-4D_Flat-Cut_One-Pager_2026-12-26_v2.pdf)
+- [Second result: the programs](flat-cut/RT-HRT-4D_Flat-Cut_Programs_2026-12-26_v1.zip) (ZIP, Python 3) behind the tests described in the proof
 
-**Note added.** After proving this, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)).
+**Note added.** After proving the first result, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)).
 
-**AI use.** AI systems (Claude and ChatGPT) found, proved and cross-checked this result under the author's direction. Outside expert review has not happened yet.
+**AI use.** AI systems (Claude and ChatGPT) found, proved and cross-checked both results under the author's direction. No human expert has checked either proof yet.
 
 **Acknowledgments.** We thank Xin-Xiang Ju for pointing us to this question.
