@@ -3,7 +3,7 @@
 Eli Root, December 24, 2026. Second result added December 26, 2026\
 We prove that in pure AdS₄, for nearly light-like regions, classical HRT entropies can violate a five-region inequality that every static (RT) entropy obeys. So, at any fine enough common cutoff, HRT entropies in 3+1 can lie outside the RT entropy cone. We also prove that the same inequality can fail when all the regions lie at one time on a flat, static boundary, if the bulk moves ([second result](#second-result-all-regions-at-one-time)).
 
-**Why it matters.** HRT obeys the RT inequalities in 2+1 if the bulk is simply connected (Czech and Dong 2019). Grado-White et al. (2024) thought this “very likely” in all dimensions.
+**Why it matters.** HRT obeys the RT inequalities in 2+1 if the bulk is simply connected (Czech and Dong 2019). Grado-White et al. (2024) thought this “very likely” in all dimensions. Our result shows otherwise. Still, some of these inequalities survive: monogamy does in general (Wall 2012), and in [a separate post](https://github.com/eli-root/rt-hrt-cyclic-inequality) we prove that the cyclic five-region inequality does in two settings, under conditions stated there.
 
 **The inequality.** Cut the boundary into H, 1, 2, 3, 4 and the rest, O. Static areas S obey\
 Δ = S(H13)+S(H14)+S(H23)+S(H24)+S(H34) − S(H12)−S(H3)−S(H4)−S(H134)−S(H234) ≥ 0.\
