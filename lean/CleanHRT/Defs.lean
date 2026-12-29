@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Definitions: HRT surfaces in empty AdS4 and the four-tooth configuration
 
-Source: X.-X. Ju, "HRT-i8-notes", 27 December 2026.
+Equation numbers are those of an earlier draft of the paper ("the notes"); see `README.md`.
 Metric `ds² = z⁻²(-dt² + dx² + dy² + dz²)`, `u = t - x`, `v = t + x`, units `4 G_N = 1`.
 Teeth 1, 2, 3, 4 of the notes are the indices 0, 1, 2, 3 here.
 -/
@@ -195,7 +195,7 @@ def OnCommonSlice (g : Fin 4 → ℝ → ℝ) (h τ : ℝ) : Prop :=
       Disjoint (regionO g h τ) (toothRegion g h τ i)) ∧
     Disjoint (regionH g h τ) (regionO g h τ)
 
-/-! ### Graphs and the one hypothesis -/
+/-! ### Graphs and the existence statement -/
 
 /-- The open half-plane `z > 0`. -/
 def upper : Set Plane := {s | 0 < s.2}
@@ -233,20 +233,20 @@ structure GoodGraph (g : Fin 4 → ℝ → ℝ) (h τ : ℝ) (I : Finset (Fin 4)
   slope : ∀ s ∈ upper, ‖fderiv ℝ f s‖ ≤ 1 / 10
   tame : TameEnds g h τ I f
 
-/-- **Hypothesis, part 1: existence.** At every small height `h` and every small enough tilt `τ`,
+/-- **Part 1: existence.** At every small height `h` and every small enough tilt `τ`,
 zero included, each of the ten edges bounds a small tame extremal graph. -/
 def ExtremalGraphsExist (g : Fin 4 → ℝ → ℝ) : Prop :=
   ∃ h₀ > 0, ∀ h ∈ Ioo (0 : ℝ) h₀, ∃ τ₁ > 0, ∀ τ ∈ Icc (0 : ℝ) τ₁, ∀ I ∈ regions,
     ∃ f : Plane → ℝ × ℝ, GoodGraph g h τ I f
 
-/-- **Hypothesis, part 2: least area.** For the same small `h` and `τ`, such a graph has least area
+/-- **Part 2: least area.** For the same small `h` and `τ`, such a graph has least area
 among all spacelike extremal surfaces with the same edge that are homologous to the region, of any
 topology. This is the global half of the HRT prescription. -/
 def ExtremalGraphsLeast (g : Fin 4 → ℝ → ℝ) : Prop :=
   ∃ h₀ > 0, ∀ h ∈ Ioo (0 : ℝ) h₀, ∃ τ₁ > 0, ∀ τ ∈ Icc (0 : ℝ) τ₁, ∀ I ∈ regions,
     ∀ f : Plane → ℝ × ℝ, GoodGraph g h τ I f → IsLeast (edge g h τ I) (graphSurface f)
 
-/-- **The one hypothesis**, in two parts: for the teeth `g`, at small height and small tilt the HRT
+/-- **The existence statement** (proved for all teeth in `CleanExist/Main.lean`), in two parts: for the teeth `g`, at small height and small tilt the HRT
 surfaces of the ten regions exist and are small tame graphs. Nothing in it mentions `Δ`, the linear
 solution, or the size of any area. -/
 def HRTGraphsExist (g : Fin 4 → ℝ → ℝ) : Prop := ExtremalGraphsExist g ∧ ExtremalGraphsLeast g
@@ -270,8 +270,8 @@ def shearSq (f : Plane → ℝ) (s : Plane) : ℝ := (shear f s * shear f s).tra
 
 /-- The point at affine parameter `lam` on the null geodesic that leaves the graph `u = f, v = 0`
 at `s` with tangent `k`, `k^v = 1`. In these coordinates it is a straight line, and the affine
-parameter of AdS gives the coordinate displacement `lam / (1 - b lam)`, `b = k^z / z`. (Checked by
-hand, not in Lean; the theorems use only the formula.) -/
+parameter of AdS gives the coordinate displacement `lam / (1 - b lam)`, `b = k^z / z`. (Not derived
+in Lean; the theorems use only the formula.) -/
 def nullPoint (f : Plane → ℝ) (lam : ℝ) (s : Plane) : Bulk :=
   let c := lam / (1 - pd 1 f s / (2 * s.2) * lam)
   ofUV (f s + c * ((pd 0 f s ^ 2 + pd 1 f s ^ 2) / 4)) c
@@ -284,7 +284,7 @@ def nullDeform (f lam : Plane → ℝ) : Surface where
   D' n := if n = 0 then upper else ∅
 
 /-- `-h Φ_C`: by eq. (3) the exact surface with teeth 3, 4 of `I` added and none of 1, 2 removed
-(target `exact_null_graph`). -/
+(proved as `exact_null_graph`). -/
 def baseGraph (g : Fin 4 → ℝ → ℝ) (h : ℝ) (I : Finset (Fin 4)) (s : Plane) : ℝ :=
   -h * ext (added g I) s
 

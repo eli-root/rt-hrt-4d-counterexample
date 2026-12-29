@@ -95,7 +95,7 @@ theorem violation_spacelike (g : Fin 4 → ℝ → ℝ) (hg : Teeth g) (hpos : 0
   exact ⟨_, hf⟩
 
 /-- **Main theorem.** If, for every choice of teeth, the HRT surfaces at small height and tilt exist
-and are small tame graphs (the one hypothesis), then there are four teeth and a spacelike boundary
+and are small tame graphs (`HRTGraphsExist`, proved in `CleanExist/Main.lean`), then there are four teeth and a spacelike boundary
 slice of empty AdS4 on which the HRT entropies violate `Δ ≥ 0` by a fixed amount at every small
 enough common cutoff. -/
 theorem hrt_violation (H : ∀ g, Teeth g → HRTGraphsExist g) :

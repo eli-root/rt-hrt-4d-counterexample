@@ -13,7 +13,7 @@ namespace CleanHRT
 /-! ### The null normal and the extrinsic curvature -/
 
 /-- Christoffel term of the metric `z⁻² η`: `Γ(a, b) = -(a³ b + b³ a - η(a,b) ∂_z)/z`. This is the
-standard formula, entered by hand; it is not derived from the metric in Lean. -/
+standard formula; it is not derived from the metric in Lean. -/
 def christoffel (p a b : Bulk) : Bulk := fun μ =>
   -(a 3 * b μ + b 3 * a μ - mink a b * (if μ = 3 then 1 else 0)) / p 3
 

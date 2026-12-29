@@ -2,7 +2,7 @@
 
 This project proves in Lean 4 that HRT surfaces in empty AdS4 can give Delta < 0 for regions on one spacelike boundary slice. It formalizes Theorems 1 and 2 and the leading terms in Table I of the paper "Holographic Entanglement Distinguishes Spacetime from Space" by Xin-Xiang Ju and Eli Root (December 2026). There are no extra hypotheses, and the existence of the surfaces is proved too.
 
-Comments in the code that say "the notes" mean an earlier draft of the paper, where the formula for Delta is eq. (12). `CleanHRT` takes the existence of the surfaces as a hypothesis, and `CleanExist` proves it.
+Comments in the code that say "the notes" mean an earlier draft of the paper, where the formula for Delta is eq. (12). `CleanHRT` takes the existence of the surfaces as a hypothesis, and `CleanExist` proves it. `CleanSecond` proves the area estimates behind Theorems 1 and 2 and the step to a small tilt. `Round3` states the theorem for regions of one boundary slice. `TwoTeeth` treats the single teeth of the paper. The code calls the other four folders "the base project".
 
 AI wrote the Lean code under the authors' direction.
 
@@ -20,7 +20,7 @@ Lean numbers the teeth 0, 1, 2, 3 for 1, 2, 3, 4.
 
 ## What is proved for Table I
 
-For every 0 < d <= 0.05, which includes the three rows, with the profiles normalized to integral 1:
+For every 0 < d <= 0.05, where d is the full width of teeth 3 and 4, which includes the three rows, with the profiles normalized to integral 1:
 
 | Theorem in `TwoTeeth/TableOne.lean` | What it says |
 |---|---|
@@ -33,7 +33,7 @@ The decimals in the table were computed numerically, outside Lean.
 
 ## What is proved for other single teeth
 
-Teeth in the order 2, 1, 3, 4 along the edge, with profiles between 0 and 1. `violation_of_close_profiles` in `TwoTeeth/Scaling.lean` allows the order 1, 2, 3, 4 (as in Table I) and profiles of any height. The conclusion each time is Delta < 0 at every small enough height h and, for each such h, at every small enough tilt tau, on the slice above. The step from Delta < 0 to i8 < 0 is subadditivity, I(1:2) >= 0 and I(3:4) >= 0.
+Teeth in the order 2, 1, 3, 4 along the edge, with profiles between 0 and 1. `violation_of_close_profiles` in `TwoTeeth/Scaling.lean` allows the order 1, 2, 3, 4 (as in Table I) and profiles of any height. The conclusion each time is Delta < 0 at every small enough height h and, for each such h, at every small enough tilt tau, on the slice above. The step from Delta < 0 to a violation of the five-region inequality i8 >= 0 is subadditivity, I(1:2) >= 0 and I(3:4) >= 0.
 
 | Theorem in `TwoTeeth/Main.lean` | Teeth |
 |---|---|
@@ -47,7 +47,7 @@ Teeth in the order 2, 1, 3, 4 along the edge, with profiles between 0 and 1. `vi
 
 The other files in `TwoTeeth/` are the proof: `Fubini` (the integral for Delta as an average over one point in each tooth), `Strip`, `Angle`, `Radial` (the kernel in closed form), `Kernel` (its sign), `Overlap`, `Average` and `WideTeeth` (the examples), `Plumbing` (from the integral to the violation), `Scaling` (profiles of any height).
 
-The earlier theorem, with combs, is still in `Round3/Main.lean`. In `lakefile.toml`, the setting `allowNonModules` keeps Lake from filling the memory with repeated warnings.
+`Round3/Main.lean` has the theorem for comb-shaped teeth, as in our first proof. In `lakefile.toml`, the setting `allowNonModules` keeps Lake from filling the memory with repeated warnings.
 
 ## Build
 
@@ -56,4 +56,4 @@ Lean 4.37.1, Mathlib v4.37.1. In this folder, run:
     lake exe cache get
     lake build TwoTeeth
 
-This takes five to ten minutes on four cores. The `#print axioms` lines should list only `propext`, `Classical.choice` and `Quot.sound`, Lean's three standard axioms.
+This takes five to ten minutes on four cores. The `#print axioms` lines should list only `propext`, `Classical.choice` and `Quot.sound`, Lean's three standard axioms. `Join.lean`, `CleanExist/Check.lean` and `CleanExist/NonVacuity.lean` are extra checks outside the default build.

@@ -3,7 +3,7 @@ import TwoTeeth.Scaling
 /-!
 # The four teeth of Table I
 
-Table I of X.-X. Ju's draft (28 December 2026): centres `(-2, -1, -3d/2, 3d/2)`, full widths
+Table I of the paper: centres `(-2, -1, -3d/2, 3d/2)`, full widths
 `(0.3, 0.3, d, d)`, and `g_i ∝ exp (-1/(1 - s²))`, `s = 2 (y - c_i)/w_i`, for `|s| < 1` and zero
 elsewhere, each with integral 1. The rows are `d = 0.05, 0.025, 0.0125`. Here `0 < d ≤ 0.05`.
 

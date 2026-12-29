@@ -11,7 +11,7 @@ open scoped ContDiff
 namespace CleanHRT.Extra
 variable {g : Fin 4 → ℝ → ℝ}
 
-/-- the exact surfaces of eq. (3) are HRT surfaces (used silently by the notes, not stated in Theorem2) -/
+/-- the exact surfaces of eq. (3) are HRT surfaces -/
 theorem exact_isHRT (hg : Teeth g) : ∃ h₁ > 0, ∀ h ∈ Ioo (0:ℝ) h₁, ∀ I : Finset (Fin 4), {0,1} ⊆ I →
     IsHRT (edge g h 0 I) (exactSurface g h I) ∧
     ∀ S, IsCandidate (edge g h 0 I) S → ∀ ε, S.area ε = (exactSurface g h I).area ε := by
@@ -52,7 +52,7 @@ theorem theorem2_full (hg : Teeth g) : ∀ η > 0, ∃ h₁ > 0, ∀ h ∈ Ioo (
   refine ⟨⟨u.1, v.1, w.1, ?_⟩, by rw [e]; exact t⟩
   rw [e, exactSurface_area hg h _ {0,1} ε, ← e']; exact x.1
 
-/-- the half of Theorem 1 that `Theorem1` leaves out: the light-ray surface has the anchor of the HRT surface -/
+/-- the light-ray surface of Theorem 1 has the same anchor as the HRT surface -/
 theorem same_anchor (hg : Teeth g) (h : ℝ) (I : Finset (Fin 4)) (y : ℝ) :
     Tendsto (fun z : ℝ => nullPoint (baseGraph g h I) (affineShift g h I (y,z)) (y,z)) (𝓝[>] 0)
       (𝓝 (ofUV (uEdge g h 0 I y) (vEdge g h 0 I y) y 0)) := by

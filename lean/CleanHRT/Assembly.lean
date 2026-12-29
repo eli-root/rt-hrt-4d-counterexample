@@ -3,8 +3,7 @@ import CleanHRT.Exact
 /-!
 # Algebra of the notes, and the null-plane violation from eq. (12)
 
-Everything in this file is proved. `Statement.lean` uses it to reduce the main theorem to the open
-targets listed there.
+`Statement.lean` uses this file to prove the main theorem.
 -/
 
 open MeasureTheory Filter Topology Set

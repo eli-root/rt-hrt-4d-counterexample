@@ -21,11 +21,11 @@ Sources of the ideas.
   `z²(1+y²+z²)^(-5/4)` with its barrier, and the form of the bounds. Section C: the barrier
   `1 - uv + y² + z²`, the comparison of a rival with the graph at its own `(y, z)`, and the matrix
   identity that handles folds. The comparison function and the end of the argument are new here.
-* The slice `t = T(y, z)` in `CleanHRT.Candidate` belongs to the companion project.
+* The slice `t = T(y, z)` is the one in `CleanHRT.Candidate`.
 * Existence does not follow that proof, which uses Hölder spaces and Schauder estimates. Here: the
   Fourier transform in `y`, `L¹` in frequency with a supremum in `z` inside, an explicit kernel for
   each frequency, and a contraction. Such `L¹`-in-frequency norms are standard for small-data
-  problems in fluid equations. No systematic search for this use of them has been made.
+  problems in fluid equations.
 Written by AI systems under the authors' direction.
 -/
 

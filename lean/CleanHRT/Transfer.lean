@@ -15,7 +15,7 @@ def MixedCutoff (g : Fin 4 → ℝ → ℝ) : Prop :=
       - mixedIntegral g h C ε) (𝓝[>] 0) (𝓝 0)
 
 /-- Transfer from the displaced cutoff to the HRT mixed difference. This reduction
-is independent of the open declarations in Statement. -/
+does not use `Statement.lean`. -/
 theorem mixed_transfer {g : Fin 4 → ℝ → ℝ} (hg : Teeth g)
     (H : Theorem1 g) (cut : MixedCutoff g) : Theorem2 g := by
   intro η hη

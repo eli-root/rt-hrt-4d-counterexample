@@ -2,7 +2,7 @@ import CleanHRT.TiltLimit
 import CleanHRT.Transfer
 import CleanExist.Interface
 
-/-! Interface of the second proof: the statements that pass between the files. Coordinates `s = (y, z)`,
+/-! Interface between the files of `CleanSecond`. Coordinates `s = (y, z)`,
 `ρ = 1 + ‖s‖`. Index order in `Slope.X`: `u_y, v_y, u_z, v_z`. -/
 open MeasureTheory Filter Topology Set
 open scoped ContDiff

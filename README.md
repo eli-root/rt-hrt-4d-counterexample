@@ -55,6 +55,6 @@ The first result is also proved in Lean 4, in the folder [lean](lean). The proof
 
 **Note added.** After proving the first result, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)).
 
-**AI use.** AI systems (Claude and ChatGPT) found, proved and cross-checked both results under the author's direction. No human expert has checked either proof yet.
+**AI use.** AI systems (Claude and ChatGPT) found, proved and cross-checked both results under the author's direction.
 
 **Acknowledgments.** We thank Xin-Xiang Ju for pointing us to this question.
