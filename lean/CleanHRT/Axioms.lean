@@ -1,0 +1,66 @@
+import CleanHRT.Statement
+
+/-! Axiom check. Every line must show only `propext`, `Classical.choice`, `Quot.sound`. -/
+
+open CleanHRT
+#print axioms slice_ok
+#print axioms no_slice
+#print axioms areaDensity_graph
+#print axioms GoodGraph.isCandidate
+#print axioms HRTGraphsExist.exists_hrt
+#print axioms IsHRT.area_close
+#print axioms nullNormal_spec
+#print axioms extrinsicCurvature
+#print axioms shear_trace
+#print axioms areaDensity_nullDeform
+#print axioms det_one_add_shear
+#print axioms mixed_difference
+#print axioms ext_contDiff
+#print axioms ext_pde
+#print axioms ext_boundary
+#print axioms hasDerivAt_area
+#print axioms isExtremal_null
+#print axioms exact_null_graph
+#print axioms exactSurface_area
+#print axioms eq1
+#print axioms eq12_of_theorems
+#print axioms violation_null_of_eq12
+#print axioms violation_spacelike
+#print axioms hrt_violation
+#print axioms flux_parts
+#print axioms GoodGraph.weak
+#print axioms GoodGraph.euler
+#print axioms GoodGraph.test
+#print axioms ext_mass
+#print axioms ext_far
+#print axioms shear_form
+#print axioms overlap_weight
+#print axioms overlap_integrable
+#print axioms Slope.J_diff
+#print axioms Slope.energy_area
+#print axioms Slope.comparison
+#print axioms Slope.correction_div
+#print axioms shear_kernels
+#print axioms shear_dom
+#print axioms mask_average
+#print axioms comb_teeth
+#print axioms density_majorant
+#print axioms comb_limit
+#print axioms diagonal_positive
+#print axioms comb_positive
+#print axioms exists_good_teeth
+#print axioms theorem1
+#print axioms theorem2
+#print axioms eq12
+#print axioms violation_null
+#print axioms violation_tilted
+#print axioms radial_bound
+#print axioms gen_safe
+#print axioms generator_formula
+#print axioms generator_limit
+#print axioms mixed_transfer
+#print axioms pd_far
+#print axioms Tilt.signed_bound
+#print axioms Tilt.grad_linear
+#print axioms Tilt.signed_dom
+#print axioms Tilt.linear_tilt

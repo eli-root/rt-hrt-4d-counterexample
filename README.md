@@ -37,6 +37,10 @@ We prove that there are six regions H, 1, 2, 3, 4 and O, all at time t = 0 on a 
 
 **What is new.** As far as we know, this is the first violation of a static inequality with all regions at one time on a flat, static boundary.
 
+## Lean proof
+
+The first result is also proved in Lean 4, in the folder [lean](lean). The proof covers the four teeth in Table I of our paper with Xin-Xiang Ju, “Holographic Entanglement Distinguishes Spacetime from Space” (December 2026), and it includes the existence of the HRT surfaces. AI wrote the Lean code under our direction. The [guide](lean/README.md) says where to start.
+
 ## Open questions, files and credits
 
 **Open questions.** (1) Does the violation survive the excised-buffer regulator (Grado-White et al. 2025)? (2) Can a gentle motion of the bulk also break the inequality? (3) How long can the boundary stay static?
@@ -45,6 +49,7 @@ We prove that there are six regions H, 1, 2, 3, 4 and O, all at time t = 0 on a 
 
 - [First result: the proof](RT-HRT-4D_Proof_2026-12-25_v9.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v9.tex))
 - [First result: the checker](RT-HRT-4D_Checker_2026-12-25_v3.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-25_v3.py`
+- [First result: the Lean proof](lean) (added December 29, 2026)
 - [Second result: the proof](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.pdf) (PDF, 33 pages, with [LaTeX source](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.tex)) and a [one-page summary](flat-cut/RT-HRT-4D_Flat-Cut_One-Pager_2026-12-26_v2.pdf)
 - [Second result: the programs](flat-cut/RT-HRT-4D_Flat-Cut_Programs_2026-12-26_v1.zip) (ZIP, Python 3) behind the tests described in the proof
 

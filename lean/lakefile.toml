@@ -1,0 +1,17 @@
+name = "CleanExist"
+defaultTargets = ["CleanHRT", "CleanExist", "CleanSecond", "Round3", "TwoTeeth"]
+allowNonModules = true
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+[[lean_lib]]
+name = "CleanExist"
+[[lean_lib]]
+name = "CleanHRT"
+[[lean_lib]]
+name = "CleanSecond"
+[[lean_lib]]
+name = "Round3"
+[[lean_lib]]
+name = "TwoTeeth"
