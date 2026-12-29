@@ -41,7 +41,7 @@ Teeth in the order 2, 1, 3, 4 along the edge, with profiles between 0 and 1. `vi
 | `violation_of_width` | the pair 3, 4 together at most 0.2378 times as wide as the distance from tooth 1 to tooth 3 |
 | `violation_of_narrow_pair` | the choice in the paper: 1 and 2 fixed, 3 and 4 of the same shape, narrow and side by side |
 | `violation_fourTeeth` | centres -2, -1, 1, 5/4 and radii 1/4, 1/4, 1/10, 1/10 for teeth 2, 1, 3, 4 |
-| `violation_wideTeeth` | \|y\| exp(-1/(1-s^2)) with s = (ln\|y\| ± 0.32)/0.3: the shapes of the computed example in [our first proof](../RT-HRT-4D_Proof_2026-12-25_v9.pdf) |
+| `violation_wideTeeth` | \|y\| exp(-1/(1-s^2)) with s = (ln\|y\| ± 0.32)/0.3: the shapes of the computed example in [our first proof](../RT-HRT-4D_Proof_2026-12-29_v10.pdf) |
 
 `TwoTeeth/Converse.lean` shows that some closeness is needed: for teeth 2, 1, 3, 4 at -2, -1, 0, 2 with radius 1/10, Delta > 0 on the null planes at every small enough height.
 

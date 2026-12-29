@@ -47,8 +47,8 @@ The first result is also proved in Lean 4, in the folder [lean](lean). The proof
 
 **Files**
 
-- [First result: the proof](RT-HRT-4D_Proof_2026-12-25_v9.pdf) (PDF, with [LaTeX source](RT-HRT-4D_Proof_2026-12-25_v9.tex))
-- [First result: the checker](RT-HRT-4D_Checker_2026-12-25_v3.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-25_v3.py`
+- [First result: the proof](RT-HRT-4D_Proof_2026-12-29_v10.pdf) (PDF, version 10, with [LaTeX source](RT-HRT-4D_Proof_2026-12-29_v10.tex)). Same proof as [version 9](RT-HRT-4D_Proof_2026-12-25_v9.pdf) of December 25, 2026
+- [First result: the checker](RT-HRT-4D_Checker_2026-12-29_v4.py) for the computed example. It needs Python 3 and numpy, and runs in under a minute: `python RT-HRT-4D_Checker_2026-12-29_v4.py`
 - [First result: the Lean proof](lean) (added December 29, 2026)
 - [Second result: the proof](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.pdf) (PDF, 33 pages, with [LaTeX source](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.tex)) and a [one-page summary](flat-cut/RT-HRT-4D_Flat-Cut_One-Pager_2026-12-26_v2.pdf)
 - [Second result: the programs](flat-cut/RT-HRT-4D_Flat-Cut_Programs_2026-12-26_v1.zip) (ZIP, Python 3) behind the tests described in the proof

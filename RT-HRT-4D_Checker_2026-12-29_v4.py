@@ -1,9 +1,9 @@
 """
 Checks the computed example in "A six-region cut of empty AdS4: statement and proof" (Section F).
-Eli Root, December 24, 2026.  AI-written.  No human has checked it yet.
+Eli Root, December 24, 2026.  AI-written.
 
-Run:    python RT-HRT-4D_Checker_2026-12-25_v3.py              (under a minute)
-        python RT-HRT-4D_Checker_2026-12-25_v3.py 2048 96 8    (finer grid and larger range, to test convergence)
+Run:    python RT-HRT-4D_Checker_2026-12-29_v4.py              (under a minute)
+        python RT-HRT-4D_Checker_2026-12-29_v4.py 2048 96 8    (finer grid and larger range, to test convergence)
 Needs:  Python 3 and numpy.
 
 What it does
