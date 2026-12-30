@@ -1,6 +1,6 @@
 # Lean proof of the violation in empty AdS4, for the four teeth of Table I
 
-This project proves in Lean 4 that HRT surfaces in empty AdS4 can give Delta < 0 for regions on one spacelike boundary slice. It formalizes Theorems 1 and 2 and the leading terms in Table I of the paper "Holographic Entanglement Distinguishes Spacetime from Space" by Xin-Xiang Ju and Eli Root (December 2026). There are no extra hypotheses, and the existence of the surfaces is proved too.
+This project proves in Lean 4 that HRT surfaces in empty AdS4 can give Delta < 0 for regions on one spacelike boundary slice. It formalizes Theorems 1 and 2 and the leading terms in Table I of the paper "Holographic Entanglement Distinguishes Spacetime from Space" by Xin-Xiang Ju and Eli Root ([arXiv:2612.46673](https://arxiv.org/abs/2612.46673)). There are no extra hypotheses, and the existence of the surfaces is proved too.
 
 Comments in the code that say "the notes" mean an earlier draft of the paper, where the formula for Delta is eq. (12). `CleanHRT` takes the existence of the surfaces as a hypothesis, and `CleanExist` proves it. `CleanSecond` proves the area estimates behind Theorems 1 and 2 and the step to a small tilt. `Round3` states the theorem for regions of one boundary slice. `TwoTeeth` treats the single teeth of the paper. The code calls the other four folders "the base project".
 

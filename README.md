@@ -1,5 +1,7 @@
 # HRT breaks an RT inequality in AdS₄
 
+**Paper:** Xin-Xiang Ju and Eli Root, “Holographic Entanglement Distinguishes Spacetime from Space”, [arXiv:2612.46673](https://arxiv.org/abs/2612.46673) (2026). It gives a shorter proof of the first result below.
+
 Eli Root, December 24, 2026. Second result added December 26, 2026\
 We prove that in pure AdS₄, for nearly light-like regions, classical HRT entropies can violate a five-region inequality that every static (RT) entropy obeys. So, at any fine enough common cutoff, HRT entropies in 3+1 can lie outside the RT entropy cone. We also prove that the same inequality can fail when all the regions lie at one time on a flat, static boundary, if the bulk moves ([second result](#second-result-all-regions-at-one-time)).
 
@@ -15,7 +17,7 @@ We prove that in pure AdS₄, for nearly light-like regions, classical HRT entro
 Δ = −½ h⁴ ∫ z⁻² (∇Φ₁·∇Φ₂)(∇Φ₃·∇Φ₄) dy dz − λh² ∫ z⁻² (∇Φ₁·∇Φ₂ + ∇Φ₃·∇Φ₄) dy dz + …\
 Here h scales the tooth depth in t ± x, λ is the tilt off light-like, and Φᵢ solves ∇·(z⁻²∇Φᵢ) = 0 with tooth i’s unit shape at z = 0. If 1 alternates with 2, and 3 with 4, in ever finer teeth, then Φ₁ → Φ₂, Φ₃ → Φ₄, and the first integral has a positive limit. So Δ < 0 at small h if λ = h⁴.
 
-**Why believe it.** The proof covers small h, and its formula bottoms out near −10⁻³⁰. Any violation is enough. Its Section F computes the teeth drawn (h = 0.3, λ = 10⁻⁸). Two kinds of program give −6.06 × 10⁻⁹, within 0.3% of the formula, but no certified error bounds.
+**Why believe it.** The proof covers small h. Its Section F computes the teeth drawn (h = 0.3, λ = 10⁻⁸). Two kinds of program give −6.06 × 10⁻⁹, within 0.3% of the formula, but no certified error bounds.
 
 **Why HRT.** AdS is static, but RT also needs the regions to be time-symmetric (Grimaldi and Headrick 2026). They find no violation near one light cone. We use two light directions.
 
@@ -39,7 +41,7 @@ We prove that there are six regions H, 1, 2, 3, 4 and O, all at time t = 0 on a 
 
 ## Lean proof
 
-The first result is also proved in Lean 4, in the folder [lean](lean). The proof covers the four teeth in Table I of our paper with Xin-Xiang Ju, “Holographic Entanglement Distinguishes Spacetime from Space” (December 2026), and it includes the existence of the HRT surfaces. AI wrote the Lean code under our direction. The [guide](lean/README.md) says where to start.
+The first result is also proved in Lean 4, in the folder [lean](lean). The proof covers the four teeth in Table I of the paper by Xin-Xiang Ju and Eli Root ([arXiv:2612.46673](https://arxiv.org/abs/2612.46673)), and it includes the existence of the HRT surfaces. AI wrote the Lean code under our direction. The [guide](lean/README.md) says where to start.
 
 ## Open questions, files and credits
 
@@ -53,7 +55,7 @@ The first result is also proved in Lean 4, in the folder [lean](lean). The proof
 - [Second result: the proof](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.pdf) (PDF, 33 pages, with [LaTeX source](flat-cut/RT-HRT-4D_Flat-Cut_2026-12-26_v5.tex)) and a [one-page summary](flat-cut/RT-HRT-4D_Flat-Cut_One-Pager_2026-12-26_v2.pdf)
 - [Second result: the programs](flat-cut/RT-HRT-4D_Flat-Cut_Programs_2026-12-26_v1.zip) (ZIP, Python 3) behind the tests described in the proof
 
-**Note added.** After proving the first result, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)).
+**Note added.** After proving the first result, we learned that Arhan Canli had independently found the same violation and posted it first, on December 23, 2026 ([link](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation)). Houssam Ennoura’s paper ([arXiv:2612.41508](https://arxiv.org/abs/2612.41508)), submitted on December 24, 2026, reports the same kind of violation in four or more bulk dimensions.
 
 **AI use.** AI systems (Claude and ChatGPT) found, proved and cross-checked both results under the author's direction.
 
