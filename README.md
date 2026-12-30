@@ -45,7 +45,7 @@ The first result is also proved in Lean 4, in the folder [lean](lean). The proof
 
 ## Open questions, files and credits
 
-**Open questions.** (1) Does the violation survive the excised-buffer regulator (Grado-White et al. 2025)? (2) Can a gentle motion of the bulk also break the inequality? (3) How long can the boundary stay static?
+**Open questions.** (1) Does the violation survive the excised-buffer regulator (Grado-White et al. 2025)? (2) Can a gentle motion of the bulk also break the inequality? (3) How long can the boundary stay static? (4) Is the vacuum HRT entropy cone polyhedral? [A separate page](https://github.com/eli-root/rt-hrt-cone-polyhedral) gives a smaller test that could settle it.
 
 **Files**
 
